@@ -11,7 +11,7 @@ rank(catalog, texts, vectors, *, k=10) -> dict[str, list[list[int]]]
   `rank` rejects a blank `id` or `family` with the same rule as the CSV loader (`corpus.load`).
 - `texts`: the query strings.
 - `vectors`: `{short_key: (doc_vectors, query_vectors)}`, one entry per embedding model, rows aligned with `catalog`
-  and `texts`. Each key gets its own fusion `rrf-<key>`; the first key is the **primary** model of `exact+rerank`.
+  and `texts`. Each key gets two fusions; the first key is the **primary** model of `exact+rerank`.
 - Result: per retriever, per query, the catalog row indices it would show, best first.
 
 No retriever sees which item is correct. The searchable document of a row is `id + " " + description`; the family
@@ -27,13 +27,16 @@ field is used only by the exact columns.
 | `ngram` | Character 3-5-gram TF-IDF, cosine | numpy (written here) |
 | *each vector key* | Dense cosine similarity of the given embeddings, e.g. `minilm`, `bge` | numpy |
 | `rrf-<key>` | Reciprocal rank fusion of `fts5` and one dense model, equal weights: `rrf-minilm`, `rrf-bge` | numpy |
+| `rrf-normid-<key>` | Same fusion with `fts5+normid` in place of `fts5`, e.g. `rrf-normid-minilm` | numpy |
 | `exact-tiered` | Identifier lookup: literal (case-folded) ID first, then normalised ID, then family, else abstain | Python |
 | `exact-normalised` | The same lookup without the literal tier: normalised ID, then family, else abstain | Python |
 | `exact+rerank` | The `exact-tiered` candidates, tier first, then the primary dense model; dense alone on abstention | numpy |
 
-Output order: `fts5`, `fts5+normid`, `bm25s`, `ngram`, the dense keys, one `rrf-<key>` per dense key, `exact-tiered`,
-`exact-normalised`, `exact+rerank`. Without vectors, the dense keys, the fusions and `exact+rerank` are left out. A
-vector key may not reuse a built-in name, start with `rrf-`, or take the retired names `exact` and `rrf`.
+Output order: `fts5`, `fts5+normid`, `bm25s`, `ngram`, the dense keys, all `rrf-<key>` rows, all `rrf-normid-<key>`
+rows, `exact-tiered`, `exact-normalised`, `exact+rerank`. Each group follows the input model order. Without vectors,
+the dense keys, the fusions and `exact+rerank` are left out. A vector key may not reuse a built-in name, take the
+retired names `exact` or `rrf`, or start with `rrf-` or `normid-`. For example, `normid-mini` is reserved: its plain
+fusion would be indistinguishable from the normalised-ID fusion for `mini`.
 
 **Which exact column is the reference.** `exact-tiered` is the exact column of record: the README finding names it
 and the paired bootstrap uses it as the reference (`REFERENCE` in `src/idneedle_bench/metrics.py`). It is the setup a
@@ -51,7 +54,7 @@ as the ablation that shows what the literal tier is worth.
   ([fts5.html, section 5.1.1](https://www.sqlite.org/fts5.html#the_bm25_function), read 2026-12-06). SQLite returns
   lower-is-better scores; they are negated.
 - Watch out: FTS5 sets the IDF of a term found in more than half of the rows to `1e-6`
-  ([`fts5_aux.c`, `if( idf<=0.0 ) idf = 1e-6;`](https://github.com/sqlite/sqlite/blob/master/ext/fts5/fts5_aux.c),
+  ([`fts5_aux.c`, `if( idf<=0.0 ) idf = 1e-6;`](https://github.com/sqlite/sqlite/blob/398900625d8889f9335482267b507805369b75a9/ext/fts5/fts5_aux.c),
   read 2026-12-06). In a catalog where most items share a prefix such as `ax`, that token carries almost no weight.
   This is FTS5's real behaviour and the benchmark keeps it. Such scores are tiny but genuine, so ties are decided on
   relative precision (see below), and a match never drops out because its score is small.
@@ -71,8 +74,7 @@ and let the query try its tokens joined.
   since nothing longer can match. Tokens are never joined across a word in between, and nothing else is added.
 - Separators of any kind split the query, including the non-breaking hyphen (U+2011), so `AX‑104‑8`, `AX 104 8`,
   `AX104-8` and `ax1048` all reach `AX-104-8`, where `fts5` returns nothing for `ax1048`.
-- Scoring: FTS5's `bm25()` over both columns with equal column weights. `fts5` itself is unchanged, and the
-  fusions use plain `fts5`.
+- Scoring: FTS5's `bm25()` over both columns with equal column weights. The plain `fts5` index and its fusion are unchanged.
 
 ### `bm25s`
 
@@ -102,13 +104,12 @@ and let the query try its tokens joined.
   it has no direction, so the list is empty.
 - The bundled demo reads both query and document vectors from the committed cache. A new catalog can be encoded locally.
 
-### `rrf-<key>`: one fusion per dense model
+### `rrf-<key>` and `rrf-normid-<key>`: two fusions per dense model
 
-- Equal-weight reciprocal rank fusion of `fts5` and one dense model, computed once for every dense key:
-  `score(d) = 1 / (60 + rank_fts5(d)) + 1 / (60 + rank_dense(d))`. A list where `d` is missing adds nothing.
-  With the bundled models that gives `rrf-minilm` and `rrf-bge`. A fusion with one model is identical whether other
-  models are passed or not, and whatever their order (tested); the hybrid number is therefore reported for each
-  model instead of resting on which one happens to be listed first.
+- Each pair uses the same dense ranking. `rrf-<key>` uses plain `fts5`; `rrf-normid-<key>` uses `fts5+normid`.
+  Compare them to measure the effect of indexing the normalised ID without changing the model or the fusion rule.
+- Both use equal-weight reciprocal rank fusion: `score(d) = 1 / (60 + rank_lexical(d)) + 1 / (60 + rank_dense(d))`.
+  A list where `d` is missing adds nothing. Other encoders and their order do not affect either row.
   `60` is the constant from Cormack, Clarke and Buettcher, "Reciprocal rank fusion outperforms Condorcet and
   individual rank learning methods", SIGIR 2009,
   [doi:10.1145/1571941.1572114](https://doi.org/10.1145/1571941.1572114) (metadata read from Crossref 2026-12-06).
@@ -221,7 +222,7 @@ uv run pytest tests/test_rank.py -q
 
 Every behaviour on this page is covered by a test in [`tests/test_rank.py`](../tests/test_rank.py): token handling
 of each lexical model, the `fts5+normid` field (separators, non-breaking hyphens, no description noise, adjacency),
-no zero-score padding, FTS5's IDF clamp, RRF arithmetic, one fusion per model and tie handling, every exact-column
+no zero-score padding, FTS5's IDF clamp, RRF arithmetic, both lexical components per model and tie handling, every exact-column
 guard (substrings, longest match, ID versus family, leading zeros, separator-only IDs), the literal tier against
 separator siblings and longer IDs, a base item listed with its variants (bare ID, ID with an attribute, full
 variant ID, row order), the rerank and its fallback, row-order invariance, and input validation.

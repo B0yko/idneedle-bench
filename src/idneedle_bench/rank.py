@@ -53,7 +53,9 @@ _SIG_FLOAT64 = 10  # FTS5 bm25, n-gram cosine, RRF
 BASE_RETRIEVERS = ("fts5", "fts5+normid", "bm25s", "ngram")
 EXACT_RETRIEVERS = ("exact-tiered", "exact-normalised")
 RERANK = "exact+rerank"
-RRF_PREFIX = "rrf-"  # one fusion per dense model: rrf-<vector key>
+RRF_PREFIX = "rrf-"
+# (output prefix, lexical component); both fusions use the same dense ranking.
+_FUSIONS = ((RRF_PREFIX, "fts5"), (RRF_PREFIX + "normid-", "fts5+normid"))
 # Built-in names a vector key may not take; the old single-column names stay reserved so they cannot reappear as a
 # dense model and be mistaken for the retired columns.
 _RESERVED = (*BASE_RETRIEVERS, *EXACT_RETRIEVERS, RERANK, "exact", "rrf")
@@ -79,8 +81,17 @@ def normalize_id(text: str) -> str:
 
 def retriever_names(vector_keys: Sequence[str]) -> list[str]:
     """Output keys of :func:`rank` for the given dense keys, in output order."""
+    seen: set[str] = set()
+    for key in vector_keys:
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError(f"vector key {key!r} must be a nonempty string")
+        if key in _RESERVED or key.startswith((RRF_PREFIX, "normid-")):
+            raise ValueError(f"vector key {key!r} collides with a built-in retriever name")
+        if key in seen:
+            raise ValueError(f"duplicate vector key {key!r}")
+        seen.add(key)
     names = [*BASE_RETRIEVERS, *vector_keys]
-    names += [RRF_PREFIX + key for key in vector_keys]
+    names += [prefix + key for prefix, _ in _FUSIONS for key in vector_keys]
     names += EXACT_RETRIEVERS
     if vector_keys:
         names.append(RERANK)
@@ -102,7 +113,8 @@ def rank(
             row is ``id + " " + description``.
         texts: query texts.
         vectors: dense embeddings, ``{short_key: (doc_vectors[len(catalog), d], query_vectors[len(texts), d])}``.
-            Each key becomes a dense cosine retriever of that name and a fusion ``rrf-<key>`` of it with ``fts5``.
+            Each key gets a dense cosine ranking, ``rrf-<key>`` with plain ``fts5``, and ``rrf-normid-<key>``
+            with ``fts5+normid``.
             The first key is the primary model that orders ``exact+rerank``. With no vectors the dense keys, the
             fusions and ``exact+rerank`` are omitted.
         k: list depth; each list holds ``min(k, genuine matches)`` row indices.
@@ -110,51 +122,52 @@ def rank(
     Returns:
         ``{retriever: [ranked row indices per query]}`` with the keys of :func:`retriever_names`.
     """
+    names = retriever_names(list(vectors))
     _validate(catalog, texts, vectors, k)
     ids = [row["id"] for row in catalog]
     docs = [f"{row['id']} {row['description']}" for row in catalog]
     tie = _tie_rank(ids)
 
-    # FTS5 is ranked once at fusion depth; its own list is the head of that ranking
+    # Keep both lexical lists at fusion depth; their standalone outputs use only the head.
     depth = max(k, RRF_DEPTH) if vectors else k
-    fts_deep = _rank_fts5(docs, texts, tie, depth)
-    out: dict[str, list[list[int]]] = {
-        "fts5": [[i for i, _ in row[:k]] for row in fts_deep],
-        "fts5+normid": [[i for i, _ in row] for row in _rank_fts5(docs, texts, tie, k, ids=ids)],
-        "bm25s": _rank_bm25s(docs, texts, tie, k),
-        "ngram": _rank_ngram(docs, texts, tie, k),
+    lexical = {
+        "fts5": _rank_fts5(docs, texts, tie, depth),
+        "fts5+normid": _rank_fts5(docs, texts, tie, depth, ids=ids),
     }
+    out = {name: [[i for i, _ in row[:k]] for row in rows] for name, rows in lexical.items()}
+    out["bm25s"] = _rank_bm25s(docs, texts, tie, k)
+    out["ngram"] = _rank_ngram(docs, texts, tie, k)
 
-    dense: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    primary = next(iter(vectors), None)
+    primary_scores = None
     for key, (doc_vecs, query_vecs) in vectors.items():
         scores, valid = _cosine(doc_vecs, query_vecs)
-        dense[key] = (scores, valid)
-        out[key] = _topk_rows(scores, np.broadcast_to(valid[:, None], scores.shape), tie, k)
-
-    for key, (scores, valid) in dense.items():
+        if key == primary:
+            primary_scores = scores
         dense_deep = _topk_rows(scores, np.broadcast_to(valid[:, None], scores.shape), tie, depth)
-        out[RRF_PREFIX + key] = [
-            _rrf([fts_row, [(i, float(scores[q, i])) for i in dense_deep[q]]], tie, k)
-            for q, fts_row in enumerate(fts_deep)
-        ]
+        out[key] = [row[:k] for row in dense_deep]
+        for prefix, _ in _FUSIONS:
+            out[prefix + key] = []
+        for q, row in enumerate(dense_deep):
+            scored = [(i, float(scores[q, i])) for i in row]
+            for prefix, component in _FUSIONS:
+                out[prefix + key].append(_rrf([lexical[component][q], scored], tie, k))
 
     lookup = _ExactLookup(catalog)
     matches = [lookup.candidates(text) for text in texts]
     out["exact-tiered"] = [_by_tier(m.rows, m.tiered, tie, None, k) for m in matches]
     out["exact-normalised"] = [_by_tier(m.rows, m.normalised, tie, None, k) for m in matches]
 
-    if vectors:
-        primary = next(iter(vectors))
-        scores = dense[primary][0]
+    if primary is not None and primary_scores is not None:
         rerank: list[list[int]] = []
         for q, m in enumerate(matches):
             if m.rows:
-                rerank.append(_by_tier(m.rows, m.rerank, tie, scores[q], k))
+                rerank.append(_by_tier(m.rows, m.rerank, tie, primary_scores[q], k))
             else:  # no ID and no family in the query: fall back to the dense retriever alone
                 rerank.append(list(out[primary][q]))
         out[RERANK] = rerank
 
-    return {name: out[name] for name in retriever_names(list(vectors))}
+    return {name: out[name] for name in names}
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -185,10 +198,6 @@ def _validate(
         if not isinstance(text, str):
             raise ValueError(f"query {n} must be a string")
     for key, pair in vectors.items():
-        if not isinstance(key, str) or not key.strip():
-            raise ValueError(f"vector key {key!r} must be a nonempty string")
-        if key in _RESERVED or key.startswith(RRF_PREFIX):
-            raise ValueError(f"vector key {key!r} collides with a built-in retriever name")
         if not isinstance(pair, tuple) or len(pair) != 2:
             raise ValueError(f"vectors[{key!r}] must be a (doc_vectors, query_vectors) tuple")
         doc_vecs, query_vecs = (np.asarray(a) for a in pair)

@@ -86,6 +86,8 @@ def test_output_keys_and_order():
         "bge",
         "rrf-mini",
         "rrf-bge",
+        "rrf-normid-mini",
+        "rrf-normid-bge",
         "exact-tiered",
         "exact-normalised",
         "exact+rerank",
@@ -247,7 +249,7 @@ def test_dense_cosine_ordering_and_zero_query_abstains():
     assert out["toy"][1] == []
 
 
-def test_first_vector_key_is_primary_for_fusion_and_rerank():
+def test_model_order_affects_only_the_primary_rerank():
     texts = ["AX-104 for 24 V", "stainless pump", "KV 220 EU"]
     vec = _vectors(CATALOG, texts)
     swapped = {"bge": vec["bge"], "mini": vec["mini"]}
@@ -256,10 +258,11 @@ def test_first_vector_key_is_primary_for_fusion_and_rerank():
     assert a["mini"] == b["mini"] and a["bge"] == b["bge"]
     only_mini = rank(CATALOG, texts, {"mini": vec["mini"]})
     only_bge = rank(CATALOG, texts, {"bge": vec["bge"]})
-    # one fusion per dense model, independent of the other models and of their order
-    assert a["rrf-mini"] == b["rrf-mini"] == only_mini["rrf-mini"]
-    assert a["rrf-bge"] == b["rrf-bge"] == only_bge["rrf-bge"]
-    assert "rrf-bge" not in only_mini and "rrf-mini" not in only_bge
+    for prefix in ("rrf-", "rrf-normid-"):
+        mini, bge = prefix + "mini", prefix + "bge"
+        assert a[mini] == b[mini] == only_mini[mini]
+        assert a[bge] == b[bge] == only_bge[bge]
+        assert bge not in only_mini and mini not in only_bge
     # the rerank uses the first key only
     assert a["exact+rerank"] == only_mini["exact+rerank"]
     assert b["exact+rerank"] == only_bge["exact+rerank"]
@@ -274,6 +277,27 @@ def test_rrf_per_model_fuses_fts5_with_that_model():
     # FTS5 puts D2 first in both fusions; the dense half differs: D0 for "a", D1 for "b"
     assert _ids(catalog, out["rrf-a"][0])[:2] == ["D2", "D0"]
     assert _ids(catalog, out["rrf-b"][0])[:2] == ["D2", "D1"]
+
+
+def test_normid_fusion_recovers_compact_id_with_dense_credit_below_k():
+    # Plain FTS5 misses the compact ID. The normalised field finds row 0, which both models rank second.
+    # It wins the new fusion only if the dense list goes deeper than the one result requested.
+    queries = np.array([[1.0, 0.0]])
+    docs_a = np.array([[0.6, 0.8], [1.0, 0.0], [0.0, 1.0]])
+    docs_b = docs_a[[0, 2, 1]]
+    out = rank(CATALOG[:3], ["ax1048"], {"a": (docs_a, queries), "b": (docs_b, queries)}, k=1)
+    assert out["fts5"] == [[]] and out["fts5+normid"] == [[0]]
+    assert out["rrf-a"] == [[1]] and out["rrf-b"] == [[2]]
+    assert out["rrf-normid-a"] == out["rrf-normid-b"] == [[0]]
+
+
+def test_fusions_use_lexical_credit_below_k():
+    # Row 0 has the lower BM25 score, but is the only lexical match near the top of the dense list.
+    catalog = [_row(str(i), str(i), text) for i, text in enumerate(["alpha beta", "alpha", "x", "y", "z"])]
+    docs = np.array([[1, 0], [-1, 0], [0, 1], [0, 1], [0, 1]])
+    out = rank(catalog, ["alpha"], {"toy": (docs, np.array([[1, 0]]))}, k=1)
+    assert out["fts5"] == out["fts5+normid"] == [[1]]
+    assert out["rrf-toy"] == out["rrf-normid-toy"] == [[0]]
 
 
 def test_rrf_equal_weights_by_hand():
@@ -626,6 +650,20 @@ def test_rerank_falls_back_to_dense_without_id_or_family():
 def test_validation_errors(catalog, vectors, message):
     with pytest.raises(ValueError, match=message):
         rank(catalog, ["q"], vectors)
+
+
+@pytest.mark.parametrize("keys", [["normid-m"], ["m", "normid-m"], ["rrf-normid-m", "m"]])
+def test_ambiguous_fusion_names_are_rejected(keys):
+    pair = (np.ones((len(CATALOG), 1)), np.ones((1, 1)))
+    with pytest.raises(ValueError, match="collides"):
+        rank(CATALOG, ["q"], dict.fromkeys(keys, pair))
+    with pytest.raises(ValueError, match="collides"):
+        retriever_names(keys)
+
+
+def test_retriever_names_rejects_duplicate_dense_keys():
+    with pytest.raises(ValueError, match="duplicate"):
+        retriever_names(["m", "m"])
 
 
 @pytest.mark.parametrize("k", [0, -1, 2.5, True])
