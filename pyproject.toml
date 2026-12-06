@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "idneedle-bench"
+version = "0.1.0"
+description = "Wrong-sibling rate: how often does vector or hybrid search return the wrong part number?"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Andrii Boiko"}]
+keywords = ["wrong-sibling rate", "bm25", "SKU", "part number", "vector search", "hybrid search", "retrieval evaluation"]
+classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Information Analysis"]
+dependencies = ["numpy>=1.26,<2.5", "bm25s==0.3.17", "scipy>=1.13"]
+
+[project.optional-dependencies]
+models = ["onnxruntime==1.32.0", "tokenizers==0.23.3"]
+
+[project.urls]
+Homepage = "https://github.com/B0yko/idneedle-bench"
+Documentation = "https://github.com/B0yko/idneedle-bench/tree/main/docs"
+Author = "https://boiko.ai"
+
+[project.scripts]
+idneedle-bench = "idneedle_bench.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "pillow==13.0.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/idneedle_bench"]
