@@ -190,6 +190,13 @@ def generate(name: str, source: Path, out: Path, seed: int) -> None:
             products.append(dict(id=item, family=family, description=desc))
             common = dict(target=item, confuser_type=rule)
             plain = drop_separators(item)
+            plain_variant = (
+                "separator_collision"
+                if dropped[plain] > 1
+                else "separators_dropped"
+                if plain != item
+                else "unchanged_separator_form"
+            )
             scrambled = noise(item)
             collision = scrambled.casefold() != item.casefold() and scrambled.casefold() in ids
             noise_variant = (
@@ -198,7 +205,7 @@ def generate(name: str, source: Path, out: Path, seed: int) -> None:
             for text, variant in [
                 (item, "literal"),
                 (item.lower(), "lowercase"),
-                (plain, "separator_collision" if dropped[plain] > 1 else "separators_dropped"),
+                (plain, plain_variant),
                 (f"Part {scrambled}", noise_variant),
                 (
                     f"Which entry is marked {item}?" if alt else f"Find the record for {item}",

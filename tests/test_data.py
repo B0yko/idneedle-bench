@@ -129,6 +129,10 @@ def test_id_exclusions_follow_actual_strings(dataset):
         assert q["id_bucket"] == ("separator_family" if sep else "ocr_collision" if collision else "recoverable")
         assert (q["variant"] == "ocr_collision") == collision
         assert (q["variant"] == "unchanged_lookup") == (noisy_id == item)
+        if q["variant"] == "unchanged_separator_form":
+            assert text == item == re.sub("[- ]", "", item)
+        if q["variant"] == "separators_dropped":
+            assert text != item
         if q["variant"] in {"separators_dropped", "separator_collision"}:
             assert text == re.sub("[- ]", "", item)
             assert (q["variant"] == "separator_collision") == (len(by_key[normalize_id(text)]) > 1)

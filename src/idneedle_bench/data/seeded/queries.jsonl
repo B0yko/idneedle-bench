@@ -17,7 +17,7 @@
 {"target": "FN-598-01", "confuser_type": "leading-zero", "text": "Part FN-598-0I", "kind": "identifier", "variant": "noisy_lookup", "id_bucket": "recoverable"}
 {"target": "CB-715-AU", "confuser_type": "regional", "text": "Find the record for CB-715-AU", "kind": "identifier", "variant": "wrapped_id", "id_bucket": "recoverable"}
 {"target": "DT-247-AU", "confuser_type": "regional", "text": "Find the record for DT-247-AU", "kind": "identifier", "variant": "wrapped_id", "id_bucket": "recoverable"}
-{"target": "624", "confuser_type": "base_variant", "text": "624", "kind": "identifier", "variant": "separators_dropped", "id_bucket": "recoverable"}
+{"target": "624", "confuser_type": "base_variant", "text": "624", "kind": "identifier", "variant": "unchanged_separator_form", "id_bucket": "recoverable"}
 {"target": "CB-611-K", "confuser_type": "suffix", "text": "Part CB-61I-K", "kind": "identifier", "variant": "noisy_lookup", "id_bucket": "recoverable"}
 {"target": "HZ-481-AU", "confuser_type": "regional", "text": "Of the HZ-481 options, which is for visual alert?", "kind": "qualifier", "variant": "alt_qualifier", "qualifier_mode": "lexical", "qualifier": "visual alert", "catalog_attribute": "visual alarm"}
 {"target": "RV-325-EU", "confuser_type": "regional", "text": "Find the record for RV-325-EU", "kind": "identifier", "variant": "wrapped_id", "id_bucket": "recoverable"}

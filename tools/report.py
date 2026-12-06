@@ -30,10 +30,17 @@ def finding(data: dict) -> str:
     def hits(m: str) -> str:
         return f"{para['methods'][m]['hit@1']['count']}/{para['queries']}"
 
+    dropped = data["seeded"]["variants"]["id_recoverable"]["separators_dropped"]
+
+    def stripped(m: str) -> str:
+        return f"{dropped['methods'][m]['hit@1']}/{dropped['queries']}"
+
     return (
-        f"On {ids['queries']} recoverable seeded ID queries, the first result was a wrong sibling or the correct item "
-        f"at these rates: MiniLM ({rates('minilm')}), BGE ({rates('bge')}), and literal-first exact lookup "
+        f"On {ids['queries']} recoverable seeded ID queries, rank-one sibling errors and correct hits were: "
+        f"MiniLM ({rates('minilm')}), BGE ({rates('bge')}), and literal-first exact lookup "
         f"({rates(REFERENCE)}). [Full grid for every retriever and both catalogs](#demo).\n\n"
+        f"With separators removed, exact lookup hit {stripped(REFERENCE)} recoverable IDs, plain FTS5 hit {stripped('fts5')}, "
+        f"FTS5 with a normalized-ID token hit {stripped('fts5+normid')}, and n-grams hit {stripped('ngram')}. "
         f"When the qualifier was paraphrased without shared words, character n-grams hit {hits('ngram')} seeded targets "
         f"at rank one, MiniLM fusion {hits('rrf-minilm')}, BGE fusion {hits('rrf-bge')}, and exact lookup plus reranking "
         f"{hits('exact+rerank')}. Collision controls are reported separately; they are not in the ID headline."
