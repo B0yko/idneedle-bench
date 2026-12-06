@@ -6,7 +6,7 @@ import pytest
 
 from idneedle_bench import bench
 from idneedle_bench.cli import main
-from idneedle_bench.corpus import DATA
+from idneedle_bench.corpus import DATA, load
 from idneedle_bench.encode import MODELS, fingerprint
 
 
@@ -57,8 +57,19 @@ def test_cli_reports_missing_file(capsys):
     assert "missing.csv" in capsys.readouterr().err
 
 
-def test_qualifier_requires_more_than_a_bare_exact_lookup():
-    result = bench.bundled()
-    for ds in result.values():
-        assert ds["classes"]["qualifier"]["methods"]["exact"]["hit@1"]["rate"] < 1
-        assert all(len(k["methods"]) == len(MODELS) + 6 for k in ds["classes"].values())
+@pytest.mark.parametrize("dataset", bench.BUNDLES)
+def test_rerank_uses_the_paraphrase_to_switch_between_correct_siblings(dataset):
+    # A family-only tie order cannot hit two distinct targets for the same stem.
+    # This empirical guard fails if semantic reranking is disabled or ignores the attribute.
+    p = DATA / dataset
+    rows, qs = load(p / "catalog.csv", p / "queries.jsonl")
+    texts = [q["text"] for q in qs]
+    vectors = bench.cached(p / "vectors.npz", [r["id"] + " " + r["description"] for r in rows], texts)
+    indices = [i for i, q in enumerate(qs) if q.get("qualifier_mode") == "paraphrase"]
+    ranks = bench.rank(rows, [texts[i] for i in indices], {k: (a, b[indices]) for k, (a, b) in vectors.items()})
+    correct: dict[str, set[str]] = {}
+    for i, ranking in zip(indices, ranks["exact+rerank"], strict=True):
+        if ranking and rows[ranking[0]]["id"] == qs[i]["target"]:
+            hit = rows[ranking[0]]
+            correct.setdefault(hit["family"], set()).add(hit["id"])
+    assert any(len(ids) > 1 for ids in correct.values()), "no family changes to another correct sibling on a paraphrase"

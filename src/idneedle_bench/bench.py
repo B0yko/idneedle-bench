@@ -7,7 +7,7 @@ import numpy as np
 
 from .corpus import DATA, Row, load
 from .encode import MODELS, encode, fingerprint
-from .metrics import measure
+from .metrics import REFERENCE, measure
 from .rank import rank
 
 BUNDLES = ("seeded", "esci")
@@ -43,35 +43,24 @@ def examples(catalog: list[Row], queries: list[Row], ranks: dict[str, list[list[
         hits = ranks[method][i]
         return catalog[hits[0]]["id"] if len(hits) else None
 
-    def example(q: Row, i: int, method: str) -> dict:
-        return {
-            "query": q["text"],
-            "target": q["target"],
-            "method": method,
-            "first": first(method, i),
-            "exact_first": first("exact", i),
-        }
+    def example(q: Row, i: int, methods: tuple[str, ...]) -> dict:
+        return {"query": q["text"], "target": q["target"], "first": {m: first(m, i) for m in methods}}
 
     result = {}
     for i, q in enumerate(queries):
         gold = q["target"]
         pred = first(MODELS[0], i)
         if (
-            q["kind"] == "identifier"
+            q.get("id_bucket") == "recoverable"
             and pred
             and pred != gold
-            and first("exact", i) == gold
+            and first(REFERENCE, i) == gold
             and by_id[pred]["family"] == by_id[gold]["family"]
             and "identifier" not in result
         ):
-            result["identifier"] = example(q, i, MODELS[0])
-        if (
-            q["kind"] == "qualifier"
-            and first("rrf", i) == gold
-            and first("exact", i) != gold
-            and "qualifier" not in result
-        ):
-            result["qualifier"] = example(q, i, "rrf")
+            result["identifier"] = example(q, i, (MODELS[0], REFERENCE))
+        if q.get("qualifier_mode") == "paraphrase" and "paraphrase" not in result:
+            result["paraphrase"] = example(q, i, ("ngram", "rrf-minilm", "rrf-bge", REFERENCE, "exact+rerank"))
     return result
 
 
@@ -105,21 +94,36 @@ def bundled(reps: int = 0) -> dict:
 def grid(result: dict, title: str) -> str:
     classes = result["classes"]
     names = next(iter(classes.values()))["methods"]
+    annotated_ids = any(k.startswith("id_") for k in classes)
+    selected = "id_recoverable" if annotated_ids else "identifier"
+    id_label = "recoverable ID" if annotated_ids else "all ID"
+    columns = [(selected, "wrong@1", "ID wrong@1"), (selected, "hit@1", "ID hit@1")]
+    if "qualifier_lexical" in classes or "qualifier_paraphrase" in classes:
+        columns += [("qualifier_lexical", "hit@1", "lex hit@1"), ("qualifier_paraphrase", "hit@1", "para hit@1")]
+    else:
+        columns.append(("qualifier", "hit@1", "qual hit@1"))
+    columns += [("description", "hit@1", "desc hit@1")]
+    for key, label in [("id_ocr_collision", "OCR wrong@1"), ("id_separator_family", "sep wrong@1")]:
+        if key in classes:
+            columns.append((key, "wrong@1", label))
+
+    def n(key: str) -> int:
+        return classes.get(key, {}).get("queries", 0)
+
     text = [
         f"{title} | {result['items']} items, {result['families']} families",
-        "Query counts: " + ", ".join(f"{b['queries']} {k}" for k, b in classes.items()),
-        f"{'retriever':15} {'ID wrong@1':>10} {'ID hit@1':>10} {'qual hit@1':>10} {'desc hit@1':>10}",
+        f"ID columns: {n(selected)} {id_label} / {n('identifier')} identifier queries. "
+        f"Flagged controls: {n('id_ocr_collision')} OCR collision, {n('id_separator_family')} separator-family.",
+        f"Qualifier queries: {n('qualifier')} total ({n('qualifier_lexical')} lexical, {n('qualifier_paraphrase')} paraphrase); "
+        f"{n('description')} description-only.",
+        f"{'retriever':17} " + " ".join(f"{label:>11}" for _, _, label in columns),
     ]
     for name in names:
-        cells = []
-        for kind, metric in [
-            ("identifier", "wrong@1"),
-            ("identifier", "hit@1"),
-            ("qualifier", "hit@1"),
-            ("description", "hit@1"),
-        ]:
-            cells.append(f"{100 * classes[kind]['methods'][name][metric]['rate']:.1f}%" if kind in classes else "-")
-        text.append(f"{name:15} " + " ".join(f"{v:>10}" for v in cells))
+        cells = [
+            f"{classes[key]['methods'][name][metric]['rate'] * 100:.1f}%" if key in classes else "-"
+            for key, metric, _ in columns
+        ]
+        text.append(f"{name:17} " + " ".join(f"{v:>11}" for v in cells))
     return "\n".join(text)
 
 
@@ -127,12 +131,7 @@ def demo_text(data: dict) -> str:
     grids = [grid(res, TITLES.get(name, name)) for name, res in data.items()]
     exemplars = next(iter(data.values()))["examples"]
     pairs = []
-    for kind in ["identifier", "qualifier"]:
-        if kind in exemplars:
-            e = exemplars[kind]
-            pairs.append(
-                f"{e['query']!r} -> {e['method']}: {e['first']} | exact: {e['exact_first'] or '(none)'} | target: {e['target']}"
-            )
-        else:
-            pairs.append(f"No {kind} example with the specified contrast in the first catalog.")
-    return "\n\n".join(grids + ["Selected contrasts (first eligible query in file order):\n" + "\n".join(pairs)])
+    for kind, e in exemplars.items():
+        outputs = " | ".join(f"{name}: {item or '(none)'}" for name, item in e["first"].items())
+        pairs.append(f"{kind}: {e['query']!r} (target {e['target']})\n  {outputs}")
+    return "\n\n".join(grids + (["Examples (first eligible in file order):\n" + "\n".join(pairs)] if pairs else []))

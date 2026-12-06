@@ -8,8 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from idneedle_bench.bench import TITLES, bundled, demo_text
-from idneedle_bench.encode import MODELS
-from idneedle_bench.metrics import BOOT_REPS, BOOT_SEED, METRICS
+from idneedle_bench.metrics import BOOT_REPS, BOOT_SEED, METRICS, REFERENCE
 
 ROOT = Path(__file__).resolve().parents[1]
 DATE = "2026-12-06"
@@ -20,23 +19,24 @@ def pct(value: float) -> str:
 
 
 def finding(data: dict) -> str:
-    seed = data["seeded"]
-    ids = seed["classes"]["identifier"]["methods"]
-    quals = seed["classes"]["qualifier"]["methods"]
+    ids = data["seeded"]["classes"]["id_recoverable"]
 
-    def wrong(method: str) -> str:
-        return pct(ids[method]["wrong@1"]["rate"])
+    def rates(m: str) -> str:
+        row = ids["methods"][m]
+        return f"{pct(row['wrong@1']['rate'])} wrong, {pct(row['hit@1']['rate'])} correct"
 
-    dropped = seed["variants"]["identifier"]["separators_dropped"]
-    n = dropped["queries"]
-    exact, ngram = (dropped["methods"][m]["hit@1"] for m in ["exact", "ngram"])
+    para = data["seeded"]["classes"]["qualifier_paraphrase"]
+
+    def hits(m: str) -> str:
+        return f"{para['methods'][m]['hit@1']['count']}/{para['queries']}"
+
     return (
-        f"On the seeded catalog ({seed['items']} IDs), the identifier wrong-sibling rate at rank one was "
-        f"{wrong(MODELS[0])} for {MODELS[0]}, {wrong('fts5')} for FTS5 BM25, {wrong('rrf')} for hybrid RRF, "
-        f"and {wrong('exact+rerank')} for exact ID plus reranking. On qualifier queries, the bare exact column "
-        f"returned the right item first {pct(quals['exact']['hit@1']['rate'])} of the time, versus "
-        f"{pct(quals['rrf']['hit@1']['rate'])} for RRF. With separators removed, exact lookup hit {exact}/{n} "
-        f"targets at rank one; character n-grams hit {ngram}/{n}."
+        f"On {ids['queries']} recoverable seeded ID queries, the first result was a wrong sibling or the correct item "
+        f"at these rates: MiniLM ({rates('minilm')}), BGE ({rates('bge')}), and literal-first exact lookup "
+        f"({rates(REFERENCE)}). [Full grid for every retriever and both catalogs](#demo).\n\n"
+        f"When the qualifier was paraphrased without shared words, character n-grams hit {hits('ngram')} seeded targets "
+        f"at rank one, MiniLM fusion {hits('rrf-minilm')}, BGE fusion {hits('rrf-bge')}, and exact lookup plus reranking "
+        f"{hits('exact+rerank')}. Collision controls are reported separately; they are not in the ID headline."
     )
 
 
@@ -45,11 +45,22 @@ def card(data: dict) -> str:
         f"# Wrong-sibling rate | {DATE}",
         "",
         "Reproduce: `make report`. Rates are percentages of all queries in each class, including abstentions.",
-        "The last column compares wrong@1 to the bare exact column in percentage points (paired family-bootstrap 95% interval).",
+        "The last column compares wrong@1 to literal-first exact lookup (`exact-tiered`) in percentage points (paired family-bootstrap 95% interval).",
     ]
     for key, res in data.items():
         lines += ["", f"## {TITLES[key]}"]
-        for kind, group in res["classes"].items():
+        order = (
+            "id_recoverable",
+            "id_ocr_collision",
+            "id_separator_family",
+            "qualifier_lexical",
+            "qualifier_paraphrase",
+            "description",
+            "identifier",
+            "qualifier",
+        )
+        for kind in order:
+            group = res["classes"][kind]
             lines += [
                 "",
                 f"### {kind} ({group['queries']} queries)",
@@ -91,13 +102,13 @@ def figure(data: dict, dark: bool) -> bytes:
     bg, fg, line, dot = (
         ("#181818", "#fafafa", "#585858", "#eac18a") if dark else ("#ffffff", "#191919", "#d0d0d0", "#8c470f")
     )
-    methods = list(data["seeded"]["classes"]["identifier"]["methods"])
+    methods = list(data["seeded"]["classes"]["id_recoverable"]["methods"])
     width, height = 885, 125 + 40 * len(methods)
     im = Image.new("RGB", (width, height), bg)
     draw = ImageDraw.Draw(im)
     title, body = ImageFont.load_default(size=24), ImageFont.load_default(size=18)
     draw.text((22, 16), "Wrong sibling at rank one", fill=fg, font=title)
-    draw.text((22, 50), "Identifier queries only. Each track spans 0 to 100%.", fill=fg, font=body)
+    draw.text((22, 50), "Recoverable identifier queries only. Each track spans 0 to 100%.", fill=fg, font=body)
     for j, (name, res) in enumerate(data.items()):
         x = 170 + j * 350
         draw.text((x, 85), "Seeded catalog" if name == "seeded" else "ESCI titles + confusers", fill=fg, font=body)
@@ -105,7 +116,7 @@ def figure(data: dict, dark: bool) -> bytes:
             y = 127 + i * 40
             if not j:
                 draw.text((22, y - 11), method, fill=fg, font=body)
-            v = res["classes"]["identifier"]["methods"][method]["wrong@1"]["rate"]
+            v = res["classes"]["id_recoverable"]["methods"][method]["wrong@1"]["rate"]
             draw.line((x, y, x + 225, y), fill=line, width=2)
             at = round(x + 225 * v)
             draw.ellipse((at - 5, y - 5, at + 5, y + 5), fill=dot)
@@ -131,9 +142,9 @@ def main() -> None:
     md = insert("finding", finding(data), readme.read_text(encoding="utf-8"))
     md = insert("demo", "```text\n" + demo_text(data) + "\n```", md)
     results = {
-        "schema_version": 1,
+        "schema_version": 2,
         "experiment_date": DATE,
-        "bootstrap": {"unit": "family", "seed": BOOT_SEED, "replicates": BOOT_REPS, "reference": "exact"},
+        "bootstrap": {"unit": "family", "seed": BOOT_SEED, "replicates": BOOT_REPS, "reference": REFERENCE},
         "datasets": data,
     }
     dest = ROOT / "results"
