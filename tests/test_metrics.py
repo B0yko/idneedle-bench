@@ -29,15 +29,28 @@ def test_paired_resampling_keeps_clusters_and_query_weighting():
     assert {round(float(v), 4) for v in w[:, -1]} == {0, 0.25, 1}
 
 
+def test_recoverability_is_an_annotation_not_an_outcome():
+    catalog = [{"id": "X1", "family": "X"}, {"id": "X2", "family": "X"}]
+    row = {"kind": "identifier", "target": "X1", "variant": "v", "confuser_type": "suffix"}
+    queries = [row | {"id_bucket": b} for b in ("recoverable", "ocr_collision", "separator_family")] + [row]
+    result = measure(catalog, queries, {"exact-tiered": [[0], [1], [1], []]})["classes"]
+    assert result["identifier"]["queries"] == 4  # unannotated custom rows count here only
+    assert result["identifier"]["methods"]["exact-tiered"]["wrong@1"]["rate"] == 0.5
+    assert result["id_recoverable"]["queries"] == 1
+    assert result["id_recoverable"]["methods"]["exact-tiered"]["wrong@1"]["count"] == 0
+    for k in ("id_ocr_collision", "id_separator_family"):
+        assert result[k]["methods"]["exact-tiered"]["wrong@1"]["count"] == 1
+
+
 def test_counts_denominators_and_delta_sign():
     cat = [{"id": "A1", "family": "A"}, {"id": "A2", "family": "A"}]
     qs = [{"kind": "qualifier", "target": "A1", "variant": "v", "confuser_type": "suffix"}] * 2
-    result = measure(cat, qs, {"exact": [[], [1, 0]], "other": [[0], [0]]}, 10)
+    result = measure(cat, qs, {"exact-tiered": [[], [1, 0]], "other": [[0], [0]]}, 10)
     a = result["classes"]["qualifier"]
     assert a["queries"] == 2
-    assert a["top1_outcomes"]["exact"] == {"target": 0, "sibling": 1, "unrelated": 0, "abstained": 1}
-    assert a["methods"]["exact"]["wrong@1"]["rate"] == 0.5
+    assert a["top1_outcomes"]["exact-tiered"] == {"target": 0, "sibling": 1, "unrelated": 0, "abstained": 1}
+    assert a["methods"]["exact-tiered"]["wrong@1"]["rate"] == 0.5
     assert a["methods"]["other"]["hit@1"]["delta_ci95"] == [1, 1]
-    assert a["methods"]["exact"]["near@5"]["delta_ci95"] == [0, 0]
-    assert result["confusion"]["qualifier"]["suffix"]["methods"]["exact"]["wrong@1"] == 1
+    assert a["methods"]["exact-tiered"]["near@5"]["delta_ci95"] == [0, 0]
+    assert result["confusion"]["qualifier"]["suffix"]["methods"]["exact-tiered"]["wrong@1"] == 1
     assert result["variants"]["qualifier"]["v"]["methods"]["other"]["hit@1"] == 2

@@ -1,6 +1,6 @@
 # Measuring wrong-sibling rate
 
-The unit is a query with one labeled target. All queries in one run search the entire catalog in that file. No ESCI items are mixed into the seeded catalog. Catalog row IDs are the labels; the stored family field specifies which other row is the confuser. See [dataset construction](datasets.md) before interpreting the families as edit-distance neighborhoods.
+The unit is a query with one labeled target. All queries in one run search the entire catalog in that file. No ESCI items are mixed into the seeded catalog. Catalog row IDs are the labels; the stored family field specifies which other rows count as siblings. See [dataset construction](datasets.md) before interpreting the families as edit-distance neighborhoods.
 
 ## Outcomes
 
@@ -15,11 +15,17 @@ Let `t` be the one-based rank of the target and `s` the first rank of a differen
 
 For `[correct, sibling]`, near@5 is one and wrong@5 is zero. For `[unrelated]`, both are zero, as is hit@1. A method that never returns a result has no sibling swaps and no hits. Read both columns. `top1_outcomes` separates each method's queries into target, sibling, unrelated first result, and abstention counts. `tests/test_metrics.py` contains these examples as executable assertions.
 
+## Which queries are in the headline?
+
+`classes.identifier` and `classes.qualifier` are the full pools. Their subgroups overlap the full pools, not each other. The ID headline, figure and first two grid columns use only `id_recoverable`. Wrong@1 **and** hit@1 use that same denominator. `id_ocr_collision` records queries whose noisy code literally names another item. `id_separator_family` isolates families whose keys become identical if punctuation and spaces are removed: the raw literal can distinguish some of them, but a stripped query cannot. The full pools, both flagged controls and each query variant remain inspectable in the card or JSON. Recoverability is a fixture annotation, not a feature of the retriever or a guarantee of success.
+
+`qualifier_lexical` and `qualifier_paraphrase` are reported separately with the same metrics. The second uses a distinguishing attribute phrase with no normalized word shared with the target description. This tests a specific set of paraphrases, not general language understanding. In the demo the first paraphrase in file order is shown regardless of which method wins.
+
 ## Paired intervals
 
-`make report` reports the observed rates and paired differences to `exact` for every method, metric and class in `results/results.json`. The JSON uses fractions; the card prints percentages and percentage-point differences. Within each dataset and query class, resample entire target families with replacement, including all their queries, then recompute query-weighted rates. Every method sees the same sampled families, so an interval on a difference is **not** the difference of two independent intervals. `bootstrap` records the seed, number of replicates and reference. `ci95` and `delta_ci95` are percentile intervals, not a significance test or multiple-comparison correction. They quantify sensitivity to the observed families, not uncertainty about a real catalog's traffic.
+`make report` reports the observed rates and paired differences to `exact-tiered` for every method, metric and class in `results/results.json`. The JSON uses fractions; the card prints percentages and percentage-point differences. Within each dataset and query class, resample entire target families with replacement, including all their queries, then recompute query-weighted rates. Every method sees the same sampled families, so an interval on a difference is **not** the difference of two independent intervals. `bootstrap` records the seed, number of replicates and reference. `ci95` and `delta_ci95` are percentile intervals, not a significance test or multiple-comparison correction. They quantify sensitivity to the observed families, not uncertainty about a real catalog's traffic.
 
-`file_sha256` identifies the catalog, labels and vector archive used for the measured run. `confusion` groups hit@1 and wrong@1 counts by class and construction rule; `variants` groups the same counts by query wording/noise variant. Counts are included so small denominators remain visible. `examples` selects the first qualifying contrast in input order. Those examples illustrate mechanisms; they are not random samples.
+`file_sha256` identifies the catalog, labels and vector archive used for the measured run. `confusion` groups hit@1 and wrong@1 counts by class and construction rule; `variants` groups the same counts by query wording/noise variant. Counts are included so small denominators remain visible. `examples` shows the first recoverable ID on which MiniLM swaps a sibling and literal-first lookup hits, and the first paraphrase regardless of outcome, both in input order. Those examples illustrate mechanisms; they are not random samples.
 
 ## Reproduction
 

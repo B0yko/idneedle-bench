@@ -4,11 +4,22 @@ from collections.abc import Sequence
 
 import numpy as np
 
-from .corpus import KINDS, Row
+from .corpus import Row
 
 METRICS = ("hit@1", "hit@5", "wrong@1", "wrong@5", "near@1", "near@5", "recall@10")
 BOOT_SEED = 1048
 BOOT_REPS = 1000
+REFERENCE = "exact-tiered"
+
+
+def cohorts(q: Row) -> tuple[str, ...]:
+    """All rows enter the full pool. Only explicitly annotated rows enter a subgroup."""
+    kind = q["kind"]
+    if kind == "identifier" and "id_bucket" in q:
+        return kind, "id_" + q["id_bucket"]
+    if kind == "qualifier" and "qualifier_mode" in q:
+        return kind, "qualifier_" + q["qualifier_mode"]
+    return (kind,)
 
 
 def outcomes(ranking: Sequence[int], target: int, families: Sequence[str]) -> list[int]:
@@ -39,12 +50,13 @@ def measure(catalog: list[Row], queries: list[Row], rankings: dict[str, list[lis
         for name, ranks in rankings.items()
     }
     by_kind, confusion, variants = {}, {}, {}
-    for kind in KINDS:
-        idx = [j for j, q in enumerate(queries) if q["kind"] == kind]
-        if not idx:
-            continue
+    groups: dict[str, list[int]] = {}
+    for i, q in enumerate(queries):
+        for group in cohorts(q):
+            groups.setdefault(group, []).append(i)
+    for kind, idx in sorted(groups.items()):
         w = weights([families[targets[i]] for i in idx], reps) if reps else None
-        exact = obs["exact"][idx]
+        exact = obs[REFERENCE][idx]
         methods = {}
         for name, data in obs.items():
             x = data[idx]

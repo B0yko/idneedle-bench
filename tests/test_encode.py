@@ -78,7 +78,7 @@ def test_disk_floor_precedes_download(monkeypatch, tmp_path):
 
 def test_regenerate_archive_stable_and_only_text_features(monkeypatch, tmp_path):
     (tmp_path / "catalog.csv").write_text('id,description\n0-A,"part, 24 V"\n0-B,part two\n', encoding="utf-8")
-    (tmp_path / "queries.jsonl").write_text('{"text":"which Ω?","target":"0-B"}\n', encoding="utf-8")
+    (tmp_path / "queries.jsonl").write_text('\n{"text":"which Ω?","target":"0-B"}\n\t \n', encoding="utf-8")
     docs, qs = ["0-A part, 24 V", "0-B part two"], ["which Ω?"]
 
     def stub(documents, queries, cache_dir):

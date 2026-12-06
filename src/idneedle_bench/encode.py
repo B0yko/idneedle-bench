@@ -158,7 +158,7 @@ def regenerate(dataset: Path, cache_dir: Path) -> Path:
     with (dataset / "catalog.csv").open(encoding="utf-8-sig", newline="") as handle:
         documents = [row["id"] + " " + row["description"] for row in csv.DictReader(handle, strict=True)]
     with (dataset / "queries.jsonl").open(encoding="utf-8-sig") as handle:
-        queries = [json.loads(line)["text"] for line in handle]
+        queries = [json.loads(line)["text"] for line in handle if line.strip()]
     if not documents or not queries:
         raise ValueError(f"{dataset}: catalog and queries must both be nonempty")
     arrays = {"input_sha256": np.array(fingerprint(documents, queries))}

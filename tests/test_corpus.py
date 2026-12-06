@@ -24,11 +24,23 @@ def files(tmp: Path, query: str = json.dumps(ROW)) -> tuple[Path, Path]:
         (json.dumps(ROW | {"target": "no"}), "unknown target"),
         (json.dumps(ROW | {"kind": "other"}), "kind"),
         ("", "nonempty"),
+        (" \t\n", "nonempty"),
+        (json.dumps(ROW | {"id_bucket": "typo"}), "id_bucket"),
+        (json.dumps(ROW | {"qualifier_mode": "lexical"}), "qualifier_mode"),
     ],
 )
 def test_query_errors(tmp_path, query, error):
     with pytest.raises(ValueError, match=error):
         load(*files(tmp_path, query))
+
+
+def test_whitespace_lines_preserve_line_diagnostics(tmp_path):
+    c, q = files(tmp_path, "\n " + json.dumps(ROW) + "\n\t\n")
+    assert load(c, q)[1] == [ROW]
+    with q.open("a") as f:
+        f.write("{oops")
+    with pytest.raises(ValueError, match="queries.jsonl:4"):
+        load(c, q)
 
 
 def test_duplicate_id(tmp_path):

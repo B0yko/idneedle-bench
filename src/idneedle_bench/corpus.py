@@ -27,6 +27,8 @@ def load(catalog: Path, queries: Path) -> tuple[list[Row], list[Row]]:
     labels = []
     with queries.open(encoding="utf-8-sig") as f:
         for i, line in enumerate(f, 1):
+            if not line.strip():
+                continue
             where = f"{queries}:{i}"
             try:
                 q = json.loads(line)
@@ -39,6 +41,12 @@ def load(catalog: Path, queries: Path) -> tuple[list[Row], list[Row]]:
                 raise ValueError(f"{where}: unknown target {q['target']!r}")
             if q["kind"] not in KINDS:
                 raise ValueError(f"{where}: expected kind in {KINDS}")
+            for field, kind, choices in (
+                ("id_bucket", "identifier", ("recoverable", "ocr_collision", "separator_family")),
+                ("qualifier_mode", "qualifier", ("lexical", "paraphrase")),
+            ):
+                if field in q and (q["kind"] != kind or q[field] not in choices):
+                    raise ValueError(f"{where}: {field} must be one of {choices} on {kind} rows")
             labels.append(q)
     if not rows or not labels:
         raise ValueError("catalog and queries must both be nonempty")
