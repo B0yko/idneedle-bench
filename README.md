@@ -3,9 +3,9 @@
 A search for a part number can return its one-character sibling. A lookup can make the opposite mistake: it finds the family but ignores “the 24 V version.” This benchmark tests both on a seeded catalog and on constructed confusers in real product titles.
 
 <!-- finding:start -->
-On 414 recoverable seeded ID queries, rank-one sibling errors and correct hits were: MiniLM (13.5% wrong, 36.7% correct), BGE (19.6% wrong, 58.9% correct), and literal-first exact lookup (2.2% wrong, 88.6% correct). [Full grid for every retriever and both catalogs](#demo).
+On 414 recoverable seeded ID queries, rank-one sibling errors and correct hits were: MiniLM (14.0% wrong, 39.1% correct), BGE (19.6% wrong, 58.9% correct), and literal-first exact lookup (2.2% wrong, 88.6% correct). [Full grid for every retriever and both catalogs](#demo).
 
-With separators removed, exact lookup hit 85/85 recoverable IDs, plain FTS5 hit 0/85, FTS5 with a normalized-ID token hit 85/85, and n-grams hit 63/85. When the qualifier was paraphrased without shared words, character n-grams hit 51/102 seeded targets at rank one, MiniLM fusion 70/102, BGE fusion 83/102, and exact lookup plus reranking 75/102. Collision controls are reported separately; they are not in the ID headline.
+With separators removed, exact lookup hit 85/85 recoverable IDs, plain FTS5 hit 0/85, FTS5 with a normalized-ID token hit 85/85, and n-grams hit 63/85. When the qualifier was paraphrased without shared words, character n-grams hit 51/102 seeded targets at rank one, MiniLM fusion 69/102, BGE fusion 83/102, and exact lookup plus reranking 75/102. Collision controls are reported separately; they are not in the ID headline.
 <!-- finding:end -->
 
 ## Demo
@@ -24,13 +24,13 @@ fts5                     2.2%       71.0%      100.0%       49.0%      100.0%   
 fts5+normid              2.2%       94.0%      100.0%       49.0%      100.0%      100.0%       30.0%
 bm25s                    2.2%       71.0%      100.0%       49.0%      100.0%      100.0%       20.0%
 ngram                    6.0%       94.0%      100.0%       50.0%      100.0%      100.0%       11.2%
-minilm                  13.5%       36.7%       75.5%       52.9%       96.1%       31.2%       17.5%
+minilm                  14.0%       39.1%       76.5%       52.9%       96.1%       18.8%       20.0%
 bge                     19.6%       58.9%       91.2%       71.6%      100.0%       75.0%       38.8%
-rrf-minilm              14.3%       58.0%       94.1%       68.6%       98.0%       56.2%       25.0%
+rrf-minilm              15.0%       58.0%       96.1%       67.6%       98.0%       56.2%       23.8%
 rrf-bge                 13.3%       70.8%       97.1%       81.4%      100.0%       87.5%       37.5%
 exact-tiered             2.2%       88.6%       49.0%       49.0%        0.0%      100.0%       20.0%
 exact-normalised         2.2%       88.6%       49.0%       49.0%        0.0%      100.0%       50.0%
-exact+rerank             2.7%       90.6%       95.1%       73.5%       96.1%      100.0%       18.8%
+exact+rerank             2.2%       91.1%       97.1%       73.5%       96.1%      100.0%       18.8%
 
 Constructed confusers on real ESCI titles | 48 items, 24 families
 ID columns: 192 recoverable ID / 240 identifier queries. Flagged controls: 8 OCR collision, 40 separator-family.
@@ -40,13 +40,13 @@ fts5                     2.1%       68.8%       95.8%       50.0%      100.0%   
 fts5+normid              2.1%       89.6%       95.8%       50.0%      100.0%      100.0%       30.0%
 bm25s                    2.1%       68.8%       95.8%       50.0%      100.0%      100.0%       20.0%
 ngram                    4.2%       95.8%      100.0%       50.0%      100.0%      100.0%       10.0%
-minilm                  19.3%       65.1%       68.8%       52.1%       81.2%       75.0%       40.0%
+minilm                  17.7%       64.6%       75.0%       62.5%       77.1%       87.5%       50.0%
 bge                     13.5%       77.6%       83.3%       58.3%       89.6%       75.0%       42.5%
-rrf-minilm              14.6%       82.8%       83.3%       62.5%       87.5%       75.0%       27.5%
+rrf-minilm              13.5%       83.3%       85.4%       72.9%       91.7%       87.5%       40.0%
 rrf-bge                 13.5%       84.4%       89.6%       64.6%       95.8%       75.0%       40.0%
 exact-tiered             2.1%       85.4%       50.0%       50.0%        0.0%      100.0%       20.0%
 exact-normalised         2.1%       85.4%       50.0%       50.0%        0.0%      100.0%       50.0%
-exact+rerank             3.6%       94.3%       70.8%       62.5%       81.2%      100.0%       20.0%
+exact+rerank             3.6%       94.3%       77.1%       72.9%       77.1%      100.0%       20.0%
 
 Examples (first eligible in file order):
 identifier: 'rv-325-eu' (target RV-325-EU)

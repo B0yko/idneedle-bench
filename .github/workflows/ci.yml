@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       reencode:
-        description: Re-encode the bundled datasets with the pinned models and compare rankings (downloads 157 MB)
+        description: Re-encode the bundled datasets with the pinned models and compare rankings (downloads 225 MB)
         type: boolean
         default: true
       gate:

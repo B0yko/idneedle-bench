@@ -2,7 +2,7 @@
 
 ## 0.1.1 · 2026-12-06
 
-The headline now excludes collision controls and pairs wrong-sibling rate with hit rate. Lexical and zero-overlap paraphrased qualifiers have separate scores. Added literal-first exact lookup, a normalized-ID FTS5 baseline, fusion with each encoder, and families that list a base item beside its variants. Competing methods, cohorts and query sets changed: v0.1.0 and v0.1.1 rates are not directly comparable. Re-encoding on Linux is available through manual CI dispatch.
+The headline now excludes collision controls and pairs wrong-sibling rate with hit rate. Lexical and zero-overlap paraphrased qualifiers have separate scores. Added literal-first exact lookup, a normalized-ID FTS5 baseline, fusion with each encoder, and families that list a base item beside its variants. Competing methods, cohorts and query sets changed: v0.1.0 and v0.1.1 rates are not directly comparable. Manual Ubuntu re-encoding exposed drift in the arm64 int8 MiniLM graph. This snapshot uses the same checkpoint's full-precision graph; ordinary CI and the demo still load only cached vectors.
 
 ## 0.1.0 · 2026-12-06
 

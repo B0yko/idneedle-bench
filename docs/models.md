@@ -14,14 +14,14 @@ Cards, ONNX graphs and tokenizer revisions verified 2026-12-06. Each graph comes
 
 | Key | Model and weight license | Encoding |
 | --- | --- | --- |
-| `minilm` | [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md), Apache-2.0 | Quantized int8 graph. Truncate at 256 tokens; [mean of all unpadded token states](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json). Same recipe for queries and documents. |
+| `minilm` | [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md), Apache-2.0 | Full-precision graph. Truncate at 256 tokens; [mean of all unpadded token states](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json). Same recipe for queries and documents. |
 | `bge` | [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5/blob/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md), MIT | Full-precision graph. Truncate at 512 tokens; [first token (CLS)](https://huggingface.co/BAAI/bge-small-en-v1.5/blob/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling/config.json). Prefix **queries only** with `Represent this sentence for searching relevant passages: ` (one trailing space). |
 
 ### Exact files
 
 | File at immutable revision | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [MiniLM graph](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_qint8_arm64.onnx) | 23026053 | `4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474` |
+| [MiniLM graph](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model.onnx) | 90405214 | `6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452` |
 | [MiniLM tokenizer](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json) | 466247 | `be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037` |
 | [BGE graph](https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/onnx/model.onnx) | 133093490 | `828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35` |
 | [BGE tokenizer](https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer.json) | 711396 | `d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66` |
@@ -31,11 +31,11 @@ Verify the files locally with `find ~/.cache/idneedle-bench/models -type f -exec
 ### Cache contract
 
 - A document is `id + " " + description`, in CSV order. A query is its JSONL `text` in file order. No targets, confuser annotations or query-class labels go into either model.
-- Each model encodes one unpadded text at a time; a different neighboring sentence cannot affect the quantization range. Each row is a 384-dimensional float32 vector scaled to unit L2 norm. The four matrices are `minilm_docs`, `minilm_queries`, `bge_docs`, `bge_queries`; query × document dot products give cosine similarities.
+- Each model encodes one unpadded text at a time. Each row is a 384-dimensional float32 vector scaled to unit L2 norm. The four matrices are `minilm_docs`, `minilm_queries`, `bge_docs`, `bge_queries`; query × document dot products give cosine similarities.
 - The scalar `input_sha256` covers compact, unescaped-Unicode UTF-8 JSON `[documents,queries]` with separators `(',', ':')`. It identifies the **ordered text**, not the labels or the weights. Read the archive with `numpy.load(path, allow_pickle=False)`; get the hash with `archive['input_sha256'].item()`.
 - The reference run used Python 3.11, NumPy 2.4.6, [ONNX Runtime 1.32.0](https://pypi.org/project/onnxruntime/1.32.0/) with the CPU provider, and [tokenizers 0.23.3](https://pypi.org/project/tokenizers/0.23.3/) on macOS arm64. Byte-identical regeneration is checked on this setup, not promised across CPU kernels or compression-library versions. For comparing retrievers, use the committed vectors rather than mixing fresh and archived matrices.
 
-These are two English checkpoints with different preprocessing and numerical precision. Their difference in wrong-sibling rate does not isolate a training, quantization or architecture effect, and is not an estimate for dense retrieval in general.
+These are two English checkpoints with different preprocessing. Their difference in wrong-sibling rate does not isolate a training, quantization or architecture effect, and is not an estimate for dense retrieval in general.
 
 ## Re-encoding check
 
@@ -68,7 +68,7 @@ It also reports, per model, whether the fresh matrices are bit-identical, the la
 
 Why `stable` is the default and why these numbers:
 
-- Exact identity is not guaranteed across CPUs. The reference MiniLM vectors use an int8 graph on arm64; [ONNX Runtime documents differences between integer kernels](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html) (read 2026-12-06). Small floating-point changes can also reorder near-ties.
+- Exact identity is not guaranteed across CPUs. v0.1.0 used MiniLM’s arm64 int8 graph. When tested on the v0.1.1 fixture in [the first Ubuntu re-encoding run](https://github.com/B0yko/idneedle-bench/actions/runs/47672454889), only 78.2% of its seeded first results agreed with the arm64 reference. v0.1.1 therefore uses the publisher's full-precision graph at the same revision, rather than weakening the stability gate. Small floating-point changes can still reorder near-ties.
 - The gate counts queries whose outcome changed, not net rate changes, so a query that gains a hit cannot hide one that loses it. Any reported rate in a group can then move by at most the share the gate allows.
 - The tolerance is an engineering check, not a confidence interval: allow a small shift in the large groups without requiring every item in a small control group to be unchanged. The one-query allowance can be a substantial fraction of a small group; read the actual counts in the report.
 - The overlap and first-result conditions catch lists that differ beyond the labelled items. Vectors whose rows are in another order, for example, fail them even where the scored outcomes happen to match (`tests/test_reencode.py`).

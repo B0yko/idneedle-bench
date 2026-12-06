@@ -44,7 +44,7 @@ _SPECS = {
         "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
         _File("tokenizer.json", 466247, "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"),
         _File(
-            "onnx/model_qint8_arm64.onnx", 23026053, "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
+            "onnx/model.onnx", 90405214, "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452"
         ),
         256,
     ),
