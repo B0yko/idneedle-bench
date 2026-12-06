@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this benchmark and the upstream ESCI dataset when using its title slice."
+title: "idneedle-bench: wrong-sibling rate in catalog search"
+version: 0.1.0
+date-released: 2026-12-06
+type: software
+authors:
+  - given-names: Andrii
+    family-names: Boiko
+repository-code: "https://github.com/B0yko/idneedle-bench"
+url: "https://boiko.ai"
+license: Apache-2.0
+abstract: "An offline identifier-retrieval benchmark that measures wrong-sibling rates and qualifier accuracy on a seeded catalog and constructed confusers on real product titles."
+keywords: [retrieval, embeddings, BM25, hybrid search, part numbers, wrong-sibling rate]
+references:
+  - type: data
+    title: "Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search"
+    authors:
+      - name: "Amazon Science"
+    url: "https://github.com/amazon-science/esci-data"
+    year: 2022
