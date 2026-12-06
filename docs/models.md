@@ -17,6 +17,8 @@ Cards, ONNX graphs and tokenizer revisions verified 2026-12-06. Each graph comes
 | `minilm` | [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md), Apache-2.0 | Full-precision graph. Truncate at 256 tokens; [mean of all unpadded token states](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json). Same recipe for queries and documents. |
 | `bge` | [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5/blob/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md), MIT | Full-precision graph. Truncate at 512 tokens; [first token (CLS)](https://huggingface.co/BAAI/bge-small-en-v1.5/blob/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling/config.json). Prefix **queries only** with `Represent this sentence for searching relevant passages: ` (one trailing space). |
 
+Both return 384-dimensional vectors. Release years follow the publishers' first weight uploads: [MiniLM, August 2021](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/commit/2cfdf1ac2b3fc894d8239133174385c0baed9a17) and [BGE, September 2023](https://huggingface.co/BAAI/bge-small-en-v1.5/commit/9b09f79fe618f3969e13e52f12c01de64145ebc0). Rounded parameter counts (22.7M and 33.4M) come from the float tensor counts in the [MiniLM](https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2) and [BGE](https://huggingface.co/api/models/BAAI/bge-small-en-v1.5) model metadata (`safetensors.parameters.F32`, checked 2026-12-06).
+
 ### Exact files
 
 | File at immutable revision | Bytes | SHA-256 |

@@ -1,12 +1,28 @@
 # idneedle-bench: wrong-sibling rate in catalog search
 
-A search for a part number can return its one-character sibling. A lookup can make the opposite mistake: it finds the family but ignores “the 24 V version.” This benchmark tests both on a seeded catalog and on constructed confusers in real product titles.
+A search for `PX728` returned `PX-72-B` instead of `PX-72-8` in the [four-item example](docs/method.md#try-an-ocr-confusable-pair). **Wrong-sibling rate at rank one** is the share of queries where the first result is another item in the requested item’s family. NearMissRate@k also counts a sibling below the correct item in the first k results.
 
 <!-- finding:start -->
-On 414 recoverable seeded ID queries, rank-one sibling errors and correct hits were: MiniLM (14.0% wrong, 39.1% correct), BGE (19.6% wrong, 58.9% correct), and literal-first exact lookup (2.2% wrong, 88.6% correct). [Full grid for every retriever and both catalogs](#demo).
+This tests two small open embedding models: `sentence-transformers/all-MiniLM-L6-v2` (22.7M parameters, 2021) and `BAAI/bge-small-en-v1.5` (33.4M, 2023). Both run locally on CPU. [Model sources](docs/models.md#model-recipes).
 
-With separators removed, exact lookup hit 85/85 recoverable IDs, plain FTS5 hit 0/85, FTS5 with a normalized-ID token hit 85/85, and n-grams hit 63/85. When the qualifier was paraphrased without shared words, character n-grams hit 51/102 seeded targets at rank one, MiniLM fusion 69/102, BGE fusion 83/102, and exact lookup plus reranking 75/102. Collision controls are reported separately; they are not in the ID headline.
+Why can one character cost a match? The ID and description share one vector. Across the two models and two catalogs, mean cosine similarity was 0.904–0.989 for sibling records (1 means the same direction), versus 0.327–0.655 across families. A close match can identify the family without picking the right item.
+
+First result on 414 recoverable seeded ID queries (excluding OCR collisions and separator-only families):
+
+| Lookup | Wrong sibling | Requested item |
+|---|---:|---:|
+| MiniLM | 14.0% | 39.1% |
+| BGE | 19.6% | 58.9% |
+| Normalized-ID BM25 | 2.2% | 94.0% |
+| Normalized-ID BM25 + MiniLM | 11.6% | 73.4% |
+| Normalized-ID BM25 + BGE | 9.2% | 83.6% |
+| Literal ID, then normalized ID | 2.2% | 88.6% |
+
+On these catalogs the results favor looking up the literal or normalized ID first and using embeddings when the wording matters. On seeded paraphrases, reranking within the matched family hit 75/102 first, versus 50/102 for lookup alone and 51/102 for character n-grams. On seeded description-only queries, BGE hit 102/102. [Every method, both catalogs](#demo).
 <!-- finding:end -->
+
+<a href="results/wrong-sibling-light.png#gh-light-mode-only"><img src="results/wrong-sibling-light.png" alt="Wrong sibling and correct item at rank one, on both catalogs; values in the demo below"></a>
+<a href="results/wrong-sibling-dark.png#gh-dark-mode-only"><img src="results/wrong-sibling-dark.png" alt="Wrong sibling and correct item at rank one, on both catalogs; values in the demo below"></a>
 
 ## Demo
 
@@ -28,6 +44,8 @@ minilm                  14.0%       39.1%       76.5%       52.9%       96.1%   
 bge                     19.6%       58.9%       91.2%       71.6%      100.0%       75.0%       38.8%
 rrf-minilm              15.0%       58.0%       96.1%       67.6%       98.0%       56.2%       23.8%
 rrf-bge                 13.3%       70.8%       97.1%       81.4%      100.0%       87.5%       37.5%
+rrf-normid-minilm       11.6%       73.4%       96.1%       67.6%       98.0%       56.2%       31.2%
+rrf-normid-bge           9.2%       83.6%       97.1%       81.4%      100.0%       87.5%       46.2%
 exact-tiered             2.2%       88.6%       49.0%       49.0%        0.0%      100.0%       20.0%
 exact-normalised         2.2%       88.6%       49.0%       49.0%        0.0%      100.0%       50.0%
 exact+rerank             2.2%       91.1%       97.1%       73.5%       96.1%      100.0%       18.8%
@@ -44,6 +62,8 @@ minilm                  17.7%       64.6%       75.0%       62.5%       77.1%   
 bge                     13.5%       77.6%       83.3%       58.3%       89.6%       75.0%       42.5%
 rrf-minilm              13.5%       83.3%       85.4%       72.9%       91.7%       87.5%       40.0%
 rrf-bge                 13.5%       84.4%       89.6%       64.6%       95.8%       75.0%       40.0%
+rrf-normid-minilm        6.8%       93.2%       85.4%       72.9%       91.7%       87.5%       40.0%
+rrf-normid-bge           7.8%       91.1%       89.6%       64.6%       95.8%       75.0%       40.0%
 exact-tiered             2.1%       85.4%       50.0%       50.0%        0.0%      100.0%       20.0%
 exact-normalised         2.1%       85.4%       50.0%       50.0%        0.0%      100.0%       50.0%
 exact+rerank             3.6%       94.3%       77.1%       72.9%       77.1%      100.0%       20.0%
@@ -51,8 +71,8 @@ exact+rerank             3.6%       94.3%       77.1%       72.9%       77.1%   
 Examples (first eligible in file order):
 identifier: 'rv-325-eu' (target RV-325-EU)
   minilm: RV-325-AU | exact-tiered: RV-325-EU
-paraphrase: 'HZ-273 warning tone' (target HZ-273 X1)
-  ngram: HZ-273 X1 | rrf-minilm: HZ-273 X1 | rrf-bge: HZ-273 X1 | exact-tiered: HZ-273 X1 | exact+rerank: HZ-273 X1
+paraphrase (exact-tiered miss, exact+rerank hit): 'HZ-481 warning tone' (target HZ-481-EU)
+  ngram: HZ-481-AU | rrf-minilm: HZ-481-EU | rrf-bge: HZ-481-EU | exact-tiered: HZ-481-AU | exact+rerank: HZ-481-EU
 ```
 <!-- demo:end -->
 
@@ -63,7 +83,7 @@ paraphrase: 'HZ-273 warning tone' (target HZ-273 X1)
 Use [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer with SQLite FTS5. Install dependencies once; the demo and tests then run without a network or a model download.
 
 ```sh
-git clone git@github.com:B0yko/idneedle-bench.git
+git clone https://github.com/B0yko/idneedle-bench.git
 cd idneedle-bench
 uv sync --locked
 uv run --locked idneedle-bench demo
@@ -72,32 +92,31 @@ uv run --offline pytest -q
 
 ## Run your own catalog
 
-`catalog.csv` has `id,family,description`. A family is a searchable stem that groups near-identical items, not a product category. Each line in `queries.jsonl` has `text`, `target` (a catalog ID), `kind` (`identifier`, `qualifier`, or `description`), `variant` (query template or noise label), and `confuser_type` (family construction rule). Optional `id_bucket` (`recoverable`, `ocr_collision`, `separator_family`) and `qualifier_mode` (`lexical`, `paraphrase`) add scored subgroups. Without these annotations, the grid reports full classes; it never infers recoverability from a ranking. Blank lines are ignored. The [four-row example](examples/catalog.csv) and [its queries](examples/queries.jsonl) show the format.
+`catalog.csv` has `id,family,description`. A family is a searchable stem that groups near-identical items, not a product category. Each line in `queries.jsonl` has `text`, `target` (a catalog ID), `kind` (`identifier`, `qualifier`, or `description`), `variant` (query template or noise label), and `confuser_type` (family construction rule). Optional `id_bucket` (`recoverable`, `ocr_collision`, `separator_family`) and `qualifier_mode` (`lexical`, `paraphrase`) add scored subgroups. Without these annotations, the grid reports full classes; it never infers recoverability from a ranking. Blank lines are ignored. The [example catalog](examples/catalog.csv) and [its queries](examples/queries.jsonl) include `PX728`: the separators are gone but the `8` is intact. Compare the returned item with its `B` sibling in the [worked example](docs/method.md#try-an-ocr-confusable-pair).
 
 ```sh
 uv run --extra models idneedle-bench run --catalog examples/catalog.csv --queries examples/queries.jsonl --out my-results
 ```
 
-This path downloads the pinned open models on first use and encodes the supplied text locally. To save a cache for later, run `uv run --extra models python -m idneedle_bench.encode examples`. Then pass `--vectors examples/vectors.npz` to `run` without the models extra. A fingerprint rejects changed text or reordered rows. No service receives catalog or query text.
+The first run downloads about 225 MB (214 MiB) of pinned model files, then encodes the text locally. The demo needs no download of model files. To save a cache for later, run `uv run --extra models python -m idneedle_bench.encode examples`. Then pass `--vectors examples/vectors.npz` to `run` without the models extra. A fingerprint rejects changed text or reordered rows. No service receives catalog or query text.
 
 ## How the ranking works
 
-All text retrievers read the same ID and description. The structured baselines also get the catalog's ID and family columns; they do not get the target ID or query class. `fts5+normid` gives BM25 an extra normalized-ID token; plain `fts5` does not. Hybrid RRF (reciprocal rank fusion) combines FTS5 BM25 with MiniLM and BGE separately. `exact-tiered` tries literal spelling first; `exact-normalised` always strips separators. The exact column alone cannot use a material or voltage qualifier to break a tie. The reranker can. [Ranking rules and tie policy](docs/retrievers.md) · [Model revisions and licenses](docs/models.md).
+All text retrievers read the same ID and description. The structured baselines also get the catalog's ID and family columns; they do not get the target ID or query class. `fts5+normid` gives BM25 an extra normalized-ID token; plain `fts5` does not. Hybrid RRF (reciprocal rank fusion) combines each encoder with either plain BM25 (`rrf-…`) or BM25 with the normalized-ID field (`rrf-normid-…`), at the same weights. `exact-tiered` tries literal spelling first; `exact-normalised` always strips separators. The exact column alone cannot use a material or voltage qualifier to break a tie. The reranker can. [Ranking rules and tie policy](docs/retrievers.md) · [Model revisions and licenses](docs/models.md).
 
 ## Results and reproduction
 
 The demo recomputes rankings from committed vectors. `make report` also calculates family-paired intervals and regenerates this page, the [result card](results/card.md), [machine-readable results](results/results.json) and figures. `make results` starts one step earlier: it regenerates the data and re-encodes the text on CPU. [Method, metric definitions and uncertainty](docs/method.md) · [Data provenance](docs/datasets.md).
 
-<a href="results/wrong-sibling-light.png#gh-light-mode-only"><img src="results/wrong-sibling-light.png" alt="Recoverable-ID wrong-sibling rates by retriever on each catalog"></a>
-<a href="results/wrong-sibling-dark.png#gh-dark-mode-only"><img src="results/wrong-sibling-dark.png" alt="Recoverable-ID wrong-sibling rates by retriever on each catalog"></a>
-
 ## Limits
 
-The ESCI titles are real. Their sibling items and target labels are constructed for this experiment, not Amazon relevance judgments. Neither catalog estimates how often a production system returns the wrong SKU. Some noisy strings also identify a real sibling; the label records the intended item even when a searcher could not infer it. The [per-variant counts](results/results.json) keep those cases visible. Treat lexical ties, abstentions, and a wrong result from a different family separately from sibling swaps.
+The ESCI titles are real. Their sibling items and target labels are constructed for this experiment, not Amazon relevance judgments. The rates describe two small English encoders on these catalogs, not vector search in general or the frequency of wrong SKUs in production. Some noisy strings also identify a real sibling; the label records the intended item even when a searcher could not infer it. The [per-variant counts](results/results.json) keep those cases visible. Treat lexical ties, abstentions, and a wrong result from a different family separately from sibling swaps.
 
 ## Related work
 
-[BEIR](https://github.com/beir-cellar/beir) evaluates retrieval across tasks; [TREC Product Search](https://trec-product-search.github.io/) evaluates product search. [Amazon ESCI](https://github.com/amazon-science/esci-data) labels exact, substitute, complement and irrelevant products. Here the label is narrower: did the retriever rank the intended identifier above its constructed sibling? A [reported hybrid-search failure](https://github.com/Srinivas26k/srvdb/issues/94) illustrates the problem; it does not establish how common it is. Links checked 2026-12-06.
+[BEIR](https://github.com/beir-cellar/beir) evaluates retrieval across tasks; [TREC Product Search](https://trec-product-search.github.io/) evaluates product search. [Amazon ESCI](https://github.com/amazon-science/esci-data) labels exact, substitute, complement and irrelevant products. Here the label is narrower: did the retriever rank the intended identifier above its constructed sibling? A [reported hybrid-search failure](https://github.com/Srinivas26k/srvdb/issues/94) illustrates the problem; it does not establish how common it is.
+
+Agrawal et al., [Improving Search Suggestions for Alphanumeric Queries](https://arxiv.org/abs/2604.07364v1) (1 April 2026), study suggestions for part numbers, SKUs and model codes using character-level binary codes and optional edit-distance reranking. Their A/B test evaluates suggestions; this benchmark measures which catalog record came first. Links checked 2026-12-06.
 
 ## Citation and license
 
