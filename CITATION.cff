@@ -16,6 +16,14 @@ references:
   - type: data
     title: "Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search"
     authors:
-      - name: "Amazon Science"
+      - {given-names: "Chandan K.", family-names: Reddy}
+      - {given-names: "Lluís", family-names: "Màrquez"}
+      - {given-names: Fran, family-names: Valero}
+      - {given-names: Nikhil, family-names: Rao}
+      - {given-names: Hugo, family-names: Zaragoza}
+      - {given-names: Sambaran, family-names: Bandyopadhyay}
+      - {given-names: Arnab, family-names: Biswas}
+      - {given-names: Anlu, family-names: Xing}
+      - {given-names: Karthik, family-names: Subbian}
     url: "https://github.com/amazon-science/esci-data"
     year: 2022
