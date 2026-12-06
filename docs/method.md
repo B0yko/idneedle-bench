@@ -1,0 +1,29 @@
+# Measuring wrong-sibling rate
+
+The unit is a query with one labeled target. All queries in one run search the entire catalog in that file. No ESCI items are mixed into the seeded catalog. Catalog row IDs are the labels; the stored family field specifies which other row is the confuser. See [dataset construction](datasets.md) before interpreting the families as edit-distance neighborhoods.
+
+## Outcomes
+
+Let `t` be the one-based rank of the target and `s` the first rank of a different item in the target family. A missing item has infinite rank. Each metric divides by **all queries in the class**, including abstentions. The same definitions apply to identifier, qualifier and description-only rows.
+
+| Output key | Event |
+|---|---|
+| `hit@k` | `t <= k` (k = 1, 5). |
+| `wrong@k` | `s <= k` and `s < t` (k = 1, 5). This is the wrong-sibling rate. |
+| `near@k` | `s <= k` (k = 1, 5). NearMissRate@k counts a sibling anywhere in the prefix, even **after** the correct item. |
+| `recall@10` | `t <= 10`. There is only one relevant item per query. |
+
+For `[correct, sibling]`, near@5 is one and wrong@5 is zero. For `[unrelated]`, both are zero, as is hit@1. A method that never returns a result has no sibling swaps and no hits. Read both columns. `top1_outcomes` separates each method's queries into target, sibling, unrelated first result, and abstention counts. `tests/test_metrics.py` contains these examples as executable assertions.
+
+## Paired intervals
+
+`make report` reports the observed rates and paired differences to `exact` for every method, metric and class in `results/results.json`. The JSON uses fractions; the card prints percentages and percentage-point differences. Within each dataset and query class, resample entire target families with replacement, including all their queries, then recompute query-weighted rates. Every method sees the same sampled families, so an interval on a difference is **not** the difference of two independent intervals. `bootstrap` records the seed, number of replicates and reference. `ci95` and `delta_ci95` are percentile intervals, not a significance test or multiple-comparison correction. They quantify sensitivity to the observed families, not uncertainty about a real catalog's traffic.
+
+`confusion` groups hit@1 and wrong@1 counts by class and construction rule; `variants` groups the same counts by query wording/noise variant. Counts are included so small denominators remain visible. `examples` selects the first qualifying contrast in input order. Those examples illustrate mechanisms; they are not random samples.
+
+## Reproduction
+
+- `uv sync --locked` installs the offline run path. `uv run --offline idneedle-bench demo` reranks both corpora; it does not read the committed scores or train a model.
+- `make report` uses the shipped vectors and rebuilds all reported numbers, cards, and both PNG variants. `uv run --offline python tools/report.py --check` checks metrics, README text, and decoded figure pixels against the checkout.
+- `make results` regenerates both labeled catalogs from the committed source slice, runs both encoders locally, and rebuilds the report. Model downloads on first use: see [models](models.md). Weights are not in Git. SQLite, NumPy and CPU kernels are runtime dependencies; exact floating-point embeddings need not be byte-identical across machines.
+- For a new corpus pass both input files to `idneedle-bench run`. Mark near-siblings accurately in `family`; a broad category in that column changes the metric. This is a small-catalog, in-memory test, not a latency or throughput benchmark.
