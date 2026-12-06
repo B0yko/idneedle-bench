@@ -364,8 +364,10 @@ def _rank_ngram(docs: Sequence[str], texts: Sequence[str], tie: np.ndarray, k: i
 
 def _cosine(doc_vecs: np.ndarray, query_vecs: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Rounded cosine matrix [queries, docs]; a zero document vector scores 0, a zero query vector is invalid."""
-    docs = np.asarray(doc_vecs, dtype=np.float32)
-    queries = np.asarray(query_vecs, dtype=np.float32)
+    # Accumulate float32 archive rows in float64 before applying the common tie policy.
+    # This avoids letting platform-specific float32 BLAS kernels reorder near-equal cosines.
+    docs = np.asarray(doc_vecs, dtype=np.float64)
+    queries = np.asarray(query_vecs, dtype=np.float64)
     doc_norm = np.linalg.norm(docs, axis=1, keepdims=True)
     query_norm = np.linalg.norm(queries, axis=1, keepdims=True)
     docs = np.divide(docs, doc_norm, out=np.zeros_like(docs), where=doc_norm > 0)

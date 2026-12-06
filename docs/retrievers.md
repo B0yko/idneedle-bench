@@ -69,7 +69,7 @@ Without vectors, the dense keys, `rrf` and `exact+rerank` are left out. A vector
 
 ### Dense (`vectors`)
 
-- Cosine similarity between query and document vectors (both L2-normalised here, so raw model outputs are fine).
+- Cosine similarity between query and document vectors. Normalize and accumulate in float64 before rounding scores, so a float32 matrix-multiplication kernel does not decide a close tie.
 - Every document gets a score, so a dense list has `min(k, catalog size)` rows, except for a query whose vector is all zeros:
   it has no direction, so the list is empty.
 - The bundled demo reads both query and document vectors from the committed cache. A new catalog can be encoded locally.
