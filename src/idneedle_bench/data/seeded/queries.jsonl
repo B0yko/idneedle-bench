@@ -1,0 +1,672 @@
+{"text": "Part PK-1S6-R3", "target": "PK-156-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "CB-611-L", "target": "CB-611-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Which entry is marked DT-351-X-1?", "target": "DT-351-X-1", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "hyphen"}
+{"text": "CB507X1", "target": "CB-507-X-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "RV-533-K", "target": "RV-533-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "PK2601", "target": "PK-260-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "FN59801", "target": "FN-598-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "rv-429 x1", "target": "RV-429 X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "RV-221-K", "target": "RV-221-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "DT-663-X1", "target": "DT-663-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "MQ-338-S", "target": "MQ-338-S", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Find the record for AX-312-R3", "target": "AX-312-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "DT559AU", "target": "DT-559-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "RV325AU", "target": "RV-325-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "utility cabinet air filter with 12 volts", "target": "HZ-377-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "HZ273X1", "target": "HZ-273-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "ax-624-r3", "target": "AX-624-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "fn-286-01", "target": "FN-286-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Part RV-429 XI", "target": "RV-429 X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "mq-546-r2", "target": "MQ-546-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "PK-260 with table mounting", "target": "PK-260-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "CB-403-EU", "target": "CB-403-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "field kit dial indicator with indoor use", "target": "DT-559-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "CB-507-X-1", "target": "CB-507-X-1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "return line relay socket with indoor use", "target": "RV-221-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "FN-702 with digital", "target": "FN-702-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "RV637EU", "target": "RV-637-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "Of the MQ-546 options, which is for blue?", "target": "MQ-546-R2", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "superseded"}
+{"text": "RV221L", "target": "RV-221-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "FN702R3", "target": "FN-702-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "AX52001", "target": "AX-520-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "AX-208-1", "target": "AX-208-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "PK-156-R2", "target": "PK-156-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "PK260I", "target": "PK-260-I", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "PK-364-01", "target": "PK-364-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "ax-416-b", "target": "AX-416-B", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "dry room flow sensor with analog", "target": "FN-494-O", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "return line circulation pump with aluminum", "target": "RV-117 X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "FN-390-R2", "target": "FN-390-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "return line air filter with aluminum", "target": "RV-325-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "HZ-585 with stainless", "target": "HZ-585 X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "MQ234R3", "target": "MQ-234-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "CB715EU", "target": "CB-715-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "Part MQ-130-0I", "target": "MQ-130-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Find the record for CB-403-AU", "target": "CB-403-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "Part DT-5S9-AU", "target": "DT-559-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "benchtop flow sensor with outdoor use", "target": "AX-416-8", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "service bay inspection lamp with stainless", "target": "MQ-650-5", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Find the record for DT-559-AU", "target": "DT-559-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "Part CB-4O3-EU", "target": "CB-403-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "MQ-442 with 24 volts", "target": "MQ-442-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "RV-117 X1", "target": "RV-117 X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "HZ-273-X1", "target": "HZ-273-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "Part AX-104-8", "target": "AX-104-B", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "PK-572 with 12 volts", "target": "PK-572-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "Part FN-494-O", "target": "FN-494-0", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "RV221K", "target": "RV-221-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "RV117X1", "target": "RV-117-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "PK-156-R3", "target": "PK-156-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Find the record for CB-507-X1", "target": "CB-507-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Part FN-7O2-R3", "target": "FN-702-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Which entry is marked MQ-546-R2?", "target": "MQ-546-R2", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "superseded"}
+{"text": "PK156R2", "target": "PK-156-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Part MQ-442-I", "target": "MQ-442-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "field kit relay socket with 12 volts", "target": "DT-247-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Part MQ-442-0I", "target": "MQ-442-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "field kit air filter with outdoor use", "target": "DT-351-X-1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "service bay air filter with blue", "target": "MQ-338-S", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "dry room inspection lamp with analog", "target": "FN-702-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "PK6761", "target": "PK-676-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "AX312R2", "target": "AX-312-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "hz-169-eu", "target": "HZ-169-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "benchtop circulation pump with 24 volts", "target": "AX-104-B", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Find the record for AX-624-R3", "target": "AX-624-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "Part RV-32S-EU", "target": "RV-325-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "Find the record for AX-104-B", "target": "AX-104-B", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "rv-429-x1", "target": "RV-429-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "fn-390-r2", "target": "FN-390-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "MQ-546-R2", "target": "MQ-546-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Find the record for CB-507-X-1", "target": "CB-507-X-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Find the record for HZ-169-AU", "target": "HZ-169-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "Find the record for FN-494-0", "target": "FN-494-0", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "benchtop air filter with 12 volts", "target": "AX-312-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "Of the RV-221 options, which is for outdoor use?", "target": "RV-221-K", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "suffix"}
+{"text": "Find the record for CB-403-EU", "target": "CB-403-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "field kit circulation pump with blue", "target": "DT-143-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "Find the record for FN-598-1", "target": "FN-598-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "fn-598-01", "target": "FN-598-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "service bay circulation pump with wall mounting", "target": "MQ-130-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "fn-494-o", "target": "FN-494-O", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "workshop relay socket with digital", "target": "CB-299-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "field kit flow sensor with aluminum", "target": "DT-455-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "Find the record for CB-195-X-1", "target": "CB-195-X-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "DT-663 with table mounting", "target": "DT-663-X-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "utility cabinet dial indicator with stainless", "target": "HZ-585 X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Part DT-351-X-I", "target": "DT-351-X-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "service bay air filter with amber", "target": "MQ-338-5", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Part PK-572-I", "target": "PK-572-1", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "fn-702-r3", "target": "FN-702-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "RV637AU", "target": "RV-637-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "MQ-234-R3", "target": "MQ-234-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "benchtop dial indicator with aluminum", "target": "AX-520-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "HZ-273 with amber", "target": "HZ-273-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "Find the record for HZ-273 X1", "target": "HZ-273 X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "utility cabinet circulation pump with digital", "target": "HZ-169-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Which entry is marked RV-221-L?", "target": "RV-221-L", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "suffix"}
+{"text": "workshop relay socket with analog", "target": "CB-299-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "Part DT-I43-L", "target": "DT-143-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Find the record for RV-325-EU", "target": "RV-325-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "DT247AU", "target": "DT-247-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "pk-156-r3", "target": "PK-156-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "mq-338-s", "target": "MQ-338-S", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "AX312R3", "target": "AX-312-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "HZ-169-EU", "target": "HZ-169-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "Find the record for AX-520-1", "target": "AX-520-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "Part AX-520-0I", "target": "AX-520-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Find the record for PK-468-R3", "target": "PK-468-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "AX5201", "target": "AX-520-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "Part RV637-AU", "target": "RV-637-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "Which entry is marked DT-351-X1?", "target": "DT-351-X1", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "hyphen"}
+{"text": "Part RV-22I-K", "target": "RV-221-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Find the record for AX-312-R2", "target": "AX-312-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "RV325EU", "target": "RV-325-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "DT-247 with 24 volts", "target": "DT-247-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Find the record for RV-533-K", "target": "RV-533-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "field kit flow sensor with stainless", "target": "DT-455-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "FN702R2", "target": "FN-702-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "FN-494 with analog", "target": "FN-494-O", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "AX-312 with 24 volts", "target": "AX-312-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "AX-416-8", "target": "AX-416-8", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "ax-208-1", "target": "AX-208-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Part DT-351-XI", "target": "DT-351-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Part CB-71S-EU", "target": "CB-715-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "test stand circulation pump with indoor use", "target": "PK-156-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "Part PK-572-1", "target": "PK-572-I", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "Part FN-7O2-R2", "target": "FN-702-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "utility cabinet dial indicator with aluminum", "target": "HZ-585-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "RV-429 with analog", "target": "RV-429-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "DT663X1", "target": "DT-663-X-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "Of the RV-221 options, which is for indoor use?", "target": "RV-221-L", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "suffix"}
+{"text": "DT-455-K", "target": "DT-455-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "AX-312-R2", "target": "AX-312-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Find the record for MQ-338-S", "target": "MQ-338-S", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "RV-325 with stainless", "target": "RV-325-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "mq-650-s", "target": "MQ-650-S", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Of the PK-676 options, which is for amber?", "target": "PK-676-1", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "leading-zero"}
+{"text": "dry room air filter with stainless", "target": "FN-390-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "HZ273X1", "target": "HZ-273 X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "DT-455 with aluminum", "target": "DT-455-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "RV-533-L", "target": "RV-533-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "fn-286-1", "target": "FN-286-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Of the AX-416 options, which is for outdoor use?", "target": "AX-416-8", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "ocr"}
+{"text": "Find the record for MQ-442-01", "target": "MQ-442-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "PK-468-R3", "target": "PK-468-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "rv-325-eu", "target": "RV-325-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "PK-364 with digital", "target": "PK-364-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "AX-520-01", "target": "AX-520-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "RV-637-AU", "target": "RV-637-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "workshop inspection lamp with 12 volts", "target": "CB-715-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "service bay inspection lamp with aluminum", "target": "MQ-650-S", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "CB-195 with wall mounting", "target": "CB-195-X-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "Part DT-45S-K", "target": "DT-455-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "workshop flow sensor with 12 volts", "target": "CB-507-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "mq-442-01", "target": "MQ-442-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "DT-559-EU", "target": "DT-559-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "MQ-650-S", "target": "MQ-650-S", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "DT247EU", "target": "DT-247-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "DT-143-L", "target": "DT-143-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Find the record for RV-429 X1", "target": "RV-429 X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "HZ481EU", "target": "HZ-481-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "AX-104-B", "target": "AX-104-B", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "fn-494-0", "target": "FN-494-0", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "DT-143 with blue", "target": "DT-143-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "HZ-377 with 12 volts", "target": "HZ-377-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "FN-598-01", "target": "FN-598-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "return line flow sensor with analog", "target": "RV-429-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "utility cabinet flow sensor with amber", "target": "HZ-481-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Part MQ234-R2", "target": "MQ-234-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "MQ-442-01", "target": "MQ-442-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "cb-715-au", "target": "CB-715-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "HZ-585-X1", "target": "HZ-585-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "CB611L", "target": "CB-611-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "Which entry is marked MQ-546-R3?", "target": "MQ-546-R3", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "superseded"}
+{"text": "hz-585-x1", "target": "HZ-585-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "utility cabinet inspection lamp with outdoor use", "target": "HZ-689-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "Part FN-598-0I", "target": "FN-598-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "DT-351-X-1", "target": "DT-351-X-1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "service bay dial indicator with amber", "target": "MQ-546-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "ax-312-r3", "target": "AX-312-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "HZ689L", "target": "HZ-689-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "dt-455-k", "target": "DT-455-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "CB-299 with digital", "target": "CB-299-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Find the record for RV-637-AU", "target": "RV-637-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "AX-104-8", "target": "AX-104-8", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Find the record for DT-143-K", "target": "DT-143-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "pk-572-1", "target": "PK-572-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "HZ-481-AU", "target": "HZ-481-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "PK468R3", "target": "PK-468-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Part DT247-AU", "target": "DT-247-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "PK-676-1", "target": "PK-676-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "RV-325-EU", "target": "RV-325-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "DT-455-L", "target": "DT-455-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "return line relay socket with outdoor use", "target": "RV-221-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "MQ338S", "target": "MQ-338-S", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "dt-143-k", "target": "DT-143-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "RV-637-EU", "target": "RV-637-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "rv-117 x1", "target": "RV-117 X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "workshop inspection lamp with 24 volts", "target": "CB-715-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Find the record for HZ-689-K", "target": "HZ-689-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "AX2081", "target": "AX-208-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "Find the record for DT-455-K", "target": "DT-455-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "utility cabinet circulation pump with analog", "target": "HZ-169-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Part FN-39O-R3", "target": "FN-390-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Part MQ-130-I", "target": "MQ-130-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Part FN-182-O", "target": "FN-182-0", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "HZ-689 with indoor use", "target": "HZ-689-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Part FN-39O-R2", "target": "FN-390-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "test stand dial indicator with 12 volts", "target": "PK-572-1", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Of the AX-416 options, which is for indoor use?", "target": "AX-416-B", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "ocr"}
+{"text": "Part CB-71S-AU", "target": "CB-715-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "benchtop inspection lamp with indoor use", "target": "AX-624-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "Part RV-429-XI", "target": "RV-429-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "cb-611-l", "target": "CB-611-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "FN-182-O", "target": "FN-182-O", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "utility cabinet flow sensor with blue", "target": "HZ-481-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "benchtop dial indicator with stainless", "target": "AX-520-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "rv-117-x1", "target": "RV-117-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "test stand inspection lamp with blue", "target": "PK-676-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "cb-195-x-1", "target": "CB-195-X-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "Find the record for RV-429-X1", "target": "RV-429-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Find the record for MQ-650-5", "target": "MQ-650-5", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "Part CB-507-X-I", "target": "CB-507-X-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Part AX-416-B", "target": "AX-416-8", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "dt-559-eu", "target": "DT-559-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "rv-533-k", "target": "RV-533-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Part HZ-6B9-L", "target": "HZ-689-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Part HZ-585-XI", "target": "HZ-585-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Find the record for HZ-377-L", "target": "HZ-377-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "workshop air filter with table mounting", "target": "CB-403-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "field kit relay socket with 24 volts", "target": "DT-247-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "return line dial indicator with wall mounting", "target": "RV-533-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "hz-169-au", "target": "HZ-169-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "AX1048", "target": "AX-104-8", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "Which entry is marked FN-286-01?", "target": "FN-286-01", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "leading-zero"}
+{"text": "CB-507 with 12 volts", "target": "CB-507-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "DT-247-EU", "target": "DT-247-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "AX104B", "target": "AX-104-B", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "benchtop inspection lamp with outdoor use", "target": "AX-624-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "test stand air filter with digital", "target": "PK-364-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "Part CB-507-XI", "target": "CB-507-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Find the record for MQ-442-1", "target": "MQ-442-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "MQ6505", "target": "MQ-650-5", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "pk-260-1", "target": "PK-260-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Find the record for FN-390-R3", "target": "FN-390-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "Find the record for HZ-585-X1", "target": "HZ-585-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "RV429X1", "target": "RV-429-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "DT351X1", "target": "DT-351-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "CB195X1", "target": "CB-195-X-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "Find the record for DT-247-AU", "target": "DT-247-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "PK156R3", "target": "PK-156-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "CB-715 with 12 volts", "target": "CB-715-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "HZ169EU", "target": "HZ-169-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "Of the HZ-481 options, which is for blue?", "target": "HZ-481-EU", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "regional"}
+{"text": "Find the record for AX-208-01", "target": "AX-208-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "MQ4421", "target": "MQ-442-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "Find the record for HZ-169-EU", "target": "HZ-169-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "FN-182 with aluminum", "target": "FN-182-O", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "PK-468 with wall mounting", "target": "PK-468-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "AX624R3", "target": "AX-624-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "MQ-650 with aluminum", "target": "MQ-650-S", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "FN2861", "target": "FN-286-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "CB-195 with table mounting", "target": "CB-195-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "Part DT-I43-K", "target": "DT-143-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "FN-390-R3", "target": "FN-390-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Part PK-46B-R2", "target": "PK-468-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "dry room relay socket with outdoor use", "target": "FN-286-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "Which entry is marked PK-676-01?", "target": "PK-676-01", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "leading-zero"}
+{"text": "field kit air filter with indoor use", "target": "DT-351-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "pk-468-r2", "target": "PK-468-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "ax-624-r2", "target": "AX-624-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "Which entry is marked AX-416-B?", "target": "AX-416-B", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "ocr"}
+{"text": "Part MQ234-R3", "target": "MQ-234-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Part FN-286-0I", "target": "FN-286-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "DT-663-X-1", "target": "DT-663-X-1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "HZ-689-L", "target": "HZ-689-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "CB-195-X-1", "target": "CB-195-X-1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "Find the record for PK-364-1", "target": "PK-364-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "PK-260-I", "target": "PK-260-I", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "FN-598-1", "target": "FN-598-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "CB507X1", "target": "CB-507-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "MQ-234 with analog", "target": "MQ-234-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "Find the record for DT-143-L", "target": "DT-143-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "RV-533 with table mounting", "target": "RV-533-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Part PK-260-I", "target": "PK-260-1", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "FN-182-0", "target": "FN-182-0", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Find the record for RV-325-AU", "target": "RV-325-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "workshop dial indicator with amber", "target": "CB-611-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "ax-520-1", "target": "AX-520-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Part HZ377-K", "target": "HZ-377-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "HZ-689-K", "target": "HZ-689-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "pk-676-01", "target": "PK-676-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "DT-143 with amber", "target": "DT-143-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Part HZ-6B9-K", "target": "HZ-689-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "DT-351-X1", "target": "DT-351-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "CB611K", "target": "CB-611-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "mq-130-01", "target": "MQ-130-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "FN494O", "target": "FN-494-O", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "AX-208-01", "target": "AX-208-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "PK-260 with wall mounting", "target": "PK-260-I", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "benchtop relay socket with blue", "target": "AX-208-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "HZ-377-K", "target": "HZ-377-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Part MQ-650-S", "target": "MQ-650-5", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "CB-507 with 24 volts", "target": "CB-507-X-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "HZ481AU", "target": "HZ-481-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "Part RV-22I-L", "target": "RV-221-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "dt-247-eu", "target": "DT-247-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "DT-455 with stainless", "target": "DT-455-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Part HZ-48I-AU", "target": "HZ-481-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "AX-104 with 12 volts", "target": "AX-104-8", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "CB-507-X1", "target": "CB-507-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "PK-364 with analog", "target": "PK-364-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "RV-533 with wall mounting", "target": "RV-533-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Part AX-3I2-R3", "target": "AX-312-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "RV-117 with stainless", "target": "RV-117-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "HZ-377 with 24 volts", "target": "HZ-377-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "AX-624 with outdoor use", "target": "AX-624-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "RV-637 with digital", "target": "RV-637-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Part HZ-273-XI", "target": "HZ-273-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Find the record for HZ-273-X1", "target": "HZ-273-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Part MQ-650-5", "target": "MQ-650-S", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "DT143K", "target": "DT-143-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "DT-247 with 12 volts", "target": "DT-247-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Part FN-598-I", "target": "FN-598-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Part HZ-I69-EU", "target": "HZ-169-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "MQ-234 with digital", "target": "MQ-234-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "pk-156-r2", "target": "PK-156-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "Find the record for RV-637-EU", "target": "RV-637-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "Which entry is marked CB-611-K?", "target": "CB-611-K", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "suffix"}
+{"text": "MQ44201", "target": "MQ-442-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "cb-403-eu", "target": "CB-403-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "CB299L", "target": "CB-299-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "utility cabinet inspection lamp with indoor use", "target": "HZ-689-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "workshop circulation pump with table mounting", "target": "CB-195-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "ax-104-b", "target": "AX-104-B", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Find the record for PK-364-01", "target": "PK-364-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "Part HZ-585 XI", "target": "HZ-585 X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "PK468R2", "target": "PK-468-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Part RV637-EU", "target": "RV-637-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "service bay relay socket with digital", "target": "MQ-234-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "CB299K", "target": "CB-299-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "DT143L", "target": "DT-143-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "dry room flow sensor with digital", "target": "FN-494-0", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "PK-676-01", "target": "PK-676-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "RV533K", "target": "RV-533-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "DT455L", "target": "DT-455-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "CB-299 with analog", "target": "CB-299-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Which entry is marked AX-416-8?", "target": "AX-416-8", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "ocr"}
+{"text": "Part CB-61I-K", "target": "CB-611-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "CB-299-K", "target": "CB-299-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "field kit dial indicator with outdoor use", "target": "DT-559-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Find the record for PK-468-R2", "target": "PK-468-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "ax-208-01", "target": "AX-208-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "test stand air filter with analog", "target": "PK-364-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "return line dial indicator with table mounting", "target": "RV-533-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "FN-390 with stainless", "target": "FN-390-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "FN-286-1", "target": "FN-286-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "CB403EU", "target": "CB-403-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "Part PK-676-0I", "target": "PK-676-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "DT455K", "target": "DT-455-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "field kit inspection lamp with table mounting", "target": "DT-663-X-1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Part AX-3I2-R2", "target": "AX-312-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "mq-234-r2", "target": "MQ-234-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "HZ-169 with analog", "target": "HZ-169-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Part FN-286-I", "target": "FN-286-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "MQ-650-5", "target": "MQ-650-5", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "workshop air filter with wall mounting", "target": "CB-403-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "FN-598 with wall mounting", "target": "FN-598-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "Of the CB-611 options, which is for blue?", "target": "CB-611-K", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "suffix"}
+{"text": "Part DT-663-X-I", "target": "DT-663-X-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "FN-494-O", "target": "FN-494-O", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "FN-598 with table mounting", "target": "FN-598-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "hz-377-k", "target": "HZ-377-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "hz-273 x1", "target": "HZ-273 X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "HZ169AU", "target": "HZ-169-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "AX-520 with stainless", "target": "AX-520-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "mq-130-1", "target": "MQ-130-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "MQ-338 with amber", "target": "MQ-338-5", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "cb-299-l", "target": "CB-299-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "return line air filter with stainless", "target": "RV-325-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "AX-624 with indoor use", "target": "AX-624-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "dry room air filter with aluminum", "target": "FN-390-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "Part PK-46B-R3", "target": "PK-468-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Which entry is marked CB-611-L?", "target": "CB-611-L", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "suffix"}
+{"text": "cb-403-au", "target": "CB-403-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "Of the HZ-481 options, which is for amber?", "target": "HZ-481-AU", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "regional"}
+{"text": "AX-624-R2", "target": "AX-624-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Part DT-663-XI", "target": "DT-663-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "FN28601", "target": "FN-286-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "Of the DT-351 options, which is for outdoor use?", "target": "DT-351-X-1", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "hyphen"}
+{"text": "Find the record for FN-182-O", "target": "FN-182-O", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "DT-663 with wall mounting", "target": "DT-663-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "hz-689-l", "target": "HZ-689-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Find the record for PK-572-1", "target": "PK-572-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "Find the record for FN-702-R2", "target": "FN-702-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "AX-520 with aluminum", "target": "AX-520-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "return line inspection lamp with digital", "target": "RV-637-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "test stand inspection lamp with amber", "target": "PK-676-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "cb-507-x-1", "target": "CB-507-X-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "CB-299-L", "target": "CB-299-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Which entry is marked RV-221-K?", "target": "RV-221-K", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "suffix"}
+{"text": "Part CB-195-XI", "target": "CB-195-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "CB-403 with table mounting", "target": "CB-403-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "rv-533-l", "target": "RV-533-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Which entry is marked PK-676-1?", "target": "PK-676-1", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "leading-zero"}
+{"text": "Part MQ-S46-R3", "target": "MQ-546-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "FN390R2", "target": "FN-390-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "PK-572-1", "target": "PK-572-1", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Find the record for RV-533-L", "target": "RV-533-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "AX-312 with 12 volts", "target": "AX-312-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "hz-273-x1", "target": "HZ-273-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "DT-247-AU", "target": "DT-247-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "dry room circulation pump with stainless", "target": "FN-182-0", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Of the CB-611 options, which is for amber?", "target": "CB-611-L", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "suffix"}
+{"text": "pk-364-1", "target": "PK-364-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "hz-481-au", "target": "HZ-481-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "MQ650S", "target": "MQ-650-S", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "fn-390-r3", "target": "FN-390-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "pk-364-01", "target": "PK-364-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "ax-104-8", "target": "AX-104-8", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Find the record for CB-195-X1", "target": "CB-195-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Part RV-S33-K", "target": "RV-533-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "RV533L", "target": "RV-533-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "Find the record for MQ-650-S", "target": "MQ-650-S", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "FN-494-0", "target": "FN-494-0", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Find the record for CB-299-L", "target": "CB-299-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "MQ-130-01", "target": "MQ-130-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "AX624R2", "target": "AX-624-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "CB195X1", "target": "CB-195-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "CB-195-X1", "target": "CB-195-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "dt-559-au", "target": "DT-559-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "Part MQ-338-S", "target": "MQ-338-5", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "benchtop flow sensor with indoor use", "target": "AX-416-B", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Part AX-208-0I", "target": "AX-208-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "pk-676-1", "target": "PK-676-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Find the record for DT-559-EU", "target": "DT-559-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "Find the record for FN-182-0", "target": "FN-182-0", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "HZ-377-L", "target": "HZ-377-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "PK67601", "target": "PK-676-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "Find the record for HZ-689-L", "target": "HZ-689-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "FN-390 with aluminum", "target": "FN-390-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "utility cabinet air filter with 24 volts", "target": "HZ-377-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "field kit circulation pump with amber", "target": "DT-143-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "Of the PK-156 options, which is for indoor use?", "target": "PK-156-R3", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "superseded"}
+{"text": "Which entry is marked PK-156-R2?", "target": "PK-156-R2", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "superseded"}
+{"text": "HZ-585 X1", "target": "HZ-585 X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "Part PK-260-1", "target": "PK-260-I", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "dt-247-au", "target": "DT-247-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "ax-416-8", "target": "AX-416-8", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "HZ-481-EU", "target": "HZ-481-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "Part MQ-S46-R2", "target": "MQ-546-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Find the record for FN-390-R2", "target": "FN-390-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "HZ585X1", "target": "HZ-585 X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "CB-715-EU", "target": "CB-715-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "pk-572-i", "target": "PK-572-I", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "MQ-130 with wall mounting", "target": "MQ-130-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "AX-208 with blue", "target": "AX-208-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "return line inspection lamp with analog", "target": "RV-637-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "MQ-442 with 12 volts", "target": "MQ-442-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "MQ-338 with blue", "target": "MQ-338-S", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "rv-325-au", "target": "RV-325-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "CB-403-AU", "target": "CB-403-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "mq-650-5", "target": "MQ-650-5", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "FN182O", "target": "FN-182-O", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "Part CB-195-X-I", "target": "CB-195-X-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Find the record for DT-663-X1", "target": "DT-663-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "DT-559 with indoor use", "target": "DT-559-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "FN390R3", "target": "FN-390-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Find the record for DT-663-X-1", "target": "DT-663-X-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "test stand relay socket with table mounting", "target": "PK-260-1", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "PK5721", "target": "PK-572-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "hz-585 x1", "target": "HZ-585 X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "Find the record for PK-260-1", "target": "PK-260-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "test stand relay socket with wall mounting", "target": "PK-260-I", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Of the PK-156 options, which is for outdoor use?", "target": "PK-156-R2", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "superseded"}
+{"text": "Part HZ377-L", "target": "HZ-377-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "MQ234R2", "target": "MQ-234-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Find the record for AX-104-8", "target": "AX-104-8", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "utility cabinet relay socket with amber", "target": "HZ-273-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "PK36401", "target": "PK-364-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "DT-143-K", "target": "DT-143-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Find the record for AX-624-R2", "target": "AX-624-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "return line flow sensor with digital", "target": "RV-429 X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "CB-715-AU", "target": "CB-715-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "Part MQ-338-5", "target": "MQ-338-S", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "Part C8-299-K", "target": "CB-299-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "AX-312-R3", "target": "AX-312-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "AX-208 with amber", "target": "AX-208-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "HZ-585 with aluminum", "target": "HZ-585-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "FN1820", "target": "FN-182-0", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "dt-455-l", "target": "DT-455-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "dt-663-x-1", "target": "DT-663-X-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "DT-559-AU", "target": "DT-559-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "HZ-273 X1", "target": "HZ-273 X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "MQ13001", "target": "MQ-130-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "Of the DT-351 options, which is for indoor use?", "target": "DT-351-X1", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "hyphen"}
+{"text": "rv-221-l", "target": "RV-221-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "MQ3385", "target": "MQ-338-5", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "Find the record for AX-520-01", "target": "AX-520-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "rv-637-au", "target": "RV-637-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "Part HZ-48I-EU", "target": "HZ-481-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "service bay flow sensor with 12 volts", "target": "MQ-442-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "dry room circulation pump with aluminum", "target": "FN-182-O", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "HZ-169-AU", "target": "HZ-169-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "Find the record for RV-117 X1", "target": "RV-117 X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "ax-312-r2", "target": "AX-312-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "HZ689K", "target": "HZ-689-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "MQ-546-R3", "target": "MQ-546-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Part RV-117-XI", "target": "RV-117-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "hz-689-k", "target": "HZ-689-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "dry room dial indicator with table mounting", "target": "FN-598-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "FN-494 with digital", "target": "FN-494-0", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "mq-234-r3", "target": "MQ-234-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "Of the PK-676 options, which is for blue?", "target": "PK-676-01", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "leading-zero"}
+{"text": "Part AX-208-I", "target": "AX-208-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "dt-143-l", "target": "DT-143-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Find the record for FN-598-01", "target": "FN-598-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "Part PK-364-I", "target": "PK-364-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "HZ-273 with blue", "target": "HZ-273 X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "test stand flow sensor with wall mounting", "target": "PK-468-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "AX416B", "target": "AX-416-B", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "Part CB-61I-L", "target": "CB-611-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "dry room inspection lamp with digital", "target": "FN-702-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "dt-351-x1", "target": "DT-351-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "test stand flow sensor with table mounting", "target": "PK-468-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "dry room relay socket with indoor use", "target": "FN-286-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "Find the record for CB-715-EU", "target": "CB-715-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "DT559EU", "target": "DT-559-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "Part DT-5S9-EU", "target": "DT-559-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "Part DT247-EU", "target": "DT-247-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "RV429X1", "target": "RV-429 X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "FN-702-R2", "target": "FN-702-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "FN-702-R3", "target": "FN-702-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "service bay circulation pump with table mounting", "target": "MQ-130-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "AX-416-B", "target": "AX-416-B", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "benchtop air filter with 24 volts", "target": "AX-312-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "Find the record for CB-299-K", "target": "CB-299-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "Find the record for FN-702-R3", "target": "FN-702-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "RV-637 with analog", "target": "RV-637-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "RV-429 with digital", "target": "RV-429 X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "Part HZ-I69-AU", "target": "HZ-169-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "ax-520-01", "target": "AX-520-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Which entry is marked PK-156-R3?", "target": "PK-156-R3", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "superseded"}
+{"text": "fn-702-r2", "target": "FN-702-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "workshop circulation pump with wall mounting", "target": "CB-195-X-1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Part PK-1S6-R2", "target": "PK-156-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Part FN-494-0", "target": "FN-494-O", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "PK-468-R2", "target": "PK-468-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "HZ-169 with digital", "target": "HZ-169-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "FN5981", "target": "FN-598-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "cb-195-x1", "target": "CB-195-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "hz-481-eu", "target": "HZ-481-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "Find the record for CB-715-AU", "target": "CB-715-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "PK3641", "target": "PK-364-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "CB-611-K", "target": "CB-611-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Find the record for MQ-130-01", "target": "MQ-130-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "test stand dial indicator with 24 volts", "target": "PK-572-I", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "cb-299-k", "target": "CB-299-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Find the record for MQ-234-R2", "target": "MQ-234-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "PK-260-1", "target": "PK-260-1", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "MQ546R3", "target": "MQ-546-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "MQ-650 with stainless", "target": "MQ-650-5", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "AX-104 with 24 volts", "target": "AX-104-B", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "field kit inspection lamp with wall mounting", "target": "DT-663-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Find the record for MQ-234-R3", "target": "MQ-234-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "MQ1301", "target": "MQ-130-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "hz-377-l", "target": "HZ-377-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "AX-624-R3", "target": "AX-624-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Part PK-676-I", "target": "PK-676-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Part RV-S33-L", "target": "RV-533-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Part AX624-R3", "target": "AX-624-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Find the record for PK-572-I", "target": "PK-572-I", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "Part CB-4O3-AU", "target": "CB-403-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "cb-611-k", "target": "CB-611-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "benchtop circulation pump with 12 volts", "target": "AX-104-8", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "HZ585X1", "target": "HZ-585-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "Part HZ-273 XI", "target": "HZ-273 X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Find the record for AX-208-1", "target": "AX-208-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "RV-117-X1", "target": "RV-117-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "rv-221-k", "target": "RV-221-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "utility cabinet relay socket with blue", "target": "HZ-273 X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "HZ377K", "target": "HZ-377-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "fn-182-o", "target": "FN-182-O", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "service bay flow sensor with 24 volts", "target": "MQ-442-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "MQ546R2", "target": "MQ-546-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Part FN-182-0", "target": "FN-182-O", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "AX20801", "target": "AX-208-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "PK-572 with 24 volts", "target": "PK-572-I", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "RV-429-X1", "target": "RV-429-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "DT663X1", "target": "DT-663-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "Find the record for DT-455-L", "target": "DT-455-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "service bay relay socket with analog", "target": "MQ-234-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "return line circulation pump with stainless", "target": "RV-117-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Find the record for MQ-130-1", "target": "MQ-130-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "PK-364-1", "target": "PK-364-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "Which entry is marked FN-286-1?", "target": "FN-286-1", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "leading-zero"}
+{"text": "Which entry is marked HZ-481-AU?", "target": "HZ-481-AU", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "regional"}
+{"text": "CB403AU", "target": "CB-403-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "workshop flow sensor with 24 volts", "target": "CB-507-X-1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Part RV-117 XI", "target": "RV-117 X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Part RV-32S-AU", "target": "RV-325-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "RV-429 X1", "target": "RV-429 X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "dt-663-x1", "target": "DT-663-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "PK-572-I", "target": "PK-572-I", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Part C8-299-L", "target": "CB-299-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "AX-520-1", "target": "AX-520-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "Find the record for HZ-377-K", "target": "HZ-377-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "Of the FN-286 options, which is for outdoor use?", "target": "FN-286-1", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "leading-zero"}
+{"text": "Find the record for FN-494-O", "target": "FN-494-O", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "mq-442-1", "target": "MQ-442-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Find the record for PK-260-I", "target": "PK-260-I", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "RV-325-AU", "target": "RV-325-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "MQ-130-1", "target": "MQ-130-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "dry room dial indicator with wall mounting", "target": "FN-598-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "RV-117 with aluminum", "target": "RV-117 X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "test stand circulation pump with outdoor use", "target": "PK-156-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "AX4168", "target": "AX-416-8", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "DT351X1", "target": "DT-351-X-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "CB715AU", "target": "CB-715-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "RV-325 with aluminum", "target": "RV-325-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "workshop dial indicator with blue", "target": "CB-611-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "MQ-338-5", "target": "MQ-338-5", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Find the record for RV-117-X1", "target": "RV-117-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Part DT-45S-L", "target": "DT-455-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Part AX624-R2", "target": "AX-624-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "FN-286-01", "target": "FN-286-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "Find the record for MQ-338-5", "target": "MQ-338-5", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "Find the record for HZ-585 X1", "target": "HZ-585 X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "DT-559 with outdoor use", "target": "DT-559-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Find the record for DT-247-EU", "target": "DT-247-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "RV-221-L", "target": "RV-221-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Part AX-416-8", "target": "AX-416-B", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "Of the FN-286 options, which is for indoor use?", "target": "FN-286-01", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "leading-zero"}
+{"text": "Part AX-520-I", "target": "AX-520-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "FN-702 with analog", "target": "FN-702-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "Part AX-104-B", "target": "AX-104-8", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "mq-546-r3", "target": "MQ-546-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "service bay dial indicator with blue", "target": "MQ-546-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "PK572I", "target": "PK-572-I", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "CB-715 with 24 volts", "target": "CB-715-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "MQ-442-1", "target": "MQ-442-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "HZ377L", "target": "HZ-377-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "FN4940", "target": "FN-494-0", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "HZ-689 with outdoor use", "target": "HZ-689-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Of the MQ-546 options, which is for amber?", "target": "MQ-546-R3", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "superseded"}
+{"text": "dt-351-x-1", "target": "DT-351-X-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "pk-468-r3", "target": "PK-468-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "pk-260-i", "target": "PK-260-I", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "cb-715-eu", "target": "CB-715-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "cb-507-x1", "target": "CB-507-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "PK-468 with table mounting", "target": "PK-468-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "Which entry is marked HZ-481-EU?", "target": "HZ-481-EU", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "regional"}
+{"text": "FN-182 with stainless", "target": "FN-182-0", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "MQ-234-R2", "target": "MQ-234-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "fn-598-1", "target": "FN-598-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "mq-338-5", "target": "MQ-338-5", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "benchtop relay socket with amber", "target": "AX-208-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "fn-182-0", "target": "FN-182-0", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Part PK-364-0I", "target": "PK-364-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "rv-637-eu", "target": "RV-637-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "RV117X1", "target": "RV-117 X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "MQ-130 with table mounting", "target": "MQ-130-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "CB-403 with wall mounting", "target": "CB-403-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
