@@ -27,12 +27,16 @@ def finding(data: dict) -> str:
     def wrong(method: str) -> str:
         return pct(ids[method]["wrong@1"]["rate"])
 
+    dropped = seed["variants"]["identifier"]["separators_dropped"]
+    n = dropped["queries"]
+    exact, ngram = (dropped["methods"][m]["hit@1"] for m in ["exact", "ngram"])
     return (
         f"On the seeded catalog ({seed['items']} IDs), the identifier wrong-sibling rate at rank one was "
         f"{wrong(MODELS[0])} for {MODELS[0]}, {wrong('fts5')} for FTS5 BM25, {wrong('rrf')} for hybrid RRF, "
         f"and {wrong('exact+rerank')} for exact ID plus reranking. On qualifier queries, the bare exact column "
         f"returned the right item first {pct(quals['exact']['hit@1']['rate'])} of the time, versus "
-        f"{pct(quals['rrf']['hit@1']['rate'])} for RRF."
+        f"{pct(quals['rrf']['hit@1']['rate'])} for RRF. With separators removed, exact lookup hit {exact}/{n} "
+        f"targets at rank one; character n-grams hit {ngram}/{n}."
     )
 
 
