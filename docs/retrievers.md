@@ -158,9 +158,7 @@ Both columns share steps 1 to 4; they differ only in how step 5 orders the candi
 even the literal query `AX-104 X1` gets its own item first only when the hash happens to agree. `exact-tiered` puts
 the item whose ID is literally in the query first. Details:
 
-- The literal text of a span runs from its first to its last token character, case-folded; the ID is compared the
-  same way (`(AX-104 X1)` in a query matches `AX-104 X1`). No other folding: a non-breaking hyphen, a doubled hyphen
-  or an underscore in place of the ID's hyphen is not literal, and the query falls back to the normalised order.
+- Match the whole case-folded ID at the selected token span, including any leading or trailing ID punctuation. If `RX` and `RX#` share a key, `find RX#` prefers the longer literal spelling. Ordinary wrapping punctuation still allows `(AX-104 X1)` to match `AX-104 X1`. A non-breaking hyphen, doubled hyphen or underscore in place of the ID's hyphen is not literal; in that case use the normalised order.
 - The literal test runs only inside a span that step 3 already selected, so a literal never matches part of a
   longer ID: `AX-104 X1-B` selects the ID `AX-104-X1-B`, not `AX-104 X1`.
 - A query that names no ID literally (`AX104X1`, an OCR-noised or re-spaced ID) is ordered exactly as in

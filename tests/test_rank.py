@@ -454,6 +454,13 @@ def test_tiered_without_a_literal_match_falls_back_to_the_normalised_order(query
     assert _ids(SEP, out["exact-tiered"][0]) == _ids(SEP, out["exact-normalised"][0]) == _hash_order(SEP_KEY)
 
 
+@pytest.mark.parametrize(("query", "expected"), [("rx", "RX"), ("need RX# please", "RX#"), ("find (rx)", "(RX)")])
+def test_literal_tier_preserves_edge_punctuation(query, expected):
+    rows = [_row(x, "RX", "part") for x in ("RX", "RX#", "(RX)")]
+    result = rank(rows, [query], {})
+    assert rows[result["exact-tiered"][0][0]]["id"] == expected
+
+
 def test_tiered_literal_never_matches_part_of_a_longer_id():
     out = rank(SEP, ["AX-104 X1-B", "AX-104-X1-B", "AX-104 X1B"], {})
     for col in EXACT:

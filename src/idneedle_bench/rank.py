@@ -475,11 +475,9 @@ class _Matches:
     rerank: list[int]  # exact+rerank: like tiered, but an attribute query lets the dense model pick a variant
 
 
-def _literal(text: str) -> str:
-    """Case-folded text from its first to its last token character (``(AX-104 X1)`` -> ``ax-104 x1``)."""
-    folded = text.casefold()
-    found = list(_TOKEN.finditer(folded))
-    return folded[found[0].start() : found[-1].end()] if found else ""
+# A selected span carries token positions (to resolve overlap) and its first character
+# position in the case-folded query (to test the entire literal, including edge punctuation).
+_Span = tuple[int, int, str, str, int]
 
 
 class _ExactLookup:
@@ -511,7 +509,8 @@ class _ExactLookup:
     def __init__(self, catalog: Sequence[Mapping[str, str]]) -> None:
         self.ids: dict[str, list[int]] = {}
         self.families: dict[str, list[int]] = {}
-        self.literals = [_literal(row["id"]) for row in catalog]
+        self.literals = [row["id"].casefold() for row in catalog]
+        self.leading = [m.start() if (m := _TOKEN.search(label)) else 0 for label in self.literals]
         for i, row in enumerate(catalog):
             key = normalize_id(row["id"])
             if key:
@@ -521,16 +520,11 @@ class _ExactLookup:
                 self.families.setdefault(fam, []).append(i)
         self.max_len = max((len(key) for key in (*self.ids, *self.families)), default=0)
 
-    def spans(self, text: str) -> tuple[list[tuple[int, int, str, str, str]], bool]:
-        """Selected matches as ``(start_token, end_token, kind, key, literal_text)``, and whether they cover the query.
-
-        ``kind`` is ``"id"`` or ``"family"``; ``literal_text`` is the case-folded query text from the first to the last
-        character of the span's tokens.
-        """
-        folded = text.casefold()
+    def spans(self, folded: str) -> tuple[list[_Span], bool]:
+        """Return selected (start token, end token, kind, key, character offset) spans and token coverage."""
         found_tokens = list(_TOKEN.finditer(folded))
         tokens = [m.group() for m in found_tokens]
-        found: list[tuple[int, int, str, str, str]] = []
+        found: list[_Span] = []
         for start in range(len(tokens)):
             joined = ""
             for end in range(start + 1, len(tokens) + 1):
@@ -539,12 +533,11 @@ class _ExactLookup:
                     break
                 kind = "id" if joined in self.ids else "family" if joined in self.families else None
                 if kind is not None:
-                    literal = folded[found_tokens[start].start() : found_tokens[end - 1].end()]
-                    found.append((start, end, kind, joined, literal))
+                    found.append((start, end, kind, joined, found_tokens[start].start()))
         # longest key first, then ID before family, then leftmost
         found.sort(key=lambda m: (-len(m[3]), m[2] != "id", m[0]))
         taken = [False] * len(tokens)
-        selected: list[tuple[int, int, str, str, str]] = []
+        selected: list[_Span] = []
         for m in found:
             if not any(taken[m[0] : m[1]]):
                 selected.append(m)
@@ -553,7 +546,8 @@ class _ExactLookup:
         return sorted(selected, key=lambda m: m[0]), all(taken)
 
     def candidates(self, text: str) -> _Matches:
-        selected, covered = self.spans(text)
+        folded = text.casefold()
+        selected, covered = self.spans(folded)
         tiered: dict[int, int] = {}
         normalised: dict[int, int] = {}
         rerank: dict[int, int] = {}
@@ -562,10 +556,17 @@ class _ExactLookup:
             tiers[row] = min(tier, tiers.get(row, tier))
 
         id_spans = [m for m in selected if m[2] == "id"]
-        for _, _, _, key, literal in id_spans:
+        for _, _, _, key, pos in id_spans:
+            # RX, RX# and (RX) share a key. Prefer the longest fully spelled ID at this token span.
+            matches = {
+                r
+                for r in self.ids[key]
+                if pos >= self.leading[r] and folded.startswith(self.literals[r], pos - self.leading[r])
+            }
+            longest = max((len(self.literals[r]) for r in matches), default=0)
             best = _NORMALISED
             for row in self.ids[key]:
-                tier = _LITERAL if self.literals[row] == literal else _NORMALISED
+                tier = _LITERAL if row in matches and len(self.literals[row]) == longest else _NORMALISED
                 best = min(best, tier)
                 put(tiered, row, tier)
                 put(rerank, row, tier)
