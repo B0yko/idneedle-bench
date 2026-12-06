@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "idneedle-bench"
-version = "0.1.0"
+version = "0.1.1"
 description = "Wrong-sibling rate: how often does vector or hybrid search return the wrong part number?"
 readme = "README.md"
 requires-python = ">=3.11"

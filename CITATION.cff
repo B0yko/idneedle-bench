@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this benchmark and the upstream ESCI dataset when using its title slice."
 title: "idneedle-bench: wrong-sibling rate in catalog search"
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-06
 type: software
 authors:
