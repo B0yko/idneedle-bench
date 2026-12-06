@@ -56,6 +56,18 @@ def card(data: dict) -> str:
     ]
     for key, res in data.items():
         lines += ["", f"## {TITLES[key]}"]
+        variants = res["variants"]["id_separator_family"]
+        for variant, label in [
+            ("literal", "Literal spelling preserved"),
+            ("separator_collision", "Spelling collapsed"),
+        ]:
+            v = variants[variant]
+            exact = v["methods"]["exact-tiered"]["hit@1"]
+            norm = v["methods"]["exact-normalised"]["hit@1"]
+            lines += [
+                "",
+                f"{label}, separator-only families: literal-first lookup hit {exact}/{v['queries']} targets first; normalized-only lookup hit {norm}/{v['queries']}.",
+            ]
         order = (
             "id_recoverable",
             "id_ocr_collision",
