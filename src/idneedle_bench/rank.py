@@ -6,7 +6,7 @@ in ``docs/retrievers.md``; the short form:
 
 * **Genuine matches only.** Lexical retrievers return documents that share at least one indexed unit with the query
   (score above zero), never a zero-score tail. Dense retrievers score every document, so they always return ``k``.
-  The exact column returns only lookup hits and abstains (empty list) otherwise.
+  The exact columns return only lookup hits and abstain (empty list) otherwise.
 * **Depth.** Each list holds ``min(k, number of genuine matches)`` unique indices; ``k`` defaults to 10.
 * **Ties.** Scores are rounded to a fixed precision, then ties are broken by a neutral key: the SHA-256 of the
   item ID. The order never depends on the row order of the catalog and does not favour any naming pattern
@@ -22,14 +22,18 @@ import re
 import sqlite3
 from collections import Counter
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 
 import numpy as np
 
 __all__ = [
     "BASE_RETRIEVERS",
     "DEFAULT_K",
+    "EXACT_RETRIEVERS",
+    "RERANK",
     "RRF_DEPTH",
     "RRF_K",
+    "RRF_PREFIX",
     "normalize_id",
     "rank",
     "retriever_names",
@@ -46,9 +50,16 @@ NGRAM_RANGE = (3, 5)
 _SIG_FLOAT32 = 6  # dense cosine, bm25s
 _SIG_FLOAT64 = 10  # FTS5 bm25, n-gram cosine, RRF
 
-BASE_RETRIEVERS = ("fts5", "bm25s", "ngram")
-_VECTOR_RETRIEVERS = ("rrf", "exact+rerank")
-_RESERVED = (*BASE_RETRIEVERS, *_VECTOR_RETRIEVERS, "exact")
+BASE_RETRIEVERS = ("fts5", "fts5+normid", "bm25s", "ngram")
+EXACT_RETRIEVERS = ("exact-tiered", "exact-normalised")
+RERANK = "exact+rerank"
+RRF_PREFIX = "rrf-"  # one fusion per dense model: rrf-<vector key>
+# Built-in names a vector key may not take; the old single-column names stay reserved so they cannot reappear as a
+# dense model and be mistaken for the retired columns.
+_RESERVED = (*BASE_RETRIEVERS, *EXACT_RETRIEVERS, RERANK, "exact", "rrf")
+
+# Match tiers of the exact columns: lower is shown first.
+_LITERAL, _NORMALISED, _FAMILY = 0, 1, 2
 
 # Alphanumeric runs, the same token rule as SQLite's unicode61 tokenizer: underscore and punctuation separate.
 _TOKEN = re.compile(r"[^\W_]+")
@@ -69,11 +80,10 @@ def normalize_id(text: str) -> str:
 def retriever_names(vector_keys: Sequence[str]) -> list[str]:
     """Output keys of :func:`rank` for the given dense keys, in output order."""
     names = [*BASE_RETRIEVERS, *vector_keys]
+    names += [RRF_PREFIX + key for key in vector_keys]
+    names += EXACT_RETRIEVERS
     if vector_keys:
-        names.append("rrf")
-    names.append("exact")
-    if vector_keys:
-        names.append("exact+rerank")
+        names.append(RERANK)
     return names
 
 
@@ -87,12 +97,14 @@ def rank(
     """Rank catalog rows for each query text with every retriever.
 
     Args:
-        catalog: rows with ``id`` (unique), ``family`` (the literal identifier stem shared by siblings, may be empty)
-            and ``description``. The searchable document of a row is ``id + " " + description``.
+        catalog: rows with ``id`` (unique, not blank), ``family`` (the literal identifier stem shared by siblings,
+            not blank; an item without siblings is its own family) and ``description``. The searchable document of a
+            row is ``id + " " + description``.
         texts: query texts.
         vectors: dense embeddings, ``{short_key: (doc_vectors[len(catalog), d], query_vectors[len(texts), d])}``.
-            Each key becomes a dense cosine retriever of that name; the first key is the primary model used by
-            ``rrf`` and ``exact+rerank``. With no vectors those two are omitted.
+            Each key becomes a dense cosine retriever of that name and a fusion ``rrf-<key>`` of it with ``fts5``.
+            The first key is the primary model that orders ``exact+rerank``. With no vectors the dense keys, the
+            fusions and ``exact+rerank`` are omitted.
         k: list depth; each list holds ``min(k, genuine matches)`` row indices.
 
     Returns:
@@ -108,6 +120,7 @@ def rank(
     fts_deep = _rank_fts5(docs, texts, tie, depth)
     out: dict[str, list[list[int]]] = {
         "fts5": [[i for i, _ in row[:k]] for row in fts_deep],
+        "fts5+normid": [[i for i, _ in row] for row in _rank_fts5(docs, texts, tie, k, ids=ids)],
         "bm25s": _rank_bm25s(docs, texts, tie, k),
         "ngram": _rank_ngram(docs, texts, tie, k),
     }
@@ -118,29 +131,28 @@ def rank(
         dense[key] = (scores, valid)
         out[key] = _topk_rows(scores, np.broadcast_to(valid[:, None], scores.shape), tie, k)
 
-    if vectors:
-        primary = next(iter(vectors))
-        scores, valid = dense[primary]
+    for key, (scores, valid) in dense.items():
         dense_deep = _topk_rows(scores, np.broadcast_to(valid[:, None], scores.shape), tie, depth)
-        out["rrf"] = [
+        out[RRF_PREFIX + key] = [
             _rrf([fts_row, [(i, float(scores[q, i])) for i in dense_deep[q]]], tie, k)
             for q, fts_row in enumerate(fts_deep)
         ]
 
     lookup = _ExactLookup(catalog)
-    candidates = [lookup.candidates(text) for text in texts]
-    out["exact"] = [_by_key(np.array(c, dtype=np.int64), tie, None, k) for c in candidates]
+    matches = [lookup.candidates(text) for text in texts]
+    out["exact-tiered"] = [_by_tier(m.rows, m.tiered, tie, None, k) for m in matches]
+    out["exact-normalised"] = [_by_tier(m.rows, m.normalised, tie, None, k) for m in matches]
 
     if vectors:
         primary = next(iter(vectors))
         scores = dense[primary][0]
         rerank: list[list[int]] = []
-        for q, cand in enumerate(candidates):
-            if cand:
-                rerank.append(_by_key(np.array(cand, dtype=np.int64), tie, scores[q], k))
+        for q, m in enumerate(matches):
+            if m.rows:
+                rerank.append(_by_tier(m.rows, m.rerank, tie, scores[q], k))
             else:  # no ID and no family in the query: fall back to the dense retriever alone
                 rerank.append(list(out[primary][q]))
-        out["exact+rerank"] = rerank
+        out[RERANK] = rerank
 
     return {name: out[name] for name in retriever_names(list(vectors))}
 
@@ -164,6 +176,8 @@ def _validate(
                 raise ValueError(f"catalog row {n}: field {field!r} must be a string")
         if not row["id"].strip():
             raise ValueError(f"catalog row {n}: empty id")
+        if not row["family"].strip():  # same rule as the loader: an item without siblings is its own family
+            raise ValueError(f"catalog row {n}: blank family")
         if row["id"] in seen:
             raise ValueError(f"catalog row {n}: duplicate id {row['id']!r}")
         seen.add(row["id"])
@@ -171,7 +185,9 @@ def _validate(
         if not isinstance(text, str):
             raise ValueError(f"query {n} must be a string")
     for key, pair in vectors.items():
-        if key in _RESERVED:
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError(f"vector key {key!r} must be a nonempty string")
+        if key in _RESERVED or key.startswith(RRF_PREFIX):
             raise ValueError(f"vector key {key!r} collides with a built-in retriever name")
         if not isinstance(pair, tuple) or len(pair) != 2:
             raise ValueError(f"vectors[{key!r}] must be a (doc_vectors, query_vectors) tuple")
@@ -223,9 +239,15 @@ def _order_scored(scores: Mapping[int, float], tie: np.ndarray, k: int, sig: int
     return [(int(idx[o]), float(rounded[o])) for o in order]
 
 
-def _by_key(idx: np.ndarray, tie: np.ndarray, score_row: np.ndarray | None, k: int) -> list[int]:
-    """Order the given indices by score descending (if any), then by the neutral key; first ``k``."""
-    keys = (tie[idx],) if score_row is None else (tie[idx], -score_row[idx])
+def _by_tier(
+    rows: Sequence[int], tiers: Sequence[int], tie: np.ndarray, score_row: np.ndarray | None, k: int
+) -> list[int]:
+    """Order rows by match tier, then by score descending (if any), then by the neutral key; first ``k``."""
+    idx = np.array(rows, dtype=np.int64)
+    if idx.size == 0:
+        return []
+    tier = np.array(tiers, dtype=np.int64)
+    keys = (tie[idx], tier) if score_row is None else (tie[idx], -score_row[idx], tier)
     return [int(i) for i in idx[np.lexsort(keys)][:k]]
 
 
@@ -247,27 +269,70 @@ def _topk_rows(scores: np.ndarray, keep: np.ndarray, tie: np.ndarray, k: int) ->
 # Lexical retrievers
 
 
-def _fts5_match(text: str) -> str | None:
-    """OR of quoted query terms: BM25 semantics instead of FTS5's implicit AND, and no query-syntax injection."""
-    terms = _unique(_tokens(text))
+def _quote(term: str) -> str:
+    return '"' + term.replace('"', '""') + '"'
+
+
+def _joined_runs(tokens: Sequence[str], max_len: int) -> list[str]:
+    """Concatenations of 2 or more adjacent tokens, at most ``max_len`` characters (``ax 104 8`` -> ``ax104`` ...)."""
+    runs: list[str] = []
+    for start in range(len(tokens)):
+        joined = tokens[start]
+        for end in range(start + 1, len(tokens)):
+            joined += tokens[end]
+            if len(joined) > max_len:
+                break
+            runs.append(joined)
+    return runs
+
+
+def _fts5_match(text: str, normid_len: int | None = None) -> str | None:
+    """OR of quoted query terms: BM25 semantics instead of FTS5's implicit AND, and no query-syntax injection.
+
+    With ``normid_len`` (the ``fts5+normid`` variant) the query also carries every run of adjacent tokens joined
+    without separators, up to the longest normalised catalog ID, restricted to the ``normid`` column: a joined run
+    can match only a normalised ID, never a word of a description.
+    """
+    tokens = _tokens(text)
+    terms = _unique(tokens)
     if not terms:
         return None
-    return " OR ".join('"' + t.replace('"', '""') + '"' for t in terms)
+    parts = [_quote(t) for t in terms]
+    if normid_len is not None:
+        single = set(terms)
+        parts += ["normid : " + _quote(r) for r in _unique(_joined_runs(tokens, normid_len)) if r not in single]
+    return " OR ".join(parts)
 
 
-def _rank_fts5(docs: Sequence[str], texts: Sequence[str], tie: np.ndarray, k: int) -> list[list[tuple[int, float]]]:
-    """SQLite FTS5 with its built-in ``bm25()`` (k1=1.2, b=0.75), ``unicode61`` tokenizer; (index, score) pairs."""
+def _rank_fts5(
+    docs: Sequence[str], texts: Sequence[str], tie: np.ndarray, k: int, *, ids: Sequence[str] | None = None
+) -> list[list[tuple[int, float]]]:
+    """SQLite FTS5 with its built-in ``bm25()`` (k1=1.2, b=0.75), ``unicode61`` tokenizer; (index, score) pairs.
+
+    With ``ids`` (``fts5+normid``) each row also gets a second column holding its normalised ID as one token, and
+    the query adds joined adjacent tokens against that column (see :func:`_fts5_match`).
+    """
     con = sqlite3.connect(":memory:")
     try:
-        con.execute("CREATE VIRTUAL TABLE docs USING fts5(body, tokenize='unicode61')")
-        con.executemany("INSERT INTO docs(rowid, body) VALUES (?, ?)", ((i, d) for i, d in enumerate(docs)))
+        if ids is None:
+            normid_len = None
+            con.execute("CREATE VIRTUAL TABLE docs USING fts5(body, tokenize='unicode61')")
+            con.executemany("INSERT INTO docs(rowid, body) VALUES (?, ?)", ((i, d) for i, d in enumerate(docs)))
+        else:
+            norm = [normalize_id(i) for i in ids]
+            normid_len = max((len(n) for n in norm), default=0)
+            con.execute("CREATE VIRTUAL TABLE docs USING fts5(body, normid, tokenize='unicode61')")
+            con.executemany(
+                "INSERT INTO docs(rowid, body, normid) VALUES (?, ?, ?)",
+                ((i, d, n) for i, (d, n) in enumerate(zip(docs, norm, strict=True))),
+            )
         results: list[list[tuple[int, float]]] = []
         memo: dict[str, list[tuple[int, float]]] = {}
         for text in texts:
             if text in memo:
                 results.append(memo[text])
                 continue
-            match = _fts5_match(text)
+            match = _fts5_match(text, normid_len)
             scores: dict[int, float] = {}
             if match is not None:
                 # bm25() is lower-is-better; negate it so that higher is better everywhere
@@ -400,20 +465,53 @@ def _rrf(lists: Sequence[Sequence[tuple[int, float]]], tie: np.ndarray, k: int) 
 # Exact identifier column
 
 
-class _ExactLookup:
-    """Normalised lookup of full IDs and family stems as token-aligned spans of the query.
+@dataclass(frozen=True)
+class _Matches:
+    """Candidate rows of one query with their tier in each exact column (lower is shown first)."""
 
-    A key matches only a run of whole query tokens whose concatenation equals it, so ``AX-10`` never matches inside
-    ``AX-104-8`` and ``AX-104`` never matches inside ``XAX-104`` or ``AX1045``. Overlapping matches are resolved
-    longest first (``AX-104-8-EU`` beats ``AX-104-8``); at equal length an ID beats a family, then the leftmost wins.
-    If any selected span is an ID, the candidates are the rows with those IDs; otherwise the rows of the matched
-    families; otherwise none (abstain). Several rows can share one normalised ID (``AX-1048`` and ``AX-104-8``):
-    all of them are candidates and the caller orders them.
+    rows: list[int]
+    tiered: list[int]  # exact-tiered: literal ID, then normalised ID, then family rows
+    normalised: list[int]  # exact-normalised: normalised ID, then family rows
+    rerank: list[int]  # exact+rerank: like tiered, but an attribute query lets the dense model pick a variant
+
+
+def _literal(text: str) -> str:
+    """Case-folded text from its first to its last token character (``(AX-104 X1)`` -> ``ax-104 x1``)."""
+    folded = text.casefold()
+    found = list(_TOKEN.finditer(folded))
+    return folded[found[0].start() : found[-1].end()] if found else ""
+
+
+class _ExactLookup:
+    """Identifier lookup of full IDs and family stems as token-aligned spans of the query.
+
+    Spans: a key (a normalised ID or family stem) matches only a run of whole query tokens whose concatenation equals
+    it, so ``AX-10`` never matches inside ``AX-104-8`` and ``AX-104`` never matches inside ``XAX-104`` or ``AX1045``.
+    Overlapping matches are resolved longest first (``AX-104-8-EU`` beats ``AX-104-8``); at equal length an ID beats a
+    family, then the leftmost wins.
+
+    Candidates: if any selected span is an ID, the rows with those IDs; otherwise the rows of the matched families;
+    otherwise none (abstain). An ID span whose key is also a family stem (a base item ``6205`` listed next to its
+    variants ``6205-2Z``) adds that family's rows too, after the ID rows.
+
+    Tiers, decided per row and the best one kept:
+
+    * literal ID (``exact-tiered`` only): the case-folded query text of the span equals the case-folded ID, so
+      ``AX-104 X1`` puts the item ``AX-104 X1`` before its separator sibling ``AX-104-X1``. The literal test runs
+      only inside a span already selected on normalised keys, so a literal never matches part of a longer ID;
+    * normalised ID: every row whose ID normalises to the span's key (``AX-1048`` and ``AX-104-8``);
+    * family: the rows of a family stem.
+
+    ``exact+rerank`` uses the ``exact-tiered`` tiers with one change: when the query has tokens outside its ID and
+    family spans (an attribute such as ``with metal shields``), the family rows added to an ID span join that span's
+    best tier, so the dense model can choose the variant the attribute asks for. A query that is only the ID keeps
+    the base item first.
     """
 
     def __init__(self, catalog: Sequence[Mapping[str, str]]) -> None:
         self.ids: dict[str, list[int]] = {}
         self.families: dict[str, list[int]] = {}
+        self.literals = [_literal(row["id"]) for row in catalog]
         for i, row in enumerate(catalog):
             key = normalize_id(row["id"])
             if key:
@@ -423,34 +521,65 @@ class _ExactLookup:
                 self.families.setdefault(fam, []).append(i)
         self.max_len = max((len(key) for key in (*self.ids, *self.families)), default=0)
 
-    def spans(self, text: str) -> list[tuple[int, int, str, str]]:
-        """Selected matches as ``(start_token, end_token, kind, key)``, kind ``"id"`` or ``"family"``."""
-        tokens = _tokens(text)
-        found: list[tuple[int, int, str, str]] = []
+    def spans(self, text: str) -> tuple[list[tuple[int, int, str, str, str]], bool]:
+        """Selected matches as ``(start_token, end_token, kind, key, literal_text)``, and whether they cover the query.
+
+        ``kind`` is ``"id"`` or ``"family"``; ``literal_text`` is the case-folded query text from the first to the last
+        character of the span's tokens.
+        """
+        folded = text.casefold()
+        found_tokens = list(_TOKEN.finditer(folded))
+        tokens = [m.group() for m in found_tokens]
+        found: list[tuple[int, int, str, str, str]] = []
         for start in range(len(tokens)):
             joined = ""
             for end in range(start + 1, len(tokens) + 1):
                 joined += tokens[end - 1]
                 if len(joined) > self.max_len:
                     break
-                if joined in self.ids:
-                    found.append((start, end, "id", joined))
-                elif joined in self.families:
-                    found.append((start, end, "family", joined))
+                kind = "id" if joined in self.ids else "family" if joined in self.families else None
+                if kind is not None:
+                    literal = folded[found_tokens[start].start() : found_tokens[end - 1].end()]
+                    found.append((start, end, kind, joined, literal))
         # longest key first, then ID before family, then leftmost
         found.sort(key=lambda m: (-len(m[3]), m[2] != "id", m[0]))
         taken = [False] * len(tokens)
-        selected: list[tuple[int, int, str, str]] = []
+        selected: list[tuple[int, int, str, str, str]] = []
         for m in found:
             if not any(taken[m[0] : m[1]]):
                 selected.append(m)
                 for t in range(m[0], m[1]):
                     taken[t] = True
-        return sorted(selected, key=lambda m: m[0])
+        return sorted(selected, key=lambda m: m[0]), all(taken)
 
-    def candidates(self, text: str) -> list[int]:
-        selected = self.spans(text)
-        id_hits = [i for _, _, kind, key in selected if kind == "id" for i in self.ids[key]]
-        if id_hits:
-            return list(dict.fromkeys(id_hits))
-        return list(dict.fromkeys(i for _, _, kind, key in selected if kind == "family" for i in self.families[key]))
+    def candidates(self, text: str) -> _Matches:
+        selected, covered = self.spans(text)
+        tiered: dict[int, int] = {}
+        normalised: dict[int, int] = {}
+        rerank: dict[int, int] = {}
+
+        def put(tiers: dict[int, int], row: int, tier: int) -> None:
+            tiers[row] = min(tier, tiers.get(row, tier))
+
+        id_spans = [m for m in selected if m[2] == "id"]
+        for _, _, _, key, literal in id_spans:
+            best = _NORMALISED
+            for row in self.ids[key]:
+                tier = _LITERAL if self.literals[row] == literal else _NORMALISED
+                best = min(best, tier)
+                put(tiered, row, tier)
+                put(rerank, row, tier)
+                put(normalised, row, _NORMALISED)
+            for row in self.families.get(key, []):
+                if row in self.ids[key]:
+                    continue
+                put(tiered, row, _FAMILY)
+                put(normalised, row, _FAMILY)
+                put(rerank, row, _FAMILY if covered else best)
+        if not id_spans:
+            for _, _, _, key, _ in selected:
+                for row in self.families[key]:
+                    for tiers in (tiered, normalised, rerank):
+                        put(tiers, row, _FAMILY)
+        rows = list(tiered)
+        return _Matches(rows, [tiered[r] for r in rows], [normalised[r] for r in rows], [rerank[r] for r in rows])
