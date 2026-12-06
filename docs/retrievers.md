@@ -7,7 +7,7 @@ rank(catalog, texts, vectors, *, k=10) -> dict[str, list[list[int]]]
 ```
 
 - `catalog`: rows with `id` (unique), `family` (the literal identifier stem shared by siblings, e.g. `AX-104` for
-  `AX-104-8` and `AX-104-B`; may be empty) and `description`.
+  `AX-104-8` and `AX-104-B`) and `description`.
 - `texts`: the query strings.
 - `vectors`: `{short_key: (doc_vectors, query_vectors)}`, one entry per embedding model, rows aligned with `catalog`
   and `texts`. The first key is the **primary** model.
@@ -70,9 +70,9 @@ Without vectors, the dense keys, `rrf` and `exact+rerank` are left out. A vector
 ### Dense (`vectors`)
 
 - Cosine similarity between query and document vectors (both L2-normalised here, so raw model outputs are fine).
-- Every document gets a score, so a dense list is always `k` long, except for a query whose vector is all zeros:
+- Every document gets a score, so a dense list has `min(k, catalog size)` rows, except for a query whose vector is all zeros:
   it has no direction, so the list is empty.
-- The repository embeds nothing at query time: vectors come from the cache built by `make results`.
+- The bundled demo reads both query and document vectors from the committed cache. A new catalog can be encoded locally.
 
 ### `rrf`
 
@@ -107,9 +107,7 @@ Without vectors, the dense keys, `rrf` and `exact+rerank` are left out. A vector
    (`the 24 V version of AX-104`) it is the honest result of a lookup that cannot read meaning.
 
 **Ambiguous normalised IDs.** Separator variants are distinct catalog items that normalise to the same key, e.g.
-`AX-1048` and `AX-104-8`. A query for either finds both, and the neutral order decides which comes first. Across
-many such pairs that is a coin flip, so `exact` alone puts the wrong one first in about half of them. This is a real
-property of normalised matching, reported as a result, not hidden by preferring a literal string match.
+`AX-1048` and `AX-104-8`. A query for either finds both, and the hash order always picks the same one. Test each member once and that choice is right once. A traffic-weighted rate would depend on which member is requested more often. This baseline does not prefer the raw literal before normalising.
 
 **Known limit.** Separator-insensitive matching can join words: if the catalog has an ID `A100`, the query
 `a 100 W adapter` matches it. This is the price of matching `AX 104 8` to `AX-104-8`; the benchmark keeps it.
@@ -122,8 +120,7 @@ property of normalised matching, reported as a result, not hidden by preferring 
 - The list holds only candidates (one row for a unique full ID, the family otherwise); it is never padded with
   rows from outside the family.
 - **Fallback.** When `exact` abstains (no ID and no family in the query: description-only queries, OCR-noised
-  IDs like `AX-1O4-8`), `exact+rerank` returns the primary dense list unchanged. A production search box behaves
-  like this: the ID column narrows the result when an ID is there, and semantic search answers otherwise. Without
+  IDs like `AX-1O4-8`), `exact+rerank` returns the primary dense list unchanged. In this baseline the ID column narrows the result when an ID is present, and semantic search answers otherwise. Without
   the fallback this retriever would score zero on every query the ID column cannot parse, and the comparison would
   only restate the abstentions of `exact`. On those queries it equals the dense model by construction, which the
   results tables make visible.
@@ -148,8 +145,7 @@ property of normalised matching, reported as a result, not hidden by preferring 
 
 - The core needs numpy and `bm25s`; `sqlite3` is in the standard library. `bm25s` 0.3.17 has a hard dependency on
   numpy alone, so scipy is not needed. It is imported only when `rank` runs.
-- Developed and tested with Python 3.11, 3.12 and 3.13, numpy 2.5.5, bm25s 0.3.17 and SQLite 3.53.1, which uv's
-  Python 3.12 bundles, with FTS5 compiled in. Any Python whose `sqlite3` has FTS5 works.
+- The reference environment is in `uv.lock`; Python needs `sqlite3` with FTS5 compiled in. Inspect it with `uv run python -c 'import numpy, sqlite3; print(numpy.__version__, sqlite3.sqlite_version)'`.
 - `tests/test_rank.py::test_demo_sized_run_is_fast` checks that 1,200 queries over 300 items with one 64-dimension
   dense model finish in under 10 seconds. Reproduce the tests with `uv run pytest tests/test_rank.py -q`.
 
