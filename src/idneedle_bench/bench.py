@@ -59,7 +59,12 @@ def examples(catalog: list[Row], queries: list[Row], ranks: dict[str, list[list[
             and "identifier" not in result
         ):
             result["identifier"] = example(q, i, (MODELS[0], REFERENCE))
-        if q.get("qualifier_mode") == "paraphrase" and "paraphrase" not in result:
+        if (
+            q.get("qualifier_mode") == "paraphrase"
+            and "paraphrase" not in result
+            and first(REFERENCE, i) != gold
+            and first("exact+rerank", i) == gold
+        ):
             result["paraphrase"] = example(q, i, ("ngram", "rrf-minilm", "rrf-bge", REFERENCE, "exact+rerank"))
     return result
 
@@ -133,5 +138,6 @@ def demo_text(data: dict) -> str:
     pairs = []
     for kind, e in exemplars.items():
         outputs = " | ".join(f"{name}: {item or '(none)'}" for name, item in e["first"].items())
-        pairs.append(f"{kind}: {e['query']!r} (target {e['target']})\n  {outputs}")
+        label = f"paraphrase ({REFERENCE} miss, exact+rerank hit)" if kind == "paraphrase" else kind
+        pairs.append(f"{label}: {e['query']!r} (target {e['target']})\n  {outputs}")
     return "\n\n".join(grids + (["Examples (first eligible in file order):\n" + "\n".join(pairs)] if pairs else []))

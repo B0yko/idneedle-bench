@@ -1,3 +1,4 @@
-{"text":"PX-72-8","target":"PX-72-8","kind":"identifier","variant":"literal","confuser_type":"ocr"}
+{"text":"PX-72-8","target":"PX-72-8","kind":"identifier","variant":"literal","confuser_type":"ocr","id_bucket":"recoverable"}
+{"text":"PX728","target":"PX-72-8","kind":"identifier","variant":"separators_dropped","confuser_type":"ocr","id_bucket":"recoverable"}
 {"text":"digital version of FM-16","target":"FM-16-1","kind":"qualifier","variant":"attribute","confuser_type":"leading-zero"}
 {"text":"stainless outdoor circulation pump","target":"PX-72-8","kind":"description","variant":"description_only","confuser_type":"ocr"}

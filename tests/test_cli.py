@@ -1,3 +1,4 @@
+import os
 import socket
 from pathlib import Path
 
@@ -22,6 +23,40 @@ def test_offline_demo_matches_readme(monkeypatch, capsys):
     assert f"```text\n{output}```" in readme
     assert all(model in output for model in MODELS)
     assert all(title in output for title in bench.TITLES.values())
+
+
+@pytest.mark.parametrize("eligible", [False, True])
+def test_first_paraphrase_exact_miss_rerank_hit(eligible):
+    rows = [{"id": "A", "family": "AB"}, {"id": "B", "family": "AB"}]
+    # Lexical recovery, both hit, regression, both miss, then (optionally) two recoveries.
+    modes = ["lexical", "paraphrase", "paraphrase", "paraphrase"] + ["paraphrase"] * (2 if eligible else 0)
+    queries = [{"text": str(i), "target": "A", "qualifier_mode": mode} for i, mode in enumerate(modes)]
+    ranks = {k: [[0]] * len(queries) for k in ("minilm", "ngram", "rrf-minilm", "rrf-bge")}
+    ranks["exact-tiered"] = [[1], [0], [0], [1], [], [1]][: len(queries)]
+    ranks["exact+rerank"] = [[0], [0], [1], [1], [0], [0]][: len(queries)]
+    examples = bench.examples(rows, queries, ranks)
+    if eligible:
+        assert examples["paraphrase"]["query"] == "4"
+        assert examples["paraphrase"]["first"]["exact-tiered"] is None
+    else:
+        assert "paraphrase" not in examples
+
+
+@pytest.mark.skipif("IDNEEDLE_MODEL_DIR" not in os.environ, reason="requires cached CPU models")
+def test_custom_ocr_example_with_cached_cpu_models(monkeypatch):
+    def no_network(*args, **kwargs):
+        pytest.fail("cached CPU inference must not download weights")
+
+    monkeypatch.setattr(socket.socket, "connect", no_network)
+    folder = Path(__file__).parents[1] / "examples"
+    result = bench.evaluate(
+        folder / "catalog.csv", folder / "queries.jsonl", None, Path(os.environ["IDNEEDLE_MODEL_DIR"])
+    )
+    assert result["examples"]["identifier"] == {
+        "query": "PX728",
+        "target": "PX-72-8",
+        "first": {"minilm": "PX-72-B", "exact-tiered": "PX-72-8"},
+    }
 
 
 def test_cache_rejects_reordering(tmp_path):
