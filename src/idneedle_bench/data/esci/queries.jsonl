@@ -1,0 +1,336 @@
+{"text": "RT32051", "target": "RT3205-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "Find the record for JTD877RP-AU", "target": "JTD877RP-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "Vita Classic Vinyl Raised White x Modular Garden Bed H with large bin", "target": "VT17108-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "wdbsmt0040bbk-nesn-r3", "target": "WDBSMT0040BBK-NESN-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "RB4306-R3", "target": "RB4306-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Greenes Fence Garden Bed Ft x Ft x in Cedar with two units", "target": "RC6S6T35B-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "Find the record for JTD1506RP-K", "target": "JTD1506RP-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "rc12s28b-x-1", "target": "RC12S28B-X-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "RX5248 X1", "target": "RX5248 X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "rb4165-i", "target": "RB4165-I", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Part JTDB77RP-AU", "target": "JTD877RP-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "JTD1506RP with white carton", "target": "JTD1506RP-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "DTXC3529-S", "target": "DTXC3529-S", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Really RAD Robots YakBot with small bin", "target": "YC-01-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "Find the record for DTXC3529-5", "target": "DTXC3529-5", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "RTDVD3215-R3", "target": "RTDVD3215-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "WDBSMT0040BBK-NESN with brown carton", "target": "WDBSMT0040BBK-NESN-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "rx5248 x1", "target": "RX5248 X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "RC6S6T35B with one unit", "target": "RC6S6T35B-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "WD My Passport Wireless Pro Portable External Hard Drive Wifi USB with brown carton", "target": "WDBSMT0040BBK-NESN-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "Part DTXC3S22-EU", "target": "DTXC3522-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "RB4306 with large bin", "target": "RB4306-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "sul6651-0", "target": "SUL6651-0", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "RB4165-1", "target": "RB4165-1", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Find the record for DTXC3522-AU", "target": "DTXC3522-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "RC6S6T35B-01", "target": "RC6S6T35B-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "Part RTDVD321S-R2", "target": "RTDVD3215-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Part JTD15O7RP-R2", "target": "JTD1507RP-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Evemodel Set HO Scale Railroad Train Track Crossing Sign Heads LED Made Circuit Board Flasher-Flashing Red Train Stop Signal Lights Decoration and Party with two units", "target": "JTD877RP-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Find the record for RC12S28B-X-1", "target": "RC12S28B-X-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "SUL6651 with brown carton", "target": "SUL6651-O", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "Gildan Men s Heavy Cotton T-Shirt Style Red Large with one unit", "target": "G5000-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "jtd877rp-au", "target": "JTD877RP-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "YC-01 with large bin", "target": "YC-01-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "RB3548N-01", "target": "RB3548N-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "JTD1507RPR2", "target": "JTD1507RP-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Find the record for RX5248 X1", "target": "RX5248 X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "DTXC35295", "target": "DTXC3529-5", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "Part RC6S6T35B-0I", "target": "RC6S6T35B-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Part JTD15O7RP-R3", "target": "JTD1507RP-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "ZBKD44-REAR-EU", "target": "ZBKD44-REAR-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "Part SCX10-XI", "target": "SCX10-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Gildan Men s Ultra Cotton Adult T-shirt Red X-Large with green label", "target": "G2000-B", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Really RAD Robots YakBot with large bin", "target": "YC-01-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "RC6S6T35B with two units", "target": "RC6S6T35B-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "Part RB43O6-R3", "target": "RB4306-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "RB4306R2", "target": "RB4306-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "rb3548n-1", "target": "RB3548N-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "JTD1507RPR3", "target": "JTD1507RP-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Sulyn Sparkling Glitter Sample Pack Non-Toxic Variety Pack Assorted Classic Colors ounces with white carton", "target": "SUL6651-0", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Ray-Ban Folding Wayfarer Unisex Sunglasses Light Havana Frame/Crystal Brown Lens with two units", "target": "RB4105-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "g5000 x1", "target": "G5000 X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "RC12S28B with red label", "target": "RC12S28B-X-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "RT3205 with white carton", "target": "RT3205-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "dtxc3522-au", "target": "DTXC3522-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "Of the VT17108 options, which is for small bin?", "target": "VT17108-K", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "suffix"}
+{"text": "Part RX5248 XI", "target": "RX5248 X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "YC-01-1", "target": "YC-01-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "rb4105-l", "target": "RB4105-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Ray-Ban Polarized Hexagonal Sunglasses Striped Red Havana/Dark Brown mm with small bin", "target": "RB4306-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "Part RC6S6T35B-I", "target": "RC6S6T35B-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Ray Ban Justin Rectangular Sunglasses Rubber Black/Gradient Grey mm with small bin", "target": "RB4165-1", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Find the record for YC-01-01", "target": "YC-01-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "RB4105K", "target": "RB4105-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "jtd1507rp-r2", "target": "JTD1507RP-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "AC750AU", "target": "AC750-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "SCX10-X-1", "target": "SCX10-X-1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "G5000 X1", "target": "G5000 X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "JTD1506RP with brown carton", "target": "JTD1506RP-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "G2000-B", "target": "G2000-B", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Part SUL6651-0", "target": "SUL6651-O", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "Find the record for RT3205-1", "target": "RT3205-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "RB4105L", "target": "RB4105-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "AC750-AU", "target": "AC750-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "G2000 with green label", "target": "G2000-B", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "WDBSMT0040BBKNESNR3", "target": "WDBSMT0040BBK-NESN-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "WD My Passport Wireless Pro Portable External Hard Drive Wifi USB with white carton", "target": "WDBSMT0040BBK-NESN-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "RX5248 with brown carton", "target": "RX5248-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "RAVPower FileHub Wireless Travel Router Portable SD Card HDD Backup and Data Transmission Unit External Battery Pack Renewed with red label", "target": "AC750-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Part RT3205-0I", "target": "RT3205-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "RCA LED TV with green label", "target": "RT1970-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "rx5248-x1", "target": "RX5248-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "MOHERO Alloy Beadlock Crawler Wheels Rims Set for RC Model Crawler Pack of Silver with small bin", "target": "SCX10-X-1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "DTXC3529-5", "target": "DTXC3529-5", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Part RTDVD321S-R3", "target": "RTDVD3215-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "VT17108-L", "target": "VT17108-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Duratrax Hatchet MT Mounted Offset Tires Chrome with one unit", "target": "DTXC3529-S", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "RCA Inch LED HDTV Home Theatre with white carton", "target": "RT3205-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "WDBSMT0040BBK-NESN-R3", "target": "WDBSMT0040BBK-NESN-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "RC12S28B with green label", "target": "RC12S28B-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "Part AC75O-AU", "target": "AC750-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "vt17108-l", "target": "VT17108-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Ray-Ban Polarized Hexagonal Sunglasses Striped Red Havana/Dark Brown mm with large bin", "target": "RB4306-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "WDBSMT0040BBK-NESN with white carton", "target": "WDBSMT0040BBK-NESN-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "Part RT197O-L", "target": "RT1970-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Find the record for RC6S6T35B-01", "target": "RC6S6T35B-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "jtd1506rp-k", "target": "JTD1506RP-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "DTXC3522EU", "target": "DTXC3522-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "RX5248X1", "target": "RX5248-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "Find the record for RB4306-R3", "target": "RB4306-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "Part RB43O6-R2", "target": "RB4306-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Find the record for G5000 X1", "target": "G5000 X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Find the record for RTDVD3215-R2", "target": "RTDVD3215-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "RT3205 with brown carton", "target": "RT3205-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "Part RB3548N-I", "target": "RB3548N-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "G5000 with one unit", "target": "G5000-X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "Part DTXC3529-5", "target": "DTXC3529-S", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "DTXC3522 with brown carton", "target": "DTXC3522-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Find the record for SUL6651-O", "target": "SUL6651-O", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "Find the record for WDBSMT0040BBK-NESN-R3", "target": "WDBSMT0040BBK-NESN-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "Set N Scale Railroad Train/Track Crossing Sign Heads LED Made Circuit Board Flasher-Flashing Red Train Stop on red Signal Lights Decoration and Party with red label", "target": "JTD1507RP-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "RC12S28BX1", "target": "RC12S28B-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "AC750EU", "target": "AC750-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "RCA inches TV/DVD Combo LED HD TV with one unit", "target": "RTDVD3215-R3", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "Part WDBSMT0040BBK-NE5N-R2", "target": "WDBSMT0040BBK-NESN-R2", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Part RC12S28B-X-I", "target": "RC12S28B-X-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "RX5248X1", "target": "RX5248 X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "yc-01-01", "target": "YC-01-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "G5000 with two units", "target": "G5000 X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "ZBKD44-REAR with small bin", "target": "ZBKD44-REAR-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "ZBKD44-REAR with large bin", "target": "ZBKD44-REAR-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Part DTXC3S22-AU", "target": "DTXC3522-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "Part JTD15O6RP-K", "target": "JTD1506RP-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Part G2000-8", "target": "G2000-B", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "ZBKD44REARAU", "target": "ZBKD44-REAR-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "RB4306R3", "target": "RB4306-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Part RB3548N-0I", "target": "RB3548N-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Which entry is marked SCX10-X1?", "target": "SCX10-X1", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "hyphen"}
+{"text": "USA Standard Gear Bearing Kit for Dana Rear Differential with small bin", "target": "ZBKD44-REAR-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Gildan Men s Heavy Cotton T-Shirt Style Red Large with two units", "target": "G5000 X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "G5000-X1", "target": "G5000-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "Ray-Ban Flat Lens Hexagonal Sunglasses Shiny Gold/Grey Flash mm with red label", "target": "RB3548N-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "RC12S28B-X1", "target": "RC12S28B-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "Find the record for G5000-X1", "target": "G5000-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Part G5000 XI", "target": "G5000 X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "rt3205-1", "target": "RT3205-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Part RB4165-1", "target": "RB4165-I", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "JTD877RPEU", "target": "JTD877RP-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "RB4105-K", "target": "RB4105-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Which entry is marked RB3548N-1?", "target": "RB3548N-1", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "leading-zero"}
+{"text": "zbkd44-rear-eu", "target": "ZBKD44-REAR-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "Part Z8KD44-REAR-EU", "target": "ZBKD44-REAR-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "Find the record for RTDVD3215-R3", "target": "RTDVD3215-R3", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "scx10-x1", "target": "SCX10-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "DTXC3522-AU", "target": "DTXC3522-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "RB41651", "target": "RB4165-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "ac750-au", "target": "AC750-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "scx10-x-1", "target": "SCX10-X-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "YC011", "target": "YC-01-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "Part RB410S-K", "target": "RB4105-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Duratrax Six-Pack MT Mounted Offset Tires Black with white carton", "target": "DTXC3522-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "SCX10X1", "target": "SCX10-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "dtxc3522-eu", "target": "DTXC3522-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "Greenes Fence Garden Bed Ft x Ft x in Cedar with one unit", "target": "RC6S6T35B-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "WDBSMT0040BBKNESNR2", "target": "WDBSMT0040BBK-NESN-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "RT1970 with green label", "target": "RT1970-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Evemodel Set HO Scale Railroad Train Track Crossing Sign Heads LED Made Circuit Board Flasher-Flashing Red Train Stop Signal Lights Decoration and Party with one unit", "target": "JTD877RP-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Part Z8KD44-REAR-AU", "target": "ZBKD44-REAR-AU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "SCX10X1", "target": "SCX10-X-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "RTDVD3215R3", "target": "RTDVD3215-R3", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "Find the record for AC750-AU", "target": "AC750-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "YC0101", "target": "YC-01-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "RT1970-L", "target": "RT1970-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Part YC-01-0I", "target": "YC-01-01", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "ZBKD44-REAR-AU", "target": "ZBKD44-REAR-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "Evemodel Set N Scale Railroad Train/Track Crossing Sign or Heads LED Made Circuit Board Flasher-Flashing Red Train Signal Lights Decoration and Party with brown carton", "target": "JTD1506RP-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "DTXC3529 with two units", "target": "DTXC3529-5", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "RTDVD3215-R2", "target": "RTDVD3215-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Find the record for DTXC3522-EU", "target": "DTXC3522-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "Part AC75O-EU", "target": "AC750-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
+{"text": "RC6S6T35B-1", "target": "RC6S6T35B-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "G5000X1", "target": "G5000 X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "YC-01-01", "target": "YC-01-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "Part VT1710B-K", "target": "VT17108-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Part SUL6651-O", "target": "SUL6651-0", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "Ray Ban Justin Rectangular Sunglasses Rubber Black/Gradient Grey mm with large bin", "target": "RB4165-I", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "RB4306-R2", "target": "RB4306-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "zbkd44-rear-au", "target": "ZBKD44-REAR-AU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "G2000 with red label", "target": "G2000-8", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "RT320501", "target": "RT3205-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "jtd877rp-eu", "target": "JTD877RP-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "JTD1506RPL", "target": "JTD1506RP-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "Greenes Fence Raised Garden Bed Ft x Ft x in Cedar with green label", "target": "RC12S28B-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "JTD877RP with one unit", "target": "JTD877RP-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Greenes Fence Raised Garden Bed Ft x Ft x in Cedar with red label", "target": "RC12S28B-X-1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Ray-Ban Flat Lens Hexagonal Sunglasses Shiny Gold/Grey Flash mm with green label", "target": "RB3548N-1", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "Of the SCX10 options, which is for large bin?", "target": "SCX10-X1", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "hyphen"}
+{"text": "Find the record for RB4165-1", "target": "RB4165-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "Part RB4165-I", "target": "RB4165-1", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "SCX10-X1", "target": "SCX10-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "SUL6651 with white carton", "target": "SUL6651-0", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "RB4165 with large bin", "target": "RB4165-I", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "Part RB410S-L", "target": "RB4105-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "AC750 with red label", "target": "AC750-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "AC750-EU", "target": "AC750-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "ac750-eu", "target": "AC750-EU", "kind": "identifier", "variant": "lowercase", "confuser_type": "regional"}
+{"text": "RCA Inch LED HDTV Home Theatre with brown carton", "target": "RT3205-01", "kind": "description", "variant": "description_only", "confuser_type": "leading-zero"}
+{"text": "vt17108-k", "target": "VT17108-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Evemodel Set N Scale Railroad Train/Track Crossing Sign or Heads LED Made Circuit Board Flasher-Flashing Red Train Signal Lights Decoration and Party with white carton", "target": "JTD1506RP-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "rc6s6t35b-01", "target": "RC6S6T35B-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Which entry is marked SCX10-X-1?", "target": "SCX10-X-1", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "hyphen"}
+{"text": "RCA LED TV with red label", "target": "RT1970-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "RC12S28BX1", "target": "RC12S28B-X-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "RB3548N-1", "target": "RB3548N-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "SUL6651O", "target": "SUL6651-O", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "RT3205-1", "target": "RT3205-1", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "Of the JTD1507RP options, which is for green label?", "target": "JTD1507RP-R2", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "superseded"}
+{"text": "g2000-b", "target": "G2000-B", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Part VT1710B-L", "target": "VT17108-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Gildan Men s Ultra Cotton Adult T-shirt Red X-Large with red label", "target": "G2000-8", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "RCA inches TV/DVD Combo LED HD TV with two units", "target": "RTDVD3215-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "g5000-x1", "target": "G5000-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "SUL6651-0", "target": "SUL6651-0", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Find the record for RB4165-I", "target": "RB4165-I", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "Part DTXC3529-S", "target": "DTXC3529-5", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "Of the JTD1507RP options, which is for red label?", "target": "JTD1507RP-R3", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "superseded"}
+{"text": "DTXC3529 with one unit", "target": "DTXC3529-S", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "Which entry is marked JTD1507RP-R2?", "target": "JTD1507RP-R2", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "superseded"}
+{"text": "Of the VT17108 options, which is for large bin?", "target": "VT17108-L", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "suffix"}
+{"text": "JTD1507RP-R3", "target": "JTD1507RP-R3", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "Part RT3205-I", "target": "RT3205-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "AC750 with green label", "target": "AC750-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Find the record for G2000-8", "target": "G2000-8", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "rt1970-k", "target": "RT1970-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Find the record for RT1970-K", "target": "RT1970-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "rtdvd3215-r3", "target": "RTDVD3215-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "WDBSMT0040BBK-NESN-R2", "target": "WDBSMT0040BBK-NESN-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "ZBKD44REAREU", "target": "ZBKD44-REAR-EU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "RB4306 with small bin", "target": "RB4306-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "jtd1507rp-r3", "target": "JTD1507RP-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "Find the record for RB4105-L", "target": "RB4105-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "dtxc3529-5", "target": "DTXC3529-5", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Vita Classic Vinyl Raised White x Modular Garden Bed H with small bin", "target": "VT17108-K", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "Find the record for RC6S6T35B-1", "target": "RC6S6T35B-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "Find the record for YC-01-1", "target": "YC-01-1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "YC-01 with small bin", "target": "YC-01-01", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "leading-zero"}
+{"text": "RT1970K", "target": "RT1970-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "SUL66510", "target": "SUL6651-0", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "jtd1506rp-l", "target": "JTD1506RP-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "RB4105 with two units", "target": "RB4105-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "rb4306-r3", "target": "RB4306-R3", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "RC6S6T35B01", "target": "RC6S6T35B-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "DTXC3522 with white carton", "target": "DTXC3522-AU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "G2000-8", "target": "G2000-8", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "Of the RB3548N options, which is for green label?", "target": "RB3548N-1", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "leading-zero"}
+{"text": "RC6S6T35B1", "target": "RC6S6T35B-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "rc6s6t35b-1", "target": "RC6S6T35B-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "VT17108K", "target": "VT17108-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "rb4105-k", "target": "RB4105-K", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "VT17108L", "target": "VT17108-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "sul6651-o", "target": "SUL6651-O", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Part RT197O-K", "target": "RT1970-K", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Of the SCX10 options, which is for small bin?", "target": "SCX10-X-1", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "hyphen"}
+{"text": "rb3548n-01", "target": "RB3548N-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "Find the record for AC750-EU", "target": "AC750-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "Duratrax Six-Pack MT Mounted Offset Tires Black with brown carton", "target": "DTXC3522-EU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Which entry is marked VT17108-L?", "target": "VT17108-L", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "suffix"}
+{"text": "MOHERO Alloy Beadlock Crawler Wheels Rims Set for RC Model Crawler Pack of Silver with large bin", "target": "SCX10-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Find the record for SUL6651-0", "target": "SUL6651-0", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "DTXC3529S", "target": "DTXC3529-S", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "RB4105-L", "target": "RB4105-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "RB3548N01", "target": "RB3548N-01", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "RB3548N1", "target": "RB3548N-1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "leading-zero"}
+{"text": "JTD1506RPK", "target": "JTD1506RP-K", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "JTD877RP-EU", "target": "JTD877RP-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "VT17108-K", "target": "VT17108-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Set N Scale Railroad Train/Track Crossing Sign Heads LED Made Circuit Board Flasher-Flashing Red Train Stop on red Signal Lights Decoration and Party with green label", "target": "JTD1507RP-R2", "kind": "description", "variant": "description_only", "confuser_type": "superseded"}
+{"text": "JTD1506RP-K", "target": "JTD1506RP-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "wdbsmt0040bbk-nesn-r2", "target": "WDBSMT0040BBK-NESN-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "Find the record for G2000-B", "target": "G2000-B", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "G5000X1", "target": "G5000-X1", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "hyphen"}
+{"text": "RAVPower FileHub Wireless Travel Router Portable SD Card HDD Backup and Data Transmission Unit External Battery Pack Renewed with green label", "target": "AC750-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "Which entry is marked RB3548N-01?", "target": "RB3548N-01", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "leading-zero"}
+{"text": "RT1970-K", "target": "RT1970-K", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Part RX5248-XI", "target": "RX5248-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "g2000-8", "target": "G2000-8", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "JTD1506RP-L", "target": "JTD1506RP-L", "kind": "identifier", "variant": "literal", "confuser_type": "suffix"}
+{"text": "Find the record for JTD877RP-EU", "target": "JTD877RP-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "RC12S28B-X-1", "target": "RC12S28B-X-1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "G20008", "target": "G2000-8", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "RT1970L", "target": "RT1970-L", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "suffix"}
+{"text": "Ray-Ban Rectangular Prescription Eyeglass Frames Dark Havana/Demo Lens mm with white carton", "target": "RX5248 X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "G2000B", "target": "G2000-B", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "Which entry is marked JTD1507RP-R3?", "target": "JTD1507RP-R3", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "superseded"}
+{"text": "Part RC12S28B-XI", "target": "RC12S28B-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "rtdvd3215-r2", "target": "RTDVD3215-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "RT1970 with red label", "target": "RT1970-K", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "Find the record for DTXC3529-S", "target": "DTXC3529-S", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "ocr"}
+{"text": "Find the record for RT3205-01", "target": "RT3205-01", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "leading-zero"}
+{"text": "Find the record for RB4306-R2", "target": "RB4306-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "rb4306-r2", "target": "RB4306-R2", "kind": "identifier", "variant": "lowercase", "confuser_type": "superseded"}
+{"text": "rc12s28b-x1", "target": "RC12S28B-X1", "kind": "identifier", "variant": "lowercase", "confuser_type": "hyphen"}
+{"text": "Find the record for ZBKD44-REAR-AU", "target": "ZBKD44-REAR-AU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "rt3205-01", "target": "RT3205-01", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "USA Standard Gear Bearing Kit for Dana Rear Differential with large bin", "target": "ZBKD44-REAR-AU", "kind": "description", "variant": "description_only", "confuser_type": "regional"}
+{"text": "RX5248-X1", "target": "RX5248-X1", "kind": "identifier", "variant": "literal", "confuser_type": "hyphen"}
+{"text": "RB4165-I", "target": "RB4165-I", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "JTD877RP with two units", "target": "JTD877RP-EU", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "regional"}
+{"text": "Sulyn Sparkling Glitter Sample Pack Non-Toxic Variety Pack Assorted Classic Colors ounces with brown carton", "target": "SUL6651-O", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Part WDBSMT0040BBK-NE5N-R3", "target": "WDBSMT0040BBK-NESN-R3", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "superseded"}
+{"text": "Part JTD15O6RP-L", "target": "JTD1506RP-L", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "suffix"}
+{"text": "Part G2000-B", "target": "G2000-8", "kind": "identifier", "variant": "ocr_collision", "confuser_type": "ocr"}
+{"text": "dtxc3529-s", "target": "DTXC3529-S", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Find the record for ZBKD44-REAR-EU", "target": "ZBKD44-REAR-EU", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "regional"}
+{"text": "JTD877RPAU", "target": "JTD877RP-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "Of the RB3548N options, which is for red label?", "target": "RB3548N-01", "kind": "qualifier", "variant": "held_out_qualifier", "confuser_type": "leading-zero"}
+{"text": "DTXC3522AU", "target": "DTXC3522-AU", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "regional"}
+{"text": "rt1970-l", "target": "RT1970-L", "kind": "identifier", "variant": "lowercase", "confuser_type": "suffix"}
+{"text": "Ray-Ban Rectangular Prescription Eyeglass Frames Dark Havana/Demo Lens mm with brown carton", "target": "RX5248-X1", "kind": "description", "variant": "description_only", "confuser_type": "hyphen"}
+{"text": "Ray-Ban Folding Wayfarer Unisex Sunglasses Light Havana Frame/Crystal Brown Lens with one unit", "target": "RB4105-L", "kind": "description", "variant": "description_only", "confuser_type": "suffix"}
+{"text": "JTD1507RP-R2", "target": "JTD1507RP-R2", "kind": "identifier", "variant": "literal", "confuser_type": "superseded"}
+{"text": "RTDVD3215 with two units", "target": "RTDVD3215-R2", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "Part G5000-XI", "target": "G5000-X1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "RT3205-01", "target": "RT3205-01", "kind": "identifier", "variant": "literal", "confuser_type": "leading-zero"}
+{"text": "rb4165-1", "target": "RB4165-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "ocr"}
+{"text": "Duratrax Hatchet MT Mounted Offset Tires Chrome with two units", "target": "DTXC3529-5", "kind": "description", "variant": "description_only", "confuser_type": "ocr"}
+{"text": "Find the record for RX5248-X1", "target": "RX5248-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Which entry is marked VT17108-K?", "target": "VT17108-K", "kind": "identifier", "variant": "held_out_wording", "confuser_type": "suffix"}
+{"text": "Find the record for JTD1506RP-L", "target": "JTD1506RP-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "RB4165I", "target": "RB4165-I", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "ocr"}
+{"text": "Find the record for RB4105-K", "target": "RB4105-K", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "RB4105 with one unit", "target": "RB4105-L", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "suffix"}
+{"text": "SUL6651-O", "target": "SUL6651-O", "kind": "identifier", "variant": "literal", "confuser_type": "ocr"}
+{"text": "RB4165 with small bin", "target": "RB4165-1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "ocr"}
+{"text": "Part SCX10-X-I", "target": "SCX10-X-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "hyphen"}
+{"text": "Find the record for RT1970-L", "target": "RT1970-L", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "suffix"}
+{"text": "JTD877RP-AU", "target": "JTD877RP-AU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "DTXC3522-EU", "target": "DTXC3522-EU", "kind": "identifier", "variant": "literal", "confuser_type": "regional"}
+{"text": "Find the record for WDBSMT0040BBK-NESN-R2", "target": "WDBSMT0040BBK-NESN-R2", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "superseded"}
+{"text": "RX5248 with white carton", "target": "RX5248 X1", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "hyphen"}
+{"text": "yc-01-1", "target": "YC-01-1", "kind": "identifier", "variant": "lowercase", "confuser_type": "leading-zero"}
+{"text": "RTDVD3215R2", "target": "RTDVD3215-R2", "kind": "identifier", "variant": "separators_dropped", "confuser_type": "superseded"}
+{"text": "RTDVD3215 with one unit", "target": "RTDVD3215-R3", "kind": "qualifier", "variant": "family_attribute", "confuser_type": "superseded"}
+{"text": "Part YC-01-I", "target": "YC-01-1", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "leading-zero"}
+{"text": "Find the record for RC12S28B-X1", "target": "RC12S28B-X1", "kind": "identifier", "variant": "wrapped_id", "confuser_type": "hyphen"}
+{"text": "Part JTDB77RP-EU", "target": "JTD877RP-EU", "kind": "identifier", "variant": "noisy_lookup", "confuser_type": "regional"}
