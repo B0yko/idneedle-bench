@@ -36,3 +36,48 @@ Verify the files locally with `find ~/.cache/idneedle-bench/models -type f -exec
 - The reference run used Python 3.11, NumPy 2.4.6, [ONNX Runtime 1.32.0](https://pypi.org/project/onnxruntime/1.32.0/) with the CPU provider, and [tokenizers 0.23.3](https://pypi.org/project/tokenizers/0.23.3/) on macOS arm64. Byte-identical regeneration is checked on this setup, not promised across CPU kernels or compression-library versions. For comparing retrievers, use the committed vectors rather than mixing fresh and archived matrices.
 
 These are two English checkpoints with different preprocessing and numerical precision. Their difference in wrong-sibling rate does not isolate a training, quantization or architecture effect, and is not an estimate for dense retrieval in general.
+
+## Re-encoding check
+
+Byte-identical vectors are only checked on the reference setup, so a second machine is checked by what the benchmark reports from: the ranked lists. [`tools/check_reencode.py`](../tools/check_reencode.py) reads each bundled dataset and its committed `vectors.npz`, re-encodes the same texts **in memory** with the pinned files above, ranks the queries once with the committed vectors and once with the fresh ones, and compares the two rankings method by method. It never writes an archive: it checks each `vectors.npz` SHA-256 again at the end, and stops with exit code 2 before any encoding if an archive no longer matches its catalog and query text or row order (the `input_sha256` above), because rankings of other texts cannot be compared.
+
+```sh
+uv run --locked --extra models python tools/check_reencode.py              # default gate: stable
+uv run --locked --extra models python tools/check_reencode.py --gate exact # identical ranked lists only
+```
+
+**In CI** it is the `reencode` job of the `benchmark` workflow. It runs only when someone starts the workflow by hand (Actions, "Run workflow", inputs `reencode` and `gate`), on `ubuntu-latest`. Pushes and pull requests never run it and never load a model. It writes the report to the job summary, prints the JSON report, and fails if anything under `src/idneedle_bench/data` changed.
+
+**What it reports**, per dataset and method:
+
+| Column | Meaning |
+| --- | --- |
+| top-1 same | queries whose first result is the same item |
+| top-k set same / order same | queries whose top 10 holds the same items / the same items in the same order |
+| outcome same | queries whose scored outcome is unchanged: the `metrics.outcomes` vector (hit, wrong and near at 1 and 5, recall@10) computed from the positions of the target and of its first sibling |
+| worst group outcome change | the largest share of changed outcomes in any query group that `results.json` reports |
+| mean overlap | mean of shared top-10 items / list length |
+| worst shift, worst top-1 shift | the largest position change of any listed item (an item missing from one list counts as just below the cut), and of the committed first result |
+
+It also reports, per model, whether the fresh matrices are bit-identical, the largest element difference and the lowest row cosine to the committed vectors, plus the Python, NumPy, ONNX Runtime and CPU of the run (on Linux, the CPU's `avx2`, `avx512f`, `avx512_vnni`, `avx_vnni` and `amx_int8` flags), and up to three changed queries per method with both lists through their first difference (at least the top 3).
+
+**Gates.**
+
+- `exact` passes only if every ranked list of every method is identical, position by position. Use it to claim exact ranking identity.
+- `stable` (default) allows up to `max(1, floor(0.02 × group size))` changed query outcomes per method and group. It also requires mean top-10 overlap of at least 0.90 and every committed first result to stay in the fresh top 10. Passing this gate is not proof of identical rankings.
+
+Why `stable` is the default and why these numbers:
+
+- Exact identity is not guaranteed across CPUs. The reference MiniLM vectors use an int8 graph on arm64; [ONNX Runtime documents differences between integer kernels](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html) (read 2026-12-06). Small floating-point changes can also reorder near-ties.
+- The gate counts queries whose outcome changed, not net rate changes, so a query that gains a hit cannot hide one that loses it. Any reported rate in a group can then move by at most the share the gate allows.
+- The tolerance is an engineering check, not a confidence interval: allow a small shift in the large groups without requiring every item in a small control group to be unchanged. The one-query allowance can be a substantial fraction of a small group; read the actual counts in the report.
+- The overlap and first-result conditions catch lists that differ beyond the labelled items. Vectors whose rows are in another order, for example, fail them even where the scored outcomes happen to match (`tests/test_reencode.py`).
+
+**Calibration without a model.** `--perturb EPS` replaces the fresh encoding with the committed vectors, each row moved by a seeded random vector of norm `EPS` and rescaled to unit length. This shows how much drift the gate tolerates:
+
+```sh
+uv run --locked python tools/check_reencode.py --perturb 0.003
+uv run --locked python tools/check_reencode.py --perturb 0.01
+```
+
+Perturbation is a sensitivity test; it is not evidence that a different CPU reproduced the experiment. The manual workflow runs the real encoders, never the perturbation mode.

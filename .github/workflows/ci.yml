@@ -4,6 +4,16 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      reencode:
+        description: Re-encode the bundled datasets with the pinned models and compare rankings (downloads 157 MB)
+        type: boolean
+        default: true
+      gate:
+        description: stable (scored outcomes hold, docs/models.md) or exact (identical ranked lists)
+        type: choice
+        options: [stable, exact]
+        default: stable
 permissions:
   contents: read
 concurrency:
@@ -26,3 +36,29 @@ jobs:
       - run: uv run --offline pytest -q
       - run: uv run --offline idneedle-bench demo
       - run: uv run --offline python tools/report.py --check
+  # Manual only: never on push or pull requests, so routine CI loads no model.
+  reencode:
+    if: github.event_name == 'workflow_dispatch' && inputs.reencode
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.9"
+          enable-cache: true
+      - run: uv sync --locked --extra models
+      - name: Re-encode in memory and compare rankings with the committed vectors
+        env:
+          GATE: ${{ inputs.gate }}
+        run: >-
+          uv run --locked --extra models python tools/check_reencode.py --gate "$GATE"
+          --json reencode.json --summary "$GITHUB_STEP_SUMMARY"
+      - name: Committed archives are unchanged
+        if: always()
+        run: git diff --exit-code -- src/idneedle_bench/data
+      - name: Full report
+        if: always()
+        run: test ! -f reencode.json || cat reencode.json
