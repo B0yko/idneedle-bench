@@ -1,5 +1,6 @@
 """Glue between inputs, scores and the terminal card."""
 
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -82,6 +83,13 @@ def evaluate(catalog: Path, queries: Path, cache: Path | None, model_dir: Path, 
     ranks = rank(rows, texts, vecs)
     result = measure(rows, qs, ranks, reps)
     result["input_sha256"] = fingerprint(docs, texts)
+    files = {"catalog": catalog, "queries": queries}
+    if cache is not None:
+        files["vectors"] = cache
+    result["file_sha256"] = {}
+    for key, path in files.items():
+        with path.open("rb") as handle:
+            result["file_sha256"][key] = hashlib.file_digest(handle, "sha256").hexdigest()
     result["examples"] = examples(rows, qs, ranks)
     return result
 

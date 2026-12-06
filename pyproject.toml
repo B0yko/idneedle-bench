@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{name = "Andrii Boiko"}]
 keywords = ["wrong-sibling rate", "bm25", "SKU", "part number", "vector search", "hybrid search", "retrieval evaluation"]
 classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Information Analysis"]
-dependencies = ["numpy>=1.26,<2.5", "bm25s==0.3.17", "scipy>=1.13"]
+dependencies = ["numpy>=1.26,<2.5", "bm25s==0.3.17"]
 
 [project.optional-dependencies]
 models = ["onnxruntime==1.32.0", "tokenizers==0.23.3"]

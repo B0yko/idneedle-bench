@@ -19,7 +19,7 @@ For `[correct, sibling]`, near@5 is one and wrong@5 is zero. For `[unrelated]`, 
 
 `make report` reports the observed rates and paired differences to `exact` for every method, metric and class in `results/results.json`. The JSON uses fractions; the card prints percentages and percentage-point differences. Within each dataset and query class, resample entire target families with replacement, including all their queries, then recompute query-weighted rates. Every method sees the same sampled families, so an interval on a difference is **not** the difference of two independent intervals. `bootstrap` records the seed, number of replicates and reference. `ci95` and `delta_ci95` are percentile intervals, not a significance test or multiple-comparison correction. They quantify sensitivity to the observed families, not uncertainty about a real catalog's traffic.
 
-`confusion` groups hit@1 and wrong@1 counts by class and construction rule; `variants` groups the same counts by query wording/noise variant. Counts are included so small denominators remain visible. `examples` selects the first qualifying contrast in input order. Those examples illustrate mechanisms; they are not random samples.
+`file_sha256` identifies the catalog, labels and vector archive used for the measured run. `confusion` groups hit@1 and wrong@1 counts by class and construction rule; `variants` groups the same counts by query wording/noise variant. Counts are included so small denominators remain visible. `examples` selects the first qualifying contrast in input order. Those examples illustrate mechanisms; they are not random samples.
 
 ## Reproduction
 
