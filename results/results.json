@@ -14711,6 +14711,10 @@
           }
         }
       },
+      "lexical_tie_wrong": {
+        "minilm": 0.091787,
+        "bge": 0.038647
+      },
       "document_pair_cosines": {
         "minilm": {
           "siblings": {
@@ -28874,6 +28878,10 @@
             "exact+rerank": "RTDVD3215-R2"
           }
         }
+      },
+      "lexical_tie_wrong": {
+        "minilm": 0.026042,
+        "bge": 0.03125
       },
       "document_pair_cosines": {
         "minilm": {

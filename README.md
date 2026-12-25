@@ -16,7 +16,9 @@ First results for 414 generated ID queries across 42 target families in the seed
 | Normalized-ID BM25 + BGE | 9.2% | 83.6% |
 | Literal ID, then normalized ID | 2.2% | 88.6% |
 
-The hybrids combine BM25 and vector rankings with equal-weight reciprocal rank fusion. The small encoders run locally on CPU: `sentence-transformers/all-MiniLM-L6-v2` (22.7M parameters, 2021) and `BAAI/bge-small-en-v1.5` (33.4M parameters, 2023). [Model sources](docs/models.md#model-recipes).
+The hybrids combine BM25 and vector rankings with equal-weight reciprocal rank fusion. Tied scores use a fixed hash of the ID. Changing only that tie-break to prefer the higher BM25 rank gives wrong-sibling rates of 9.2% (MiniLM) and 3.9% (BGE) on the same queries. [Tie policy](docs/retrievers.md#fusion-ties).
+
+The small encoders run locally on CPU: `sentence-transformers/all-MiniLM-L6-v2` (22.7M parameters, 2021) and `BAAI/bge-small-en-v1.5` (33.4M parameters, 2023). [Model sources](docs/models.md#model-recipes).
 
 Each catalog vector combines an ID with its description. Across both encoders and catalogs, mean cosine similarity ranged from 0.904 to 0.989 for sibling records and from 0.327 to 0.655 across families. These are [catalog averages](docs/method.md#why-compare-the-vectors), not an explanation for any particular miss.
 
@@ -123,6 +125,8 @@ The demo recomputes rankings from committed vectors. `make report` also calculat
 The ESCI titles are real. Their sibling items and target labels are constructed for this experiment, not Amazon relevance judgments. The rates describe two small English encoders on these catalogs, not vector search in general or the frequency of wrong SKUs in production. Some noisy strings also identify a real sibling; the label records the intended item even when a searcher could not infer it. The [per-variant counts](results/results.json) keep those cases visible. Treat lexical ties, abstentions, and a wrong result from a different family separately from sibling swaps.
 
 ## Related work
+
+[Hybrid Search Benchmark](https://github.com/TrebaDripat/hybrid-search-benchmark) compares lexical and hybrid retrieval on industrial SKUs. [Hybrid Search RAG](https://github.com/Guilherme-pxt/hybrid-search-rag) measures wrong-entity collisions. Here the error depends on *which* item beat the target: a sibling, not just any other result.
 
 [BEIR](https://github.com/beir-cellar/beir) evaluates retrieval across tasks; [TREC Product Search](https://trec-product-search.github.io/) evaluates product search. [Amazon ESCI](https://github.com/amazon-science/esci-data) labels exact, substitute, complement and irrelevant products. Here the label is narrower: did the retriever rank the intended identifier above its constructed sibling? A [reported hybrid-search failure](https://github.com/Srinivas26k/srvdb/issues/94) illustrates the problem; it does not establish how common it is.
 

@@ -11,10 +11,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from idneedle_bench.bench import TITLES, bundled, demo_text
+from idneedle_bench.bench import TITLES, bundled, cached, demo_text
 from idneedle_bench.corpus import DATA, load
 from idneedle_bench.encode import _SPECS, MODELS
-from idneedle_bench.metrics import BOOT_REPS, METRICS, REFERENCE, bootstrap_settings
+from idneedle_bench.metrics import BOOT_REPS, METRICS, REFERENCE, bootstrap_settings, measure
+from idneedle_bench.rank import rank
 
 ROOT = Path(__file__).resolve().parents[1]
 DATE = "2026-12-06"
@@ -91,6 +92,8 @@ def finding(data: dict) -> str:
         row = ids["methods"][key]
         lines.append(f"| {label} | {pct(row['wrong@1']['rate'])} | {pct(row['hit@1']['rate'])} |")
 
+    sensitivity = data["seeded"]["lexical_tie_wrong"]
+
     def hits(group: str, method: str) -> str:
         cohort = classes[group]
         return f"{cohort['methods'][method]['hit@1']['count']}/{cohort['queries']}"
@@ -98,6 +101,10 @@ def finding(data: dict) -> str:
     lines += [
         "",
         "The hybrids combine BM25 and vector rankings with equal-weight reciprocal rank fusion. "
+        "Tied scores use a fixed hash of the ID. Changing only that tie-break to prefer the higher BM25 rank "
+        f"gives wrong-sibling rates of {pct(sensitivity['minilm'])} (MiniLM) and {pct(sensitivity['bge'])} (BGE) "
+        "on the same queries. [Tie policy](docs/retrievers.md#fusion-ties).",
+        "",
         f"The small encoders run locally on CPU: {model_summary()}. [Model sources](docs/models.md#model-recipes).",
         "",
         "Each catalog vector combines an ID with its description. Across both encoders and catalogs, "
@@ -277,7 +284,13 @@ def main() -> None:
     data = bundled(BOOT_REPS)
     for dataset, res in data.items():
         folder = DATA / dataset
-        rows, _ = load(folder / "catalog.csv", folder / "queries.jsonl")
+        rows, queries = load(folder / "catalog.csv", folder / "queries.jsonl")
+        docs = [r["id"] + " " + r["description"] for r in rows]
+        texts = [q["text"] for q in queries]
+        vecs = cached(folder / "vectors.npz", docs, texts)
+        alternate = rank(rows, texts, vecs, lexical_ties=True)
+        methods = measure(rows, queries, alternate)["classes"]["id_recoverable"]["methods"]
+        res["lexical_tie_wrong"] = {m: methods[f"rrf-normid-{m}"]["wrong@1"]["rate"] for m in MODELS}
         with np.load(folder / "vectors.npz", allow_pickle=False) as archive:
             res["document_pair_cosines"] = {
                 m: pair_cosines(archive[f"{m}_docs"], [r["family"] for r in rows]) for m in MODELS

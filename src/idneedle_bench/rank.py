@@ -104,6 +104,7 @@ def rank(
     vectors: dict[str, tuple[np.ndarray, np.ndarray]],
     *,
     k: int = DEFAULT_K,
+    lexical_ties: bool = False,
 ) -> dict[str, list[list[int]]]:
     """Rank catalog rows for each query text with every retriever.
 
@@ -118,6 +119,7 @@ def rank(
             The first key is the primary model that orders ``exact+rerank``. With no vectors the dense keys, the
             fusions and ``exact+rerank`` are omitted.
         k: list depth; each list holds ``min(k, genuine matches)`` row indices.
+        lexical_ties: sensitivity run only. Break equal fused scores by lexical rank before the neutral key.
 
     Returns:
         ``{retriever: [ranked row indices per query]}`` with the keys of :func:`retriever_names`.
@@ -151,7 +153,7 @@ def rank(
         for q, row in enumerate(dense_deep):
             scored = [(i, float(scores[q, i])) for i in row]
             for prefix, component in _FUSIONS:
-                out[prefix + key].append(_rrf([lexical[component][q], scored], tie, k))
+                out[prefix + key].append(_rrf([lexical[component][q], scored], tie, k, lexical_ties=lexical_ties))
 
     lookup = _ExactLookup(catalog)
     matches = [lookup.candidates(text) for text in texts]
@@ -466,12 +468,19 @@ def _competition_ranks(scored: Sequence[tuple[int, float]]) -> dict[int, int]:
     return ranks
 
 
-def _rrf(lists: Sequence[Sequence[tuple[int, float]]], tie: np.ndarray, k: int) -> list[int]:
+def _rrf(
+    lists: Sequence[Sequence[tuple[int, float]]], tie: np.ndarray, k: int, *, lexical_ties: bool = False
+) -> list[int]:
     """Reciprocal rank fusion with equal weights: score(d) = sum over lists of 1 / (RRF_K + rank)."""
     fused: dict[int, float] = {}
     for scored in lists:
         for i, r in _competition_ranks(scored).items():
             fused[i] = fused.get(i, 0.0) + 1.0 / (RRF_K + r)
+    if lexical_ties:
+        # Keep the original neutral order for tied lexical scores and missing lexical hits.
+        lexical = _competition_ranks(lists[0])
+        last = len(lists[0]) + 1
+        tie = np.array([lexical.get(i, last) * len(tie) + t for i, t in enumerate(tie)])
     return [i for i, _ in _order_scored(fused, tie, k, _SIG_FLOAT64)]
 
 

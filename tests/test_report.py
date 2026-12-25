@@ -36,6 +36,25 @@ def snapshot():
     return json.loads((report.ROOT / "results/results.json").read_text())["datasets"]
 
 
+def test_tie_policy_only_changes_equal_fusion_scores():
+    from idneedle_bench.rank import _rrf
+
+    order = np.array([1, 0], dtype=np.int64)
+    lexical = [(0, 3.0), (1, 1.0)]
+    dense = [(1, 5.0), (0, 2.0)]
+    assert _rrf([lexical, dense], order, 1) == [1]
+    assert _rrf([lexical, dense], order, 1, lexical_ties=True) == [0]
+    assert _rrf([lexical, [(1, 5.0)]], order, 1, lexical_ties=True) == [1]
+    assert _rrf([[], dense], order, 1, lexical_ties=True) == [1]
+
+
+def test_finding_uses_computed_tie_sensitivity():
+    data = snapshot()
+    data["seeded"]["lexical_tie_wrong"] = {"bge": 0.123, "minilm": 0.321}
+    finding = report.finding(data)
+    assert "12.3% (BGE)" in finding and "32.1% (MiniLM)" in finding
+
+
 def test_opening_uses_measured_examples_and_target_families():
     data = snapshot()
     data["seeded"]["examples"]["identifier"] = {

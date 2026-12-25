@@ -117,6 +117,15 @@ and let the query try its tokens joined.
 - Tied component scores share a rank (competition ranking 1, 2, 2, 4), so a tie gives both items the same credit
   instead of letting the tie-breaker hand one of them a better rank.
 
+#### Fusion ties
+
+A lexical winner and a vector winner can swap ranks and end up with the same fused score. The main table uses
+the neutral ID order below. The sensitivity run (`lexical_ties=True`) changes only this last decision: among
+equal fused scores, prefer the better lexical competition rank. Missing lexical hits come last. Equal lexical ranks
+still use the neutral order. The query set, fusion weights, scores and ranking depth stay fixed. The generated
+field `lexical_tie_wrong` reports the wrong-sibling rate on recoverable ID queries for each normalized-ID hybrid.
+Neither policy sees the target.
+
 ### `exact-tiered` and `exact-normalised`: the identifier columns alone
 
 Both columns share steps 1 to 4; they differ only in how step 5 orders the candidates.
