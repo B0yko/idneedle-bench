@@ -94,6 +94,12 @@ def test_generator_checks_download_size_against_asset_pins(monkeypatch):
         report.main()
 
 
+def test_markdown_emphasis_cannot_hide_a_manual_result():
+    source = (report.ROOT / "README.md").read_text()
+    with pytest.raises(SystemExit, match="outside generated"):
+        report.render_readme(source + "\nAccuracy: _96%_.\n", snapshot())
+
+
 def test_generator_rejects_hand_entered_scores_outside_blocks(tmp_path, monkeypatch):
     for folder in ("results", "docs"):
         shutil.copytree(report.ROOT / folder, tmp_path / folder)

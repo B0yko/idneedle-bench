@@ -272,7 +272,7 @@ def render_readme(text: str, data: dict) -> str:
     # Link destinations, ISO citation dates, license names and metric IDs (hit@1) aren't scores.
     for line in prose.splitlines():
         visible = re.sub(r"\]\([^)]+\)|\b\d{4}-\d{2}-\d{2}\b|Apache-2\.0", "", line)
-        if re.search(r"(?<![\w@])\d", visible):
+        if re.search(r"(?<![A-Za-z0-9@])\d", visible):
             raise SystemExit(f"README.md: number outside generated blocks: {line}")
     return text
 
