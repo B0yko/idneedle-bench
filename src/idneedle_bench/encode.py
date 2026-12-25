@@ -11,14 +11,16 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import BinaryIO
+from typing import IO
 
 import numpy as np
+
+from .corpus import load
 
 MODELS = ("minilm", "bge")
 DEFAULT_CACHE = Path.home() / ".cache" / "idneedle-bench" / "models"
 _FLOOR = 3 * 1024**3
-_DIM = 384
+DIM = 384
 
 
 @dataclass(frozen=True)
@@ -64,7 +66,7 @@ def fingerprint(documents: list[str], queries: list[str]) -> str:
 
 
 @contextmanager
-def _atomic(path: Path) -> Iterator[BinaryIO]:
+def _atomic(path: Path) -> Iterator[IO[bytes]]:
     partial = None
     try:
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
@@ -133,7 +135,7 @@ def encode(documents: list[str], queries: list[str], cache_dir: Path) -> dict[st
         )
         matrices = []
         for texts, prefix in ((documents, ""), (queries, model.query_prefix)):
-            rows = np.empty((len(texts), _DIM), dtype=np.float32)
+            rows = np.empty((len(texts), DIM), dtype=np.float32)
             for i, text in enumerate(texts):
                 tokens = tokenizer.encode(prefix + text)
                 inputs = {
@@ -153,22 +155,25 @@ def encode(documents: list[str], queries: list[str], cache_dir: Path) -> dict[st
 
 def regenerate(dataset: Path, cache_dir: Path) -> Path:
     """Write vectors.npz alongside a catalog.csv and queries.jsonl pair."""
-    with (dataset / "catalog.csv").open(encoding="utf-8-sig", newline="") as handle:
-        documents = [row["id"] + " " + row["description"] for row in csv.DictReader(handle, strict=True)]
-    with (dataset / "queries.jsonl").open(encoding="utf-8-sig") as handle:
-        queries = [json.loads(line)["text"] for line in handle if line.strip()]
-    if not documents or not queries:
-        raise ValueError(f"{dataset}: catalog and queries must both be nonempty")
-    arrays = {"input_sha256": np.array(fingerprint(documents, queries))}
-    for key, (docs, qs) in encode(documents, queries, cache_dir).items():
-        arrays[f"{key}_docs"], arrays[f"{key}_queries"] = docs, qs
+    rows, labels = load(dataset / "catalog.csv", dataset / "queries.jsonl", features_only=True)
+    documents = [row["id"] + " " + row["description"] for row in rows]
+    queries = [q["text"] for q in labels]
+    digest = np.array(fingerprint(documents, queries))
+    vectors = encode(documents, queries, cache_dir)
     destination = dataset / "vectors.npz"
     # Allow for incompressible DEFLATE data, array headers and the ZIP directory.
-    raw_size = sum(array.nbytes for array in arrays.values())
+    raw_size = digest.nbytes + sum(array.nbytes for pair in vectors.values() for array in pair)
     if shutil.disk_usage(dataset).free < _FLOOR + raw_size + raw_size // 100 + 65536:
         raise OSError(f"Not enough space to write {destination} and leave 3 GiB free")
     with _atomic(destination) as output:
-        np.savez_compressed(output, **arrays)
+        np.savez_compressed(
+            output,
+            input_sha256=digest,
+            minilm_docs=vectors["minilm"][0],
+            minilm_queries=vectors["minilm"][1],
+            bge_docs=vectors["bge"][0],
+            bge_queries=vectors["bge"][1],
+        )
     return destination
 
 
@@ -181,7 +186,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         for dataset in args.datasets or [root / "seeded", root / "esci"]:
             print(regenerate(dataset, args.cache_dir))
-    except (OSError, ValueError, KeyError, RuntimeError) as exc:
+    except (OSError, ValueError, KeyError, RuntimeError, csv.Error) as exc:
         parser.exit(1, f"Regeneration failed: {exc}\n")
     return 0
 

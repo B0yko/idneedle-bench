@@ -1,6 +1,7 @@
 """Single-relevant-item metrics; paired family-cluster percentile intervals."""
 
 from collections.abc import Sequence
+from typing import NotRequired, TypedDict
 
 import numpy as np
 
@@ -10,6 +11,18 @@ METRICS = ("hit@1", "hit@5", "wrong@1", "wrong@5", "near@1", "near@5", "recall@1
 BOOT_SEED = 1048
 BOOT_REPS = 1000
 REFERENCE = "exact-tiered"
+
+
+class Metric(TypedDict):
+    count: int
+    rate: float
+    ci95: NotRequired[list[float]]
+    delta_vs_exact: NotRequired[float]
+    delta_ci95: NotRequired[list[float]]
+
+
+def bootstrap_settings() -> dict[str, str | int]:
+    return {"unit": "family", "seed": BOOT_SEED, "replicates": BOOT_REPS, "reference": REFERENCE}
 
 
 def cohorts(q: Row) -> tuple[str, ...]:
@@ -49,18 +62,21 @@ def measure(catalog: list[Row], queries: list[Row], rankings: dict[str, list[lis
         name: np.array([outcomes(rank, t, families) for rank, t in zip(ranks, targets, strict=True)])
         for name, ranks in rankings.items()
     }
-    by_kind, confusion, variants = {}, {}, {}
+    by_kind = {}
+    confusion: dict[str, dict] = {}
+    variants: dict[str, dict] = {}
     groups: dict[str, list[int]] = {}
     for i, q in enumerate(queries):
         for group in cohorts(q):
             groups.setdefault(group, []).append(i)
     for kind, idx in sorted(groups.items()):
-        w = weights([families[targets[i]] for i in idx], reps) if reps else None
+        clusters = [families[targets[i]] for i in idx]
+        w = weights(clusters, reps) if reps else None
         exact = obs[REFERENCE][idx]
         methods = {}
         for name, data in obs.items():
             x = data[idx]
-            row = {
+            row: dict[str, Metric] = {
                 m: {"count": int(v), "rate": round(float(v) / len(idx), 6)}
                 for m, v in zip(METRICS, x.sum(axis=0), strict=True)
             }
@@ -69,11 +85,9 @@ def measure(catalog: list[Row], queries: list[Row], rankings: dict[str, list[lis
                 sample = np.einsum("rq,qm->rm", w, x)
                 paired = np.einsum("rq,qm->rm", w, x - exact)
                 for j, m in enumerate(METRICS):
-                    row[m].update(
-                        ci95=interval(sample[:, j]),
-                        delta_vs_exact=round(float((x - exact)[:, j].mean()), 6),
-                        delta_ci95=interval(paired[:, j]),
-                    )
+                    row[m]["ci95"] = interval(sample[:, j])
+                    row[m]["delta_vs_exact"] = round(float((x - exact)[:, j].mean()), 6)
+                    row[m]["delta_ci95"] = interval(paired[:, j])
             methods[name] = row
         top1 = {}
         for name, ranks in rankings.items():
@@ -86,7 +100,12 @@ def measure(catalog: list[Row], queries: list[Row], rankings: dict[str, list[lis
                 "unrelated": len(idx) - hits - siblings - abstained,
                 "abstained": abstained,
             }
-        by_kind[kind] = {"queries": len(idx), "methods": methods, "top1_outcomes": top1}
+        by_kind[kind] = {
+            "queries": len(idx),
+            "target_families": len(set(clusters)),
+            "methods": methods,
+            "top1_outcomes": top1,
+        }
         for column, output in [("confuser_type", confusion), ("variant", variants)]:
             output[kind] = {}
             for tag in sorted({queries[i][column] for i in idx}):

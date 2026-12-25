@@ -45,7 +45,7 @@ as the ablation that shows what the literal tier is worth.
 
 ### `fts5`
 
-- Index: an in-memory FTS5 table, `tokenize='unicode61'`, so letters and digits are token characters and everything
+- Index: an in-memory FTS5 table. Both the document and query go through Python case folding first (so `ß` becomes `ss` on both sides). With `tokenize='unicode61'`, letters and digits are token characters and everything
   else (hyphens, spaces, slashes, underscores) separates tokens. `AX-104-8` is indexed as `ax`, `104`, `8`.
 - Query: the query's tokens, deduplicated, each quoted and joined with `OR`. Quoting stops query syntax
   (`NEAR`, `AND`, column filters) in user text from being parsed; `OR` gives BM25's "any term" semantics instead of
@@ -85,7 +85,7 @@ and let the query try its tokens joined.
   erase the very suffix (`-8` versus `-B`) that this benchmark is about (pattern read in bm25s 0.3.17,
   `bm25s/tokenization.py`) and turn a tokenizer default into a
   retrieval result, so tokens are passed in pre-split.
-- Query terms are deduplicated; terms missing from the index are dropped; a query with none left returns nothing.
+- Query terms are deduplicated; terms missing from the index are dropped; a query with none left returns nothing. If the entire catalog has no alphanumeric tokens, this method abstains without building an empty index.
 
 ### `ngram`
 

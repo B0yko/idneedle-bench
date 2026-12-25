@@ -137,7 +137,7 @@ def noise(s: str) -> str:
 
 
 def drop_separators(code: str) -> str:
-    return re.sub("[- ]", "", code)
+    return re.sub(r"[\W_]", "", code)
 
 
 def tokens(text: str) -> set[str]:
@@ -181,7 +181,8 @@ def generate(name: str, source: Path, out: Path, seed: int) -> None:
     ids = {x.code.casefold() for group in groups for x in group}
     if len(ids) != sum(map(len, groups)):
         raise ValueError("Duplicate catalog ID")
-    dropped = Counter(drop_separators(x.code) for group in groups for x in group)
+    dropped = Counter(drop_separators(x.code.casefold()) for group in groups for x in group)
+    key_family: dict[str, str] = {}
     products, queries = [], []
     for group in groups:
         separator_family = len({drop_separators(x.code.casefold()) for x in group}) < len(group)
@@ -190,9 +191,14 @@ def generate(name: str, source: Path, out: Path, seed: int) -> None:
             products.append(dict(id=item, family=family, description=desc))
             common = dict(target=item, confuser_type=rule)
             plain = drop_separators(item)
+            key = drop_separators(item.casefold())
+            # Within-family collisions are controls. Across families the same query
+            # would silently get conflicting targets in the recoverable pool.
+            if key_family.setdefault(key, family) != family:
+                raise ValueError(f"{item}: normalized ID collides across families")
             plain_variant = (
                 "separator_collision"
-                if dropped[plain] > 1
+                if dropped[key] > 1
                 else "separators_dropped"
                 if plain != item
                 else "unchanged_separator_form"

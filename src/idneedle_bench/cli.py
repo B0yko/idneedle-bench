@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .bench import bundled, demo_text, evaluate, grid
 from .encode import DEFAULT_CACHE
-from .metrics import BOOT_REPS
+from .metrics import BOOT_REPS, bootstrap_settings
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> None:
             print(demo_text(bundled()))
             return
         result = evaluate(args.catalog, args.queries, args.vectors, args.model_dir, BOOT_REPS)
+        result["bootstrap"] = bootstrap_settings()
         text = grid(result, args.catalog.name)
         args.out.mkdir(exist_ok=True, parents=True)
         (args.out / "results.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")

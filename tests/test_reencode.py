@@ -15,7 +15,6 @@ cr = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cr)
 
 FAMILIES = 15
-DIM = 16
 
 
 def _dataset(folder: Path) -> tuple[list[str], list[str], dict]:
@@ -40,7 +39,7 @@ def _dataset(folder: Path) -> tuple[list[str], list[str], dict]:
     rng = np.random.default_rng(5)
     arrays = {"input_sha256": np.array(enc.fingerprint(docs, texts))}
     for model in enc.MODELS:
-        d = rng.standard_normal((len(docs), DIM))
+        d = rng.standard_normal((len(docs), enc.DIM))
         q = d + 0.05 * rng.standard_normal(d.shape)
         arrays[f"{model}_docs"] = (d / np.linalg.norm(d, axis=1, keepdims=True)).astype(np.float32)
         arrays[f"{model}_queries"] = (q / np.linalg.norm(q, axis=1, keepdims=True)).astype(np.float32)

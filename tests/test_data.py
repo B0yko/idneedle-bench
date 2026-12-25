@@ -174,6 +174,15 @@ def run_esci_fixture(tmp_path, models, title="Fixture"):
     )
 
 
+def test_separator_collision_between_different_families_is_not_recoverable(tmp_path):
+    # Slots 3 and 9 have -K/-L. Otherwise both AX-470-K and AX470-K get the same
+    # separator-free query AX470K, with conflicting targets *inside* the headline.
+    models = [f"QX{100 + i}" for i in range(10)]
+    models[3], models[9] = "AX-470", "AX470"
+    result = run_esci_fixture(tmp_path, models)
+    assert result.returncode != 0 and "across families" in result.stderr, result.stdout
+
+
 def test_noise_can_collide_outside_target_family(tmp_path):
     # Families at slots 3 and 9 get -K/-L, neither is an OCR-rule family.
     result = run_esci_fixture(tmp_path, ["A", "C", "D", "P8", "E", "F", "G", "H", "J", "PB"])

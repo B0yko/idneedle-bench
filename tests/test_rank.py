@@ -130,6 +130,21 @@ def test_empty_and_symbol_only_queries_return_nothing_lexically():
         assert out[name] == [[], []], name
 
 
+def test_fts5_casefolds_index_and_query_symmetrically():
+    # unicode61 alone does not expand sharp s to ss, but the query tokenizer does.
+    row = _row("Straße42", "S", "part")
+    out = rank([row], ["Straße42", "STRASSE42"], {})
+    for key in ("fts5", "fts5+normid", "bm25s"):
+        assert out[key] == [[0], [0]]
+
+
+def test_tokenless_catalog_does_not_abort_other_retrievers():
+    out = rank([_row("+++", "S", "---")], ["+++", "absent"], {})
+    for key in ("fts5", "fts5+normid", "bm25s"):
+        assert out[key] == [[], []]
+    assert out["ngram"] == [[0], []]
+
+
 def test_lexical_retrievers_never_pad_with_zero_score_documents():
     out = rank(CATALOG, ["gland"], {})
     assert _ids(CATALOG, out["fts5"][0]) == ["ZX-9"]

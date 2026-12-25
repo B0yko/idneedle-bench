@@ -1,13 +1,11 @@
 # idneedle-bench: wrong-sibling rate in catalog search
 
-A search for `PX728` returned `PX-72-B` instead of `PX-72-8` in the [four-item example](docs/method.md#try-an-ocr-confusable-pair). **Wrong-sibling rate at rank one** is the share of queries where the first result is another item in the requested item’s family. NearMissRate@k also counts a sibling below the correct item in the first k results.
-
 <!-- finding:start -->
-This tests two small open embedding models: `sentence-transformers/all-MiniLM-L6-v2` (22.7M parameters, 2021) and `BAAI/bge-small-en-v1.5` (33.4M, 2023). Both run locally on CPU. [Model sources](docs/models.md#model-recipes).
+For `rv-325-eu`, MiniLM returned `RV-325-AU`. Literal-first lookup returned the requested SKU, `RV-325-EU`.
 
-Why can one character cost a match? The ID and description share one vector. Across the two models and two catalogs, mean cosine similarity was 0.904–0.989 for sibling records (1 means the same direction), versus 0.327–0.655 across families. A close match can identify the family without picking the right item.
+**Wrong-sibling rate** is the share of queries where the first result is a different item in the requested family. Results from other families and searches that return nothing count as neither swaps nor hits.
 
-First result on 414 recoverable seeded ID queries (excluding OCR collisions and separator-only families):
+First results for 414 generated ID queries across 42 target families in the seeded catalog. This [recoverable subset](docs/method.md#which-queries-are-in-the-headline) excludes OCR collisions and separator-only families. Different spellings of the same ID count separately.
 
 | Lookup | Wrong sibling | Requested item |
 |---|---:|---:|
@@ -18,7 +16,11 @@ First result on 414 recoverable seeded ID queries (excluding OCR collisions and 
 | Normalized-ID BM25 + BGE | 9.2% | 83.6% |
 | Literal ID, then normalized ID | 2.2% | 88.6% |
 
-On these catalogs the results favor looking up the literal or normalized ID first and using embeddings when the wording matters. On seeded paraphrases, reranking within the matched family hit 75/102 first, versus 50/102 for lookup alone and 51/102 for character n-grams. On seeded description-only queries, BGE hit 102/102. [Every method, both catalogs](#demo).
+The hybrids combine BM25 and vector rankings with equal-weight reciprocal rank fusion. The small encoders run locally on CPU: `sentence-transformers/all-MiniLM-L6-v2` (22.7M parameters, 2021) and `BAAI/bge-small-en-v1.5` (33.4M parameters, 2023). [Model sources](docs/models.md#model-recipes).
+
+Each catalog vector combines an ID with its description. Across both encoders and catalogs, mean cosine similarity ranged from 0.904 to 0.989 for sibling records and from 0.327 to 0.655 across families. These are [catalog averages](docs/method.md#why-compare-the-vectors), not an explanation for any particular miss.
+
+ID-only lookup ignores attributes. On seeded paraphrases, reranking within the matched family put the target first on 75/102 queries, versus 50/102 for lookup alone and 51/102 for character n-grams. On seeded description-only queries, BGE hit 102/102. [Every method, both catalogs](#demo).
 <!-- finding:end -->
 
 <a href="results/wrong-sibling-light.png#gh-light-mode-only"><img src="results/wrong-sibling-light.png" alt="Wrong sibling and correct item at rank one, on both catalogs; values in the demo below"></a>
@@ -76,11 +78,13 @@ paraphrase (exact-tiered miss, exact+rerank hit): 'HZ-481 warning tone' (target 
 ```
 <!-- demo:end -->
 
-`ID wrong@1` and `ID hit@1` use the recoverable ID subset. `OCR wrong@1` and `sep wrong@1` use the flagged controls, not that subset. `lex` and `para` are lexical and zero-overlap paraphrased qualifiers. Wrong@1 counts queries where the first result is a different item in the target family. A wrong result from another family is a miss, but not a sibling swap. `hit@1` requires the labeled item itself.
+`ID wrong@1` and `ID hit@1` use the recoverable ID subset. `OCR wrong@1` and `sep wrong@1` use the flagged controls, not that subset. `lex` and `para` are lexical and zero-overlap paraphrased qualifiers. Wrong@1 counts queries where the first result is a different item in the target family. A wrong result from another family is a miss, but not a sibling swap. `hit@1` requires the labeled item itself. NearMissRate@k also counts a sibling below the correct item in the first k results.
 
 ## Install from source
 
-Use [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer with SQLite FTS5. Install dependencies once; the demo and tests then run without a network or a model download.
+<!-- install:start -->
+Use [uv](https://docs.astral.sh/uv/) and Python `>=3.11` with SQLite FTS5. After installation, the demo and tests need neither a network connection nor model weights.
+<!-- install:end -->
 
 ```sh
 git clone https://github.com/B0yko/idneedle-bench.git
@@ -92,13 +96,19 @@ uv run --offline pytest -q
 
 ## Run your own catalog
 
-`catalog.csv` has `id,family,description`. A family is a searchable stem that groups near-identical items, not a product category. Each line in `queries.jsonl` has `text`, `target` (a catalog ID), `kind` (`identifier`, `qualifier`, or `description`), `variant` (query template or noise label), and `confuser_type` (family construction rule). Optional `id_bucket` (`recoverable`, `ocr_collision`, `separator_family`) and `qualifier_mode` (`lexical`, `paraphrase`) add scored subgroups. Without these annotations, the grid reports full classes; it never infers recoverability from a ranking. Blank lines are ignored. The [example catalog](examples/catalog.csv) and [its queries](examples/queries.jsonl) include `PX728`: the separators are gone but the `8` is intact. Compare the returned item with its `B` sibling in the [worked example](docs/method.md#try-an-ocr-confusable-pair).
+`catalog.csv` has `id,family,description`. A family is a searchable stem that groups near-identical items, not a product category. Each line in `queries.jsonl` has `text`, `target` (a catalog ID), `kind` (`identifier`, `qualifier`, or `description`), `variant` (query template or noise label), and `confuser_type` (family construction rule). Optional `id_bucket` (`recoverable`, `ocr_collision`, `separator_family`) and `qualifier_mode` (`lexical`, `paraphrase`) add scored subgroups. The grid uses all IDs if any ID lacks a bucket or none is marked recoverable. With incomplete qualifier labels it also shows the full qualifier rate. The JSON retains every annotated subgroup. Blank lines are ignored.
+
+The [example catalog](examples/catalog.csv) and [its queries](examples/queries.jsonl) include a part number with the separators removed. Compare it with the sibling in the [worked example](docs/method.md#try-an-ocr-confusable-pair).
 
 ```sh
 uv run --extra models idneedle-bench run --catalog examples/catalog.csv --queries examples/queries.jsonl --out my-results
 ```
 
-The first run downloads about 225 MB (214 MiB) of pinned model files, then encodes the text locally. The demo needs no download of model files. To save a cache for later, run `uv run --extra models python -m idneedle_bench.encode examples`. Then pass `--vectors examples/vectors.npz` to `run` without the models extra. A fingerprint rejects changed text or reordered rows. No service receives catalog or query text.
+<!-- download:start -->
+The first custom run downloads about 225 MB (214 MiB) of pinned model files, then encodes the text locally. The demo skips this download.
+<!-- download:end -->
+
+To save a cache for later, run `uv run --extra models python -m idneedle_bench.encode examples`. Then pass `--vectors examples/vectors.npz` to `run` without the models extra. A fingerprint rejects changed text or reordered rows. No service receives catalog or query text.
 
 ## How the ranking works
 
@@ -116,7 +126,7 @@ The ESCI titles are real. Their sibling items and target labels are constructed 
 
 [BEIR](https://github.com/beir-cellar/beir) evaluates retrieval across tasks; [TREC Product Search](https://trec-product-search.github.io/) evaluates product search. [Amazon ESCI](https://github.com/amazon-science/esci-data) labels exact, substitute, complement and irrelevant products. Here the label is narrower: did the retriever rank the intended identifier above its constructed sibling? A [reported hybrid-search failure](https://github.com/Srinivas26k/srvdb/issues/94) illustrates the problem; it does not establish how common it is.
 
-Agrawal et al., [Improving Search Suggestions for Alphanumeric Queries](https://arxiv.org/abs/2604.07364v1) (1 April 2026), study suggestions for part numbers, SKUs and model codes using character-level binary codes and optional edit-distance reranking. Their A/B test evaluates suggestions; this benchmark measures which catalog record came first. Links checked 2026-12-06.
+Agrawal et al., [Improving Search Suggestions for Alphanumeric Queries](https://arxiv.org/abs/2604.07364v1) (2026-04-01), study suggestions for part numbers, SKUs and model codes using character-level binary codes and optional edit-distance reranking. Their A/B test evaluates suggestions; this benchmark measures which catalog record came first. Links checked 2026-12-06.
 
 ## Citation and license
 

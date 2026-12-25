@@ -1,0 +1,16 @@
+{
+  "minilm": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "sha": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "safetensors_f32": 22713216,
+    "weights_commit": "2cfdf1ac2b3fc894d8239133174385c0baed9a17",
+    "weights_date": "2021-08-30"
+  },
+  "bge": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "sha": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "safetensors_f32": 33360000,
+    "weights_commit": "9b09f79fe618f3969e13e52f12c01de64145ebc0",
+    "weights_date": "2023-09-12"
+  }
+}

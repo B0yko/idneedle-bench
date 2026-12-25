@@ -19,7 +19,7 @@ The two `base_variant` families add an unsuffixed item alongside two orderable v
 
 ## Query fields and subsets (both catalogs)
 
-The CSV fields remain `id,family,description`. Each JSONL row has `text`, `target`, `kind`, `variant` and `confuser_type`. The seed controls attribute assignment within constructed pairs and the order of items and queries. Every item has eight queries: five identifier, two qualifier and one description-only. The repeated forms represent designed intents, not traffic frequencies.
+The CSV fields are `id,family,description`. Quote descriptions containing commas. Each JSONL row has `text`, `target`, `kind`, `variant` and `confuser_type`. Both scoring and encoding reject duplicate CSV headers, extra cells and duplicate JSON keys. The seed controls attribute assignment within constructed pairs and the order of items and queries. Every item has eight queries: five identifier, two qualifier and one description-only. The repeated forms represent designed intents, not traffic frequencies.
 
 **Identifier.** `kind=identifier` tests a literal ID, lowercase, separators dropped, simulated noise and an ID in a sentence. Noise swaps the rightmost supported glyph, otherwise removes the first hyphen. `id_bucket` partitions all five forms:
 
@@ -28,6 +28,8 @@ The CSV fields remain `id,family,description`. Each JSONL row has `text`, `targe
 | `separator_family` | Every identifier query in a family whose IDs collide after dropping separators. This family-wide exclusion takes precedence. The literal IDs `RV-117-X1` and `RV-117 X1` are distinguishable; it is normalization, not necessarily the original string, that loses the distinction. The dropped form gets `variant=separator_collision` only when two IDs actually yield the same dropped string. |
 | `ocr_collision` | Outside the separator families, the simulated noise yields a **different existing catalog ID**, including an ID in another family. The string names that item instead of the labeled target. |
 | `recoverable` | All remaining identifier rows. This means neither exclusion applies, not that every retriever should succeed. `Part 624` is `unchanged_lookup`: noise could neither swap a glyph nor remove a hyphen. The attempted separator-drop for `624` is `unchanged_separator_form`; it is not counted among queries whose separators were removed. |
+
+If two different families would generate IDs with the same separator-free, case-folded key, the builder rejects the source. Otherwise the dropped query could carry conflicting targets in the recoverable pool. This guard applies only to fixture generation; custom catalogs supply their own annotations.
 
 **Qualifier.** Each item receives both `qualifier_mode=lexical` and `qualifier_mode=paraphrase`, with `kind=qualifier` unchanged. `qualifier` is the attribute phrase as it appears in the query; `catalog_attribute` is the corresponding wording in the target description. The lexical phrase must share at least one word with the target that appears in no sibling description. The paraphrase query consists of exactly `family + space + qualifier`. Its phrase must share **zero** words with the entire target description, including the title. For example, `twelve volts` asks for `12 V supply`; `top rack` asks for `upper warehouse shelf`. Words are Unicode alphanumeric runs after NFKC normalization and case folding; there is no stop-word removal or stemming. This rules out direct word reuse, not morphology or character-level similarities.
 

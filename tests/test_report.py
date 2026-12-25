@@ -1,9 +1,16 @@
-"""Check the pair population behind the generated explanation, independent of bundled scores."""
+"""Check the pair population and the data sources behind the generated README."""
 
 import importlib.util
+import json
+import shutil
+import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+import pytest
+
+from idneedle_bench import encode
 
 spec = importlib.util.spec_from_file_location("report", Path(__file__).parents[1] / "tools" / "report.py")
 report = importlib.util.module_from_spec(spec)
@@ -23,3 +30,58 @@ def test_catalog_pair_cosines_exclude_self_and_count_each_pair_once():
 def test_only_record_has_no_self_match_or_invented_mean():
     empty = {"pairs": 0, "min": None, "mean": None, "max": None}
     assert report.pair_cosines(np.array([[0, 1]]), ["A"]) == {"siblings": empty, "other_families": empty}
+
+
+def snapshot():
+    return json.loads((report.ROOT / "results/results.json").read_text())["datasets"]
+
+
+def test_opening_uses_measured_examples_and_target_families():
+    data = snapshot()
+    data["seeded"]["examples"]["identifier"] = {
+        "query": "fixture",
+        "target": "fixture-8",
+        "first": {"minilm": "fixture-B", "exact-tiered": "fixture-8"},
+    }
+    data["seeded"]["classes"]["id_recoverable"]["target_families"] = 23
+    intro = report.finding(data)
+    assert all(f"`{code}`" in intro for code in ("fixture", "fixture-8", "fixture-B"))
+    assert "23 target families" in intro
+    data["seeded"]["examples"].clear()
+    assert "fixture" not in report.finding(data)
+
+
+def test_model_claims_cannot_survive_a_revision_change(monkeypatch):
+    monkeypatch.setitem(encode._SPECS, "minilm", replace(encode._SPECS["minilm"], revision="unverified"))
+    with pytest.raises(ValueError, match="minilm"):
+        report.finding(snapshot())
+
+
+def test_model_summary_tracks_metadata_without_network(tmp_path, monkeypatch):
+    metadata = json.loads((report.ROOT / "docs/model-metadata.json").read_text())
+    metadata["bge"].update(safetensors_f32=12_345_678, weights_date="2001-02-03")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/model-metadata.json").write_text(json.dumps(metadata))
+    monkeypatch.setattr(report, "ROOT", tmp_path)
+    assert "12.3M parameters, 2001" in report.model_summary()
+
+
+def test_generator_checks_download_size_against_asset_pins(monkeypatch):
+    model = encode._SPECS["bge"]
+    graph = replace(model.graph, size=model.graph.size + 10_000_000)
+    monkeypatch.setitem(encode._SPECS, "bge", replace(model, graph=graph))
+    monkeypatch.setattr(sys, "argv", ["report.py", "--check"])
+    with pytest.raises(SystemExit, match="Stale outputs: README.md"):
+        report.main()
+
+
+def test_generator_rejects_hand_entered_scores_outside_blocks(tmp_path, monkeypatch):
+    for folder in ("results", "docs"):
+        shutil.copytree(report.ROOT / folder, tmp_path / folder)
+    shutil.copy(report.ROOT / "pyproject.toml", tmp_path)
+    readme = (report.ROOT / "README.md").read_text()
+    (tmp_path / "README.md").write_text(readme + "\nLookup hit 99% of queries.\n")
+    monkeypatch.setattr(report, "ROOT", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["report.py", "--check"])
+    with pytest.raises(SystemExit, match="outside generated"):
+        report.main()

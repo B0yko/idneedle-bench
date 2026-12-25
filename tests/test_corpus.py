@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from idneedle_bench import encode
 from idneedle_bench.corpus import load
 
 ROW = {"text": "ax", "kind": "identifier", "target": "AX-1", "variant": "exact", "confuser_type": "ocr"}
@@ -49,3 +50,22 @@ def test_duplicate_id(tmp_path):
         f.write("AX-1,AX,Replacement\n")
     with pytest.raises(ValueError, match="duplicate id"):
         load(c, q)
+
+
+@pytest.mark.parametrize("via_encoder", [False, True])
+@pytest.mark.parametrize("problem", ["duplicate header", "extra cell", "duplicate target"])
+def test_ambiguous_inputs_fail_before_scoring_or_encoding(tmp_path, monkeypatch, problem, via_encoder):
+    c, q = files(tmp_path)
+    if problem == "duplicate header":
+        c.write_text("id,family,description,id\nWRONG,AX,Dial,AX-1\n")
+    elif problem == "extra cell":
+        c.write_text("id,family,description\nAX-1,AX,Dial,red\n")
+    else:
+        q.write_text('{"target":"WRONG",' + json.dumps(ROW)[1:])
+
+    monkeypatch.setattr(encode, "encode", lambda *_: pytest.fail("inference attempted on ambiguous input"))
+    with pytest.raises(ValueError, match=r"(catalog\.csv|queries\.jsonl):\d+: (duplicate|extra)"):
+        if via_encoder:
+            encode.regenerate(tmp_path, tmp_path)
+        else:
+            load(c, q)

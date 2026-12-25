@@ -1,12 +1,14 @@
 """Glue between inputs, scores and the terminal card."""
 
 import hashlib
+import zlib
 from pathlib import Path
+from zipfile import BadZipFile
 
 import numpy as np
 
 from .corpus import DATA, Row, load
-from .encode import MODELS, encode, fingerprint
+from .encode import DIM, MODELS, encode, fingerprint
 from .metrics import REFERENCE, measure
 from .rank import rank
 
@@ -15,25 +17,29 @@ TITLES = {"seeded": "Seeded catalog", "esci": "Constructed confusers on real ESC
 
 
 def cached(path: Path, docs: list[str], texts: list[str]) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    with np.load(path, allow_pickle=False) as data:
-        if data["input_sha256"].item() != fingerprint(docs, texts):
-            raise ValueError(f"{path}: stale cache (catalog/query text or row order changed)")
-        vectors = {}
-        for model in MODELS:
-            a, b = data[model + "_docs"], data[model + "_queries"]
-            if (
-                a.ndim != 2
-                or b.ndim != 2
-                or a.shape[0] != len(docs)
-                or b.shape[0] != len(texts)
-                or not a.shape[1]
-                or a.shape[1] != b.shape[1]
-                or not np.isfinite(a).all()
-                or not np.isfinite(b).all()
-            ):
-                raise ValueError(f"{path}: invalid matrix for {model}")
-            vectors[model] = (a, b)
-    return vectors
+    try:
+        archive = np.load(path, allow_pickle=False)
+        if not isinstance(archive, np.lib.npyio.NpzFile):
+            raise ValueError("expected an NPZ vector archive")
+        with archive:
+            digest = np.asarray(archive["input_sha256"])
+            if digest.shape != () or digest.item() != fingerprint(docs, texts):
+                raise ValueError("stale cache (catalog/query text or row order changed)")
+            vectors = {}
+            for model in MODELS:
+                a, b = archive[model + "_docs"], archive[model + "_queries"]
+                for matrix, n in ((a, len(docs)), (b, len(texts))):
+                    if (
+                        not isinstance(matrix, np.ndarray)
+                        or matrix.shape != (n, DIM)
+                        or matrix.dtype != np.float32
+                        or not np.allclose(np.linalg.norm(matrix.astype(np.float64), axis=1), 1, atol=1e-6, rtol=0)
+                    ):
+                        raise ValueError(f"invalid {model} matrix: expected {n} x {DIM} float32 unit vectors")
+                vectors[model] = (a, b)
+            return vectors
+    except (ValueError, KeyError, EOFError, BadZipFile, zlib.error) as exc:
+        raise ValueError(f"{path}: {exc}") from exc
 
 
 def examples(catalog: list[Row], queries: list[Row], ranks: dict[str, list[list[int]]]) -> dict:
@@ -99,21 +105,25 @@ def bundled(reps: int = 0) -> dict:
 def grid(result: dict, title: str) -> str:
     classes = result["classes"]
     names = next(iter(classes.values()))["methods"]
-    annotated_ids = any(k.startswith("id_") for k in classes)
-    selected = "id_recoverable" if annotated_ids else "identifier"
-    id_label = "recoverable ID" if annotated_ids else "all ID"
+
+    def n(key: str) -> int:
+        return classes.get(key, {}).get("queries", 0)
+
+    # A partially labeled pool must not disappear behind the annotated subset.
+    assigned = n("id_recoverable") + n("id_ocr_collision") + n("id_separator_family")
+    use_subset = n("id_recoverable") > 0 and assigned == n("identifier")
+    selected = "id_recoverable" if use_subset else "identifier"
+    id_label = "recoverable ID" if use_subset else "all ID"
     columns = [(selected, "wrong@1", "ID wrong@1"), (selected, "hit@1", "ID hit@1")]
-    if "qualifier_lexical" in classes or "qualifier_paraphrase" in classes:
-        columns += [("qualifier_lexical", "hit@1", "lex hit@1"), ("qualifier_paraphrase", "hit@1", "para hit@1")]
-    else:
+    labeled = n("qualifier_lexical") + n("qualifier_paraphrase")
+    if not labeled or labeled < n("qualifier"):
         columns.append(("qualifier", "hit@1", "qual hit@1"))
+    if labeled:
+        columns += [("qualifier_lexical", "hit@1", "lex hit@1"), ("qualifier_paraphrase", "hit@1", "para hit@1")]
     columns += [("description", "hit@1", "desc hit@1")]
     for key, label in [("id_ocr_collision", "OCR wrong@1"), ("id_separator_family", "sep wrong@1")]:
         if key in classes:
             columns.append((key, "wrong@1", label))
-
-    def n(key: str) -> int:
-        return classes.get(key, {}).get("queries", 0)
 
     text = [
         f"{title} | {result['items']} items, {result['families']} families",

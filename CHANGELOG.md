@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+The headline now uses a measured demo example, cohort family counts and pinned checkpoint metadata. Custom runs keep full-pool rates visible for partially annotated data and record the bootstrap settings. Scoring rejects ambiguous input fields and invalid vector caches. The fixture builder rejects normalized IDs shared across families. FTS5 case-folds both sides of a search, and an empty token vocabulary no longer stops the other retrievers. Bundled scores are unchanged.
+
 ## 0.1.2 · 2026-12-06
 
 Compare each embedding model with two BM25 hybrids: with and without a normalized-ID field. The headline reports the stronger configuration next to literal-first lookup. The result card now measures pairwise similarity between catalog records, and both figures show correct hits alongside wrong siblings. Model weights, bundled fixtures and prior ranking definitions are unchanged.

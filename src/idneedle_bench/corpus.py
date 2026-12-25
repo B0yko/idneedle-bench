@@ -15,15 +15,34 @@ def require(row: Row, fields: tuple[str, ...], where: str) -> None:
             raise ValueError(f"{where}: missing or blank {key!r}")
 
 
-def load(catalog: Path, queries: Path) -> tuple[list[Row], list[Row]]:
-    with catalog.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f, strict=True))
+def _unique_fields(pairs: list[tuple[str, str]]) -> Row:
+    row = {}
+    for key, value in pairs:
+        if key in row:
+            raise ValueError(f"duplicate JSON field {key!r}")
+        row[key] = value
+    return row
+
+
+def load(catalog: Path, queries: Path, *, features_only: bool = False) -> tuple[list[Row], list[Row]]:
+    """Parse both inputs consistently; encoding needs only IDs, descriptions and query text."""
+    fields = ("id", "description") if features_only else ("id", "family", "description")
+    rows = []
     seen: set[str] = set()
-    for i, row in enumerate(rows, 2):
-        require(row, ("id", "family", "description"), f"{catalog}:{i}")
-        if row["id"] in seen:
-            raise ValueError(f"{catalog}:{i}: duplicate id {row['id']!r}")
-        seen.add(row["id"])
+    with catalog.open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f, strict=True)
+        headers = reader.fieldnames or []
+        if len(set(headers)) != len(headers):
+            raise ValueError(f"{catalog}:1: duplicate CSV header")
+        for row in reader:
+            where = f"{catalog}:{reader.line_num}"
+            if None in row:
+                raise ValueError(f"{where}: extra CSV field (quote text containing commas)")
+            require(row, fields, where)
+            if row["id"] in seen:
+                raise ValueError(f"{where}: duplicate id {row['id']!r}")
+            seen.add(row["id"])
+            rows.append(row)
     labels = []
     with queries.open(encoding="utf-8-sig") as f:
         for i, line in enumerate(f, 1):
@@ -31,12 +50,16 @@ def load(catalog: Path, queries: Path) -> tuple[list[Row], list[Row]]:
                 continue
             where = f"{queries}:{i}"
             try:
-                q = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise ValueError(f"{where}: {exc.msg}") from exc
+                q = json.loads(line, object_pairs_hook=_unique_fields)
+            except ValueError as exc:
+                raise ValueError(f"{where}: {exc}") from exc
             if not isinstance(q, dict):
                 raise ValueError(f"{where}: expected a JSON object")
-            require(q, ("text", "target", "kind", "variant", "confuser_type"), where)
+            require(q, ("text",), where)
+            if features_only:
+                labels.append(q)
+                continue
+            require(q, ("target", "kind", "variant", "confuser_type"), where)
             if q["target"] not in seen:
                 raise ValueError(f"{where}: unknown target {q['target']!r}")
             if q["kind"] not in KINDS:

@@ -127,7 +127,7 @@ def compare(
                 }
             )
     changed.sort(key=lambda c: (not c["outcome_changed"], not c["first_changed"], -c["max_shift"]))
-    drift = {
+    drift: dict[str, dict] = {
         group: {
             "queries": next(iter(per_metric.values()))[0],
             "outcomes_changed": moved[group],
@@ -242,7 +242,7 @@ def check_dataset(
 
 
 def environment() -> dict:
-    info = {
+    info: dict[str, object] = {
         "python": platform.python_version(),
         "platform": platform.platform(),
         "machine": platform.machine(),

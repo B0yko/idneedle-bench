@@ -14,6 +14,7 @@
       "classes": {
         "description": {
           "queries": 102,
+          "target_families": 50,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -1308,6 +1309,7 @@
         },
         "id_ocr_collision": {
           "queries": 16,
+          "target_families": 8,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -2602,6 +2604,7 @@
         },
         "id_recoverable": {
           "queries": 414,
+          "target_families": 42,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -3896,6 +3899,7 @@
         },
         "id_separator_family": {
           "queries": 80,
+          "target_families": 8,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -5190,6 +5194,7 @@
         },
         "identifier": {
           "queries": 510,
+          "target_families": 50,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -6484,6 +6489,7 @@
         },
         "qualifier": {
           "queries": 204,
+          "target_families": 50,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -7778,6 +7784,7 @@
         },
         "qualifier_lexical": {
           "queries": 102,
+          "target_families": 50,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -9072,6 +9079,7 @@
         },
         "qualifier_paraphrase": {
           "queries": 102,
+          "target_families": 50,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -14740,6 +14748,7 @@
       "classes": {
         "description": {
           "queries": 48,
+          "target_families": 24,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -16034,6 +16043,7 @@
         },
         "id_ocr_collision": {
           "queries": 8,
+          "target_families": 4,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -17328,6 +17338,7 @@
         },
         "id_recoverable": {
           "queries": 192,
+          "target_families": 20,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -18622,6 +18633,7 @@
         },
         "id_separator_family": {
           "queries": 40,
+          "target_families": 4,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -19916,6 +19928,7 @@
         },
         "identifier": {
           "queries": 240,
+          "target_families": 24,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -21210,6 +21223,7 @@
         },
         "qualifier": {
           "queries": 96,
+          "target_families": 24,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -22504,6 +22518,7 @@
         },
         "qualifier_lexical": {
           "queries": 48,
+          "target_families": 24,
           "methods": {
             "fts5": {
               "hit@1": {
@@ -23798,6 +23813,7 @@
         },
         "qualifier_paraphrase": {
           "queries": 48,
+          "target_families": 24,
           "methods": {
             "fts5": {
               "hit@1": {

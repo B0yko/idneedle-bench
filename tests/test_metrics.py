@@ -54,3 +54,13 @@ def test_counts_denominators_and_delta_sign():
     assert a["methods"]["exact-tiered"]["near@5"]["delta_ci95"] == [0, 0]
     assert result["confusion"]["qualifier"]["suffix"]["methods"]["exact-tiered"]["wrong@1"] == 1
     assert result["variants"]["qualifier"]["v"]["methods"]["other"]["hit@1"] == 2
+
+
+def test_class_reports_target_clusters_not_items_or_catalog_families():
+    catalog = [{"id": a, "family": a[0]} for a in ("X1", "X2", "Y1", "Z1")]
+    row = {"kind": "identifier", "variant": "v", "confuser_type": "suffix"}
+    qs = [row | {"target": t, "id_bucket": "recoverable"} for t in ("X1", "X2", "X1")]
+    qs.append(row | {"target": "Y1"})
+    classes = measure(catalog, qs, {"exact-tiered": [[0], [1], [1], [2]]}, 10)["classes"]
+    assert classes["identifier"]["target_families"] == 2
+    assert classes["id_recoverable"]["target_families"] == 1

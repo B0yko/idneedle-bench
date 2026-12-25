@@ -321,19 +321,21 @@ def _rank_fts5(
     With ``ids`` (``fts5+normid``) each row also gets a second column holding its normalised ID as one token, and
     the query adds joined adjacent tokens against that column (see :func:`_fts5_match`).
     """
+    # Query tokens are casefolded in Python. unicode61 alone does not expand e.g. ß to ss.
+    bodies = (doc.casefold() for doc in docs)
     con = sqlite3.connect(":memory:")
     try:
         if ids is None:
             normid_len = None
             con.execute("CREATE VIRTUAL TABLE docs USING fts5(body, tokenize='unicode61')")
-            con.executemany("INSERT INTO docs(rowid, body) VALUES (?, ?)", ((i, d) for i, d in enumerate(docs)))
+            con.executemany("INSERT INTO docs(rowid, body) VALUES (?, ?)", enumerate(bodies))
         else:
             norm = [normalize_id(i) for i in ids]
             normid_len = max((len(n) for n in norm), default=0)
             con.execute("CREATE VIRTUAL TABLE docs USING fts5(body, normid, tokenize='unicode61')")
             con.executemany(
                 "INSERT INTO docs(rowid, body, normid) VALUES (?, ?, ?)",
-                ((i, d, n) for i, (d, n) in enumerate(zip(docs, norm, strict=True))),
+                ((i, d, n) for i, (d, n) in enumerate(zip(bodies, norm, strict=True))),
             )
         results: list[list[tuple[int, float]]] = []
         memo: dict[str, list[tuple[int, float]]] = {}
@@ -358,8 +360,11 @@ def _rank_bm25s(docs: Sequence[str], texts: Sequence[str], tie: np.ndarray, k: i
     """bm25s, Lucene variant (k1=1.5, b=0.75), on the same tokens as FTS5 (single characters kept, no stemming)."""
     import bm25s  # imported lazily: the CLI starts without it
 
+    tokens = [_tokens(d) for d in docs]
+    if not any(tokens):  # bm25s cannot build an empty vocabulary.
+        return [[] for _ in texts]
     retriever = bm25s.BM25(method="lucene")
-    retriever.index([_tokens(d) for d in docs], show_progress=False)
+    retriever.index(tokens, show_progress=False)
     vocab = retriever.vocab_dict
     results: list[list[int]] = []
     for text in texts:

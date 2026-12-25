@@ -3,6 +3,9 @@
 import argparse
 import io
 import json
+import re
+import tomllib
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -10,8 +13,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 from idneedle_bench.bench import TITLES, bundled, demo_text
 from idneedle_bench.corpus import DATA, load
-from idneedle_bench.encode import MODELS
-from idneedle_bench.metrics import BOOT_REPS, BOOT_SEED, METRICS, REFERENCE
+from idneedle_bench.encode import _SPECS, MODELS
+from idneedle_bench.metrics import BOOT_REPS, METRICS, REFERENCE, bootstrap_settings
 
 ROOT = Path(__file__).resolve().parents[1]
 DATE = "2026-12-06"
@@ -32,12 +35,25 @@ def pair_cosines(vectors: np.ndarray, families: list[str]) -> dict:
     for key, vals in [("siblings", values[same]), ("other_families", values[~same])]:
         result[key] = {
             "pairs": len(vals),
-            **{
-                k: round(float(op(vals)), 6) if len(vals) else None
-                for k, op in [("min", np.min), ("mean", np.mean), ("max", np.max)]
-            },
+            "min": round(float(vals.min()), 6) if len(vals) else None,
+            "mean": round(float(vals.mean()), 6) if len(vals) else None,
+            "max": round(float(vals.max()), 6) if len(vals) else None,
         }
     return result
+
+
+def model_summary() -> str:
+    """Checkpoint counts and weight upload years, not graph sizes or Hub creation dates."""
+    metadata = json.loads((ROOT / "docs/model-metadata.json").read_text(encoding="utf-8"))
+    models = []
+    for key in MODELS:
+        spec = _SPECS[key]
+        source = metadata[key]
+        if (source["id"], source["sha"]) != (spec.repo, spec.revision):
+            raise ValueError(f"{key}: checkpoint metadata does not match the pinned encoder revision")
+        year = date.fromisoformat(source["weights_date"]).year
+        models.append(f"`{spec.repo}` ({source['safetensors_f32'] / 1e6:.1f}M parameters, {year})")
+    return " and ".join(models)
 
 
 def finding(data: dict) -> str:
@@ -45,15 +61,21 @@ def finding(data: dict) -> str:
     ids = classes["id_recoverable"]
     means = [g["siblings"]["mean"] for ds in data.values() for g in ds["document_pair_cosines"].values()]
     others = [g["other_families"]["mean"] for ds in data.values() for g in ds["document_pair_cosines"].values()]
-    lines = [
-        "This tests two small open embedding models: `sentence-transformers/all-MiniLM-L6-v2` (22.7M parameters, 2021) "
-        "and `BAAI/bge-small-en-v1.5` (33.4M, 2023). Both run locally on CPU. [Model sources](docs/models.md#model-recipes).",
+    lines = []
+    example = data["seeded"]["examples"].get("identifier")
+    if example:
+        lines += [
+            f"For `{example['query']}`, MiniLM returned `{example['first']['minilm']}`. "
+            f"Literal-first lookup returned the requested SKU, `{example['target']}`.",
+            "",
+        ]
+    lines += [
+        "**Wrong-sibling rate** is the share of queries where the first result is a different item in the requested family. "
+        "Results from other families and searches that return nothing count as neither swaps nor hits.",
         "",
-        f"Why can one character cost a match? The ID and description share one vector. Across the two models and two catalogs, "
-        f"mean cosine similarity was {min(means):.3f}–{max(means):.3f} for sibling records (1 means the same direction), "
-        f"versus {min(others):.3f}–{max(others):.3f} across families. A close match can identify the family without picking the right item.",
-        "",
-        f"First result on {ids['queries']} recoverable seeded ID queries (excluding OCR collisions and separator-only families):",
+        f"First results for {ids['queries']} generated ID queries across {ids['target_families']} target families in the seeded catalog. "
+        "This [recoverable subset](docs/method.md#which-queries-are-in-the-headline) excludes OCR collisions and "
+        "separator-only families. Different spellings of the same ID count separately.",
         "",
         "| Lookup | Wrong sibling | Requested item |",
         "|---|---:|---:|",
@@ -75,10 +97,19 @@ def finding(data: dict) -> str:
 
     lines += [
         "",
-        "On these catalogs the results favor looking up the literal or normalized ID first and using embeddings "
-        f"when the wording matters. On seeded paraphrases, reranking within the matched family hit {hits('qualifier_paraphrase', 'exact+rerank')} "
-        f"first, versus {hits('qualifier_paraphrase', REFERENCE)} for lookup alone and {hits('qualifier_paraphrase', 'ngram')} for character n-grams. "
-        f"On seeded description-only queries, BGE hit {hits('description', 'bge')}. [Every method, both catalogs](#demo).",
+        "The hybrids combine BM25 and vector rankings with equal-weight reciprocal rank fusion. "
+        f"The small encoders run locally on CPU: {model_summary()}. [Model sources](docs/models.md#model-recipes).",
+        "",
+        "Each catalog vector combines an ID with its description. Across both encoders and catalogs, "
+        f"mean cosine similarity ranged from {min(means):.3f} to {max(means):.3f} for sibling records "
+        f"and from {min(others):.3f} to {max(others):.3f} across families. These are "
+        "[catalog averages](docs/method.md#why-compare-the-vectors), not an explanation for any particular miss.",
+        "",
+        "ID-only lookup ignores attributes. On seeded paraphrases, reranking within the matched "
+        f"family put the target first on {hits('qualifier_paraphrase', 'exact+rerank')} queries, "
+        f"versus {hits('qualifier_paraphrase', REFERENCE)} for lookup alone and {hits('qualifier_paraphrase', 'ngram')} "
+        f"for character n-grams. On seeded description-only queries, BGE hit {hits('description', 'bge')}. "
+        "[Every method, both catalogs](#demo).",
     ]
     return "\n".join(lines)
 
@@ -216,6 +247,29 @@ def insert(section: str, value: str, text: str) -> str:
     return f"{left}{start}\n{value}\n{end}{right}"
 
 
+def render_readme(text: str, data: dict) -> str:
+    python = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["requires-python"]
+    size = sum(_SPECS[key].graph.size + _SPECS[key].tokenizer.size for key in MODELS)
+    blocks = {
+        "finding": finding(data),
+        "demo": "```text\n" + demo_text(data) + "\n```",
+        "install": f"Use [uv](https://docs.astral.sh/uv/) and Python `{python}` with SQLite FTS5. "
+        "After installation, the demo and tests need neither a network connection nor model weights.",
+        "download": f"The first custom run downloads about {size / 1e6:.0f} MB ({size / 2**20:.0f} MiB) "
+        "of pinned model files, then encodes the text locally. The demo skips this download.",
+    }
+    prose = text
+    for name, value in blocks.items():
+        text = insert(name, value, text)
+        prose = insert(name, "", prose)
+    # Link destinations, ISO citation dates, license names and metric IDs (hit@1) aren't scores.
+    for line in prose.splitlines():
+        visible = re.sub(r"\]\([^)]+\)|\b\d{4}-\d{2}-\d{2}\b|Apache-2\.0", "", line)
+        if re.search(r"(?<![\w@])\d", visible):
+            raise SystemExit(f"README.md: number outside generated blocks: {line}")
+    return text
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail on stale results instead of writing")
@@ -229,12 +283,11 @@ def main() -> None:
                 m: pair_cosines(archive[f"{m}_docs"], [r["family"] for r in rows]) for m in MODELS
             }
     readme = ROOT / "README.md"
-    md = insert("finding", finding(data), readme.read_text(encoding="utf-8"))
-    md = insert("demo", "```text\n" + demo_text(data) + "\n```", md)
+    md = render_readme(readme.read_text(encoding="utf-8"), data)
     results = {
         "schema_version": 2,
         "experiment_date": DATE,
-        "bootstrap": {"unit": "family", "seed": BOOT_SEED, "replicates": BOOT_REPS, "reference": REFERENCE},
+        "bootstrap": bootstrap_settings(),
         "datasets": data,
     }
     dest = ROOT / "results"
