@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 · 2026-12-26
 
 The headline now uses a measured demo example, cohort family counts and pinned checkpoint metadata. Custom runs keep full-pool rates visible for partially annotated data and record the bootstrap settings. Scoring rejects ambiguous input fields and invalid vector caches. The fixture builder rejects normalized IDs shared across families. FTS5 case-folds both sides of a search, and an empty token vocabulary no longer stops the other retrievers. Bundled scores are unchanged.
 
