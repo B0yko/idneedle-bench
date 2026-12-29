@@ -237,7 +237,7 @@ def _round_sig(values: np.ndarray, sig: int) -> np.ndarray:
     values = np.asarray(values, dtype=np.float64)
     magnitude = np.floor(np.log10(np.abs(values), out=np.zeros_like(values), where=values != 0))
     scale = 10.0 ** (sig - 1 - magnitude)
-    return np.round(values * scale) / scale
+    return np.asarray(np.round(values * scale) / scale)
 
 
 def _order_scored(scores: Mapping[int, float], tie: np.ndarray, k: int, sig: int) -> list[tuple[int, float]]:

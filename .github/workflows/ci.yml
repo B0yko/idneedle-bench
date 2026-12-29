@@ -37,9 +37,18 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - run: uv run --offline ruff check .
+      - run: uv run --locked --offline ruff format --check .
+      - run: uv run --locked --offline mypy
       - run: uv run --offline pytest -q
       - run: uv run --offline idneedle-bench demo
       - run: uv run --offline python tools/report.py --check
+      - name: Run the wheel away from the source tree
+        run: |
+          uv build
+          uv pip install --reinstall --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/.venv/bin/idneedle-bench" --version
+          "$GITHUB_WORKSPACE/.venv/bin/idneedle-bench" demo
   # Manual only: never on push or pull requests, so routine CI loads no model.
   reencode:
     if: github.event_name == 'workflow_dispatch' && inputs.reencode

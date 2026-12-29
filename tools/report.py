@@ -76,11 +76,17 @@ def finding(data: dict) -> str:
         "",
         f"First results for {ids['queries']} generated ID queries across {ids['target_families']} target families in the seeded catalog. "
         "This [recoverable subset](docs/method.md#which-queries-are-in-the-headline) excludes OCR collisions and "
-        "separator-only families. Different spellings of the same ID count separately.",
+        "separator-only families. Different spellings of the same ID count separately. "
+        "Brackets show 95% intervals from [resampling whole families](docs/method.md).",
         "",
         "| Lookup | Wrong sibling | Requested item |",
         "|---|---:|---:|",
     ]
+
+    def estimate(metric: dict) -> str:
+        lo, hi = metric["ci95"]
+        return f"{pct(metric['rate'])} ({metric['count']}/{ids['queries']}) [{pct(lo)}, {pct(hi)}]"
+
     for label, key in [
         ("MiniLM", "minilm"),
         ("BGE", "bge"),
@@ -90,7 +96,7 @@ def finding(data: dict) -> str:
         ("Literal ID, then normalized ID", REFERENCE),
     ]:
         row = ids["methods"][key]
-        lines.append(f"| {label} | {pct(row['wrong@1']['rate'])} | {pct(row['hit@1']['rate'])} |")
+        lines.append(f"| {label} | {estimate(row['wrong@1'])} | {estimate(row['hit@1'])} |")
 
     sensitivity = data["seeded"]["lexical_tie_wrong"]
 
@@ -249,6 +255,8 @@ def figure(data: dict, dark: bool) -> bytes:
 
 def insert(section: str, value: str, text: str) -> str:
     start, end = f"<!-- {section}:start -->", f"<!-- {section}:end -->"
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
+        raise SystemExit(f"README.md: expected one ordered pair of markers for {section}")
     left, tail = text.split(start)
     _, right = tail.split(end)
     return f"{left}{start}\n{value}\n{end}{right}"

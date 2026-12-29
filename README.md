@@ -5,16 +5,16 @@ For `rv-325-eu`, MiniLM returned `RV-325-AU`. Literal-first lookup returned the 
 
 **Wrong-sibling rate** is the share of queries where the first result is a different item in the requested family. Results from other families and searches that return nothing count as neither swaps nor hits.
 
-First results for 414 generated ID queries across 42 target families in the seeded catalog. This [recoverable subset](docs/method.md#which-queries-are-in-the-headline) excludes OCR collisions and separator-only families. Different spellings of the same ID count separately.
+First results for 414 generated ID queries across 42 target families in the seeded catalog. This [recoverable subset](docs/method.md#which-queries-are-in-the-headline) excludes OCR collisions and separator-only families. Different spellings of the same ID count separately. Brackets show 95% intervals from [resampling whole families](docs/method.md).
 
 | Lookup | Wrong sibling | Requested item |
 |---|---:|---:|
-| MiniLM | 14.0% | 39.1% |
-| BGE | 19.6% | 58.9% |
-| Normalized-ID BM25 | 2.2% | 94.0% |
-| Normalized-ID BM25 + MiniLM | 11.6% | 73.4% |
-| Normalized-ID BM25 + BGE | 9.2% | 83.6% |
-| Literal ID, then normalized ID | 2.2% | 88.6% |
+| MiniLM | 14.0% (58/414) [8.7%, 19.4%] | 39.1% (162/414) [28.7%, 48.9%] |
+| BGE | 19.6% (81/414) [14.6%, 25.2%] | 58.9% (244/414) [52.3%, 66.0%] |
+| Normalized-ID BM25 | 2.2% (9/414) [1.0%, 3.4%] | 94.0% (389/414) [91.7%, 96.1%] |
+| Normalized-ID BM25 + MiniLM | 11.6% (48/414) [7.8%, 15.9%] | 73.4% (304/414) [66.1%, 80.2%] |
+| Normalized-ID BM25 + BGE | 9.2% (38/414) [5.2%, 13.4%] | 83.6% (346/414) [78.3%, 88.3%] |
+| Literal ID, then normalized ID | 2.2% (9/414) [1.0%, 3.4%] | 88.6% (367/414) [86.2%, 91.3%] |
 
 The hybrids combine BM25 and vector rankings with equal-weight reciprocal rank fusion. Tied scores use a fixed hash of the ID. Changing only that tie-break to prefer the higher BM25 rank gives wrong-sibling rates of 9.2% (MiniLM) and 3.9% (BGE) on the same queries. [Tie policy](docs/retrievers.md#fusion-ties).
 
@@ -96,6 +96,16 @@ uv run --locked idneedle-bench demo
 uv run --offline pytest -q
 ```
 
+## Can I verify the published results without downloading models?
+
+Yes. From the checkout, after `uv sync --locked`:
+
+```sh
+uv run --locked --offline python tools/report.py --check
+```
+
+This ranks the bundled queries again, recomputes intervals and checks the [JSON](results/results.json), [result card](results/card.md), README and figures. It uses the stored embeddings. [Re-encoding the text](docs/models.md) is a separate check.
+
 ## Run your own catalog
 
 `catalog.csv` has `id,family,description`. A family is a searchable stem that groups near-identical items, not a product category. Each line in `queries.jsonl` has `text`, `target` (a catalog ID), `kind` (`identifier`, `qualifier`, or `description`), `variant` (query template or noise label), and `confuser_type` (family construction rule). Optional `id_bucket` (`recoverable`, `ocr_collision`, `separator_family`) and `qualifier_mode` (`lexical`, `paraphrase`) add scored subgroups. The grid uses all IDs if any ID lacks a bucket or none is marked recoverable. With incomplete qualifier labels it also shows the full qualifier rate. The JSON retains every annotated subgroup. Blank lines are ignored.
@@ -111,6 +121,8 @@ The first custom run downloads about 225 MB (214 MiB) of pinned model files, the
 <!-- download:end -->
 
 To save a cache for later, run `uv run --extra models python -m idneedle_bench.encode examples`. Then pass `--vectors examples/vectors.npz` to `run` without the models extra. A fingerprint rejects changed text or reordered rows. No service receives catalog or query text.
+
+The output records separate file hashes for the catalog, queries and supplied cache. The cache fingerprint covers text and order, not relevance labels. A label correction can change the scores without changing a vector. Compare the file hashes before comparing runs.
 
 ## How the ranking works
 
@@ -131,6 +143,8 @@ The ESCI titles are real. Their sibling items and target labels are constructed 
 [BEIR](https://github.com/beir-cellar/beir) evaluates retrieval across tasks; [TREC Product Search](https://trec-product-search.github.io/) evaluates product search. [Amazon ESCI](https://github.com/amazon-science/esci-data) labels exact, substitute, complement and irrelevant products. Here the label is narrower: did the retriever rank the intended identifier above its constructed sibling? A [reported hybrid-search failure](https://github.com/Srinivas26k/srvdb/issues/94) illustrates the problem; it does not establish how common it is.
 
 Agrawal et al., [Improving Search Suggestions for Alphanumeric Queries](https://arxiv.org/abs/2604.07364v1) (2026-04-01), study suggestions for part numbers, SKUs and model codes using character-level binary codes and optional edit-distance reranking. Their A/B test evaluates suggestions; this benchmark measures which catalog record came first. Links checked 2026-12-06.
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Citation and license
 

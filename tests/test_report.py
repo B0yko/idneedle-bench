@@ -70,6 +70,21 @@ def test_opening_uses_measured_examples_and_target_families():
     assert "fixture" not in report.finding(data)
 
 
+def test_finding_uses_counts_and_family_intervals_from_the_same_cohort():
+    data = snapshot()
+    cohort = data["seeded"]["classes"]["id_recoverable"]
+    cohort["queries"] = 20
+    cohort["methods"]["minilm"]["wrong@1"].update(count=3, rate=0.15, ci95=[0.01, 0.29])
+    assert "| MiniLM | 15.0% (3/20) [1.0%, 29.0%]" in report.finding(data)
+
+
+@pytest.mark.parametrize("markers", ["", "ES", "SS", "SEE", "SESE"])
+def test_malformed_readme_markers_fail_clearly(markers):
+    text = markers.replace("S", "<!-- demo:start -->").replace("E", "<!-- demo:end -->")
+    with pytest.raises(SystemExit, match="markers for demo"):
+        report.insert("demo", "fresh", text)
+
+
 def test_model_claims_cannot_survive_a_revision_change(monkeypatch):
     monkeypatch.setitem(encode._SPECS, "minilm", replace(encode._SPECS["minilm"], revision="unverified"))
     with pytest.raises(ValueError, match="minilm"):

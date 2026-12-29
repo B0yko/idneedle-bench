@@ -1,7 +1,7 @@
 """Single-relevant-item metrics; paired family-cluster percentile intervals."""
 
 from collections.abc import Sequence
-from typing import NotRequired, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 import numpy as np
 
@@ -47,14 +47,16 @@ def weights(families: list[str], reps: int) -> np.ndarray:
     n = int(clusters.max()) + 1
     draws = np.random.default_rng(BOOT_SEED).multinomial(n, np.full(n, 1 / n), size=reps)
     counts = draws[:, clusters].astype(float)
-    return counts / counts.sum(axis=1, keepdims=True)
+    return np.asarray(counts / counts.sum(axis=1, keepdims=True))
 
 
 def interval(replicates: np.ndarray) -> list[float]:
-    return np.round(np.percentile(replicates, [2.5, 97.5]), 6).tolist()
+    return [float(x) for x in np.round(np.percentile(replicates, [2.5, 97.5]), 6)]
 
 
-def measure(catalog: list[Row], queries: list[Row], rankings: dict[str, list[list[int]]], reps: int = 0) -> dict:
+def measure(
+    catalog: list[Row], queries: list[Row], rankings: dict[str, list[list[int]]], reps: int = 0
+) -> dict[str, Any]:
     ids = {d["id"]: i for i, d in enumerate(catalog)}
     families = [d["family"] for d in catalog]
     targets = [ids[q["target"]] for q in queries]
@@ -63,8 +65,8 @@ def measure(catalog: list[Row], queries: list[Row], rankings: dict[str, list[lis
         for name, ranks in rankings.items()
     }
     by_kind = {}
-    confusion: dict[str, dict] = {}
-    variants: dict[str, dict] = {}
+    confusion: dict[str, dict[str, Any]] = {}
+    variants: dict[str, dict[str, Any]] = {}
     groups: dict[str, list[int]] = {}
     for i, q in enumerate(queries):
         for group in cohorts(q):

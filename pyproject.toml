@@ -27,7 +27,22 @@ Author = "https://boiko.ai"
 idneedle-bench = "idneedle_bench.cli:main"
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "ruff==0.17.6", "pillow==13.0.0"]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "pillow==13.0.0",
+    "mypy==2.4.0",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+# bm25s has no stubs. The offline environment deliberately omits the model runtimes.
+[[tool.mypy.overrides]]
+module = ["bm25s", "onnxruntime", "tokenizers"]
+ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 120

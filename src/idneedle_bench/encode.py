@@ -5,17 +5,15 @@ import csv
 import hashlib
 import json
 import shutil
-import tempfile
 import urllib.request
-from collections.abc import Iterator, Sequence
-from contextlib import contextmanager
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import IO
 
 import numpy as np
 
 from .corpus import load
+from .storage import atomic_write
 
 MODELS = ("minilm", "bge")
 DEFAULT_CACHE = Path.home() / ".cache" / "idneedle-bench" / "models"
@@ -65,19 +63,6 @@ def fingerprint(documents: list[str], queries: list[str]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-@contextmanager
-def _atomic(path: Path) -> Iterator[IO[bytes]]:
-    partial = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
-            partial = Path(handle.name)
-            yield handle
-        partial.replace(path)
-    finally:
-        if partial is not None:
-            partial.unlink(missing_ok=True)
-
-
 def _asset(directory: Path, model: _Model, asset: _File) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / Path(asset.path).name
@@ -89,7 +74,7 @@ def _asset(directory: Path, model: _Model, asset: _File) -> Path:
     if shutil.disk_usage(directory).free < _FLOOR + asset.size:
         raise OSError(f"Not enough space to fetch {path.name} and leave 3 GiB free")
     url = f"https://huggingface.co/{model.repo}/resolve/{model.revision}/{asset.path}"
-    with urllib.request.urlopen(url, timeout=60) as source, _atomic(path) as output:
+    with urllib.request.urlopen(url, timeout=60) as source, atomic_write(path) as output:
         digest = hashlib.sha256()
         size = 0
         while block := source.read(1024 * 1024):
@@ -109,7 +94,7 @@ def _pool(hidden: np.ndarray, name: str) -> np.ndarray:
     norm = np.linalg.norm(row)
     if not np.isfinite(norm) or norm == 0:
         raise ValueError(f"Invalid {name} embedding")
-    return row / norm
+    return np.asarray(row / norm)
 
 
 def encode(documents: list[str], queries: list[str], cache_dir: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
@@ -165,7 +150,7 @@ def regenerate(dataset: Path, cache_dir: Path) -> Path:
     raw_size = digest.nbytes + sum(array.nbytes for pair in vectors.values() for array in pair)
     if shutil.disk_usage(dataset).free < _FLOOR + raw_size + raw_size // 100 + 65536:
         raise OSError(f"Not enough space to write {destination} and leave 3 GiB free")
-    with _atomic(destination) as output:
+    with atomic_write(destination) as output:
         np.savez_compressed(
             output,
             input_sha256=digest,
